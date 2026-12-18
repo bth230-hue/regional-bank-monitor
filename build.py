@@ -25,12 +25,17 @@ RISK = ["DEPUNINS",                        # estimated uninsured domestic deposi
         "SCAA", "SCAF",                    # available-for-sale securities: amortized cost, fair value
         "SCHA", "SCHF",                    # held-to-maturity securities: amortized cost, fair value
         "RBCT1C", "RBCT1CER", "RBC",       # CET1 capital, CET1 ratio, total risk-based capital
-        "LNRECONS", "LNREMULT", "LNRENROT"]  # construction, multifamily, non-owner-occupied CRE
+        "LNRECONS", "LNREMULT", "LNRENROT",  # construction, multifamily, non-owner-occupied CRE
+        "ROAQ",                            # quarterly return on assets, annualized
+        "NTLNLSQR",                        # quarterly net charge-offs / loans, annualized
+        "LNATRES", "NCLNLS",               # allowance for credit losses, noncurrent loans
+        "EDEPDOMQ", "EDEPFORQ", "DEP2"]    # quarterly deposit interest expense, average deposits
 FIELDS = ",".join(["CERT", "NAME", "NAMEHCR", "REPDTE", *CORE, *RISK, "ACTEVT"])
 NUMBERS = CORE  # kept for backwards compatibility with earlier scripts
 
 GROWTH = ["dep", "loan"]
-KEYS = ["dep", "loan", "nim", "eff", "ncl", "cre", "ldr", "mix", "unins", "cet1", "aoci"]
+KEYS = ["dep", "loan", "nim", "eff", "ncl", "cre", "ldr", "mix", "unins", "cet1", "aoci",
+        "roa", "cod", "nco", "cov"]
 QUARTERS = ["0331", "0630", "0930", "1231"]
 START = "20211231"
 GAP = 2.0  # percentage points: deposit growth this far below peers two quarters running opens a review
@@ -72,6 +77,25 @@ def number(r, key):
     return v
 
 
+def signed(r, key):
+    """Like number(), but keeps negatives (losses, net recoveries)."""
+    v = r.get(key)
+    return v if type(v) in (float, int) and math.isfinite(v) else None
+
+
+def cost_of_deposits(r):
+    """Quarterly deposit interest expense x 4 over the FDIC's two-point average of total deposits.
+    Uses only quarterly fields. Foreign-office expense counts as zero only for banks
+    without foreign deposits."""
+    dom, avg = number(r, "EDEPDOMQ"), number(r, "DEP2")
+    foreign = number(r, "EDEPFORQ")
+    if foreign is None and r.get("DEP") == r.get("DEPDOM"):
+        foreign = 0
+    if dom is None or foreign is None or not avg:
+        return None
+    return 400 * (dom + foreign) / avg
+
+
 def cre_balance(row):
     """Selected secured CRE loans only. Missing categories cannot be treated as zeros."""
     inputs = [number(row, k) for k in ("LNRECONS", "LNREMULT", "LNRENROT")]
@@ -109,6 +133,11 @@ def level_metrics(r):
     cre = cre_balance(r)
     total_capital = number(r, "RBC")
     v["cre"] = None if cre is None or not total_capital else 100 * cre / total_capital
+    v["roa"] = signed(r, "ROAQ")
+    v["nco"] = signed(r, "NTLNLSQR")
+    v["cod"] = cost_of_deposits(r)
+    allowance, noncurrent = number(r, "LNATRES"), number(r, "NCLNLS")
+    v["cov"] = 100 * allowance / noncurrent if allowance is not None and noncurrent else None
     return v
 
 
@@ -209,8 +238,10 @@ def prepare(raw, banks, notes=()):
         acq = {c: acquisitions(deals.get(c, []), d) for c in certs}
         for c in certs:
             # Growth medians leave out peers whose growth includes an acquisition.
-            peers = {k: peer_median(ms[o][k] for o in certs
-                                    if o != c and not (k in GROWTH and acq[o])) for k in KEYS}
+            included = {k: [ms[o][k] for o in certs if o != c and not (k in GROWTH and acq[o])
+                            and ms[o][k] is not None] for k in KEYS}
+            peers = {k: peer_median(included[k]) for k in KEYS}
+            counts = {k: len(included[k]) for k in KEYS}
             v = ms[c]
             gap = v["dep"] - peers["dep"]
             last = results[c].get(dates[i - 1])
@@ -218,7 +249,7 @@ def prepare(raw, banks, notes=()):
             flags = sorted({str(records[c, x]["ACTEVT"]) for x in dates[i - 3:i + 1] if records[c, x].get("ACTEVT")})
             context = cre_context(records[c, d], records.get((c, add_quarters(d, -12))))
             results[c][d] = dict(v=v, p=peers, gap=gap, flag=flag, events=flags,
-                                 creContext=context, acquisitions=acq[c])
+                                 creContext=context, acquisitions=acq[c], n=counts)
     missing = sorted({k for c in certs for d in dates[4:] for k in KEYS if results[c][d]["v"][k] is None})
     return dict(banks=banks, keys=KEYS, dates=dates[4:], allDates=dates, rows=results, levels=levels,
                 raw={c: {d: records[c, d] for d in dates} for c in certs}, threshold=GAP,

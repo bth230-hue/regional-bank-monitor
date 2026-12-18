@@ -99,7 +99,7 @@ class MonitorTests(unittest.TestCase):
         for key in ["unins", "cet1", "aoci", "cre"]:
             self.assertIsNone(r["v"][key])
             self.assertIsNone(r["p"][key])
-        self.assertEqual(p["missing"], ["aoci", "cet1", "cre", "unins"])
+        self.assertEqual(p["missing"], ["aoci", "cet1", "cod", "cov", "cre", "nco", "roa", "unins"])
         build.render(p)  # renders without NaN
 
     def test_risk_metric_math(self):
@@ -237,15 +237,65 @@ class RefreshedDataTests(unittest.TestCase):
         self.assertEqual(sum(len(x) for x in self.p["rows"].values()), 64)
         for series in self.p["levels"].values():
             for v in series.values():
-                for k in ("cre", "unins", "cet1", "aoci"):
+                for k in ("cre", "unins", "cet1", "aoci", "roa", "cod", "nco", "cov"):
                     self.assertIsNotNone(v[k])
 
     def test_real_q3_inputs(self):
         actual = self.p["raw"][12368]["20260930"]
         self.assertEqual({k:actual[k] for k in RISK_INPUTS}, RISK_INPUTS)
         values = self.p["rows"][12368]["20260930"]["v"]
-        for k, expected in {"cet1":11.59, "aoci":14.43, "cre":64.54, "unins":38.94}.items():
+        for k, expected in {"cet1":11.59, "aoci":14.43, "cre":64.54, "unins":38.94,
+                            "roa":1.57, "nco":0.29, "cov":172.94, "cod":1.16}.items():
             self.assertEqual(round(values[k], 2), expected)
+
+    # --- quarterly profitability, credit and funding metrics ------------------
+    def test_new_metric_math(self):
+        r = self.p["raw"][12368]["20260930"]
+        v = build.level_metrics(r)
+        self.assertEqual(v["roa"], r["ROAQ"])
+        self.assertEqual(v["nco"], r["NTLNLSQR"])
+        self.assertAlmostEqual(v["cov"], 100 * 1489000 / 861000)
+        self.assertAlmostEqual(v["cod"], 100 * 4 * (382000 + 0) / 131513500)
+
+    def test_cost_of_deposits_ignores_year_to_date_fields(self):
+        r = dict(self.p["raw"][12368]["20260930"])
+        base = build.cost_of_deposits(r)
+        r.update(EDEP=9e12, EDEPDOM=9e12, DEP5=1)  # year-to-date expense and average are never read
+        self.assertEqual(build.cost_of_deposits(r), base)
+        r.update(EDEPDOMQ=None)
+        self.assertIsNone(build.cost_of_deposits(r))
+
+    def test_foreign_deposit_expense(self):
+        r = dict(self.p["raw"][12368]["20260930"], EDEPFORQ=None)
+        self.assertAlmostEqual(build.cost_of_deposits(r), 400 * 382000 / 131513500)  # no foreign deposits
+        r.update(DEP=r["DEPDOM"] + 1000)
+        self.assertIsNone(build.cost_of_deposits(r))  # foreign deposits but no foreign expense
+        r.update(EDEPFORQ=10000)
+        self.assertAlmostEqual(build.cost_of_deposits(r), 400 * 392000 / 131513500)
+        r.update(DEP2=0)
+        self.assertIsNone(build.cost_of_deposits(r))
+
+    def test_losses_and_recoveries_keep_sign(self):
+        r = dict(self.p["raw"][12368]["20260930"], ROAQ=-0.42, NTLNLSQR=-0.03)
+        v = build.level_metrics(r)
+        self.assertEqual((v["roa"], v["nco"]), (-0.42, -0.03))
+
+    def test_coverage_without_noncurrent_loans_is_a_gap(self):
+        for bad in (0, None):
+            r = dict(self.p["raw"][12368]["20260930"], NCLNLS=bad)
+            self.assertIsNone(build.level_metrics(r)["cov"])
+
+    def test_peer_counts(self):
+        d = "20260930"
+        self.assertEqual(self.p["rows"][12368][d]["n"], {k: 3 for k in build.KEYS})
+        raw = copy.deepcopy(self.raw)
+        for x in raw["data"]:
+            if x["data"]["CERT"] == 588 and x["data"]["REPDTE"] == d:
+                x["data"]["ROAQ"] = None
+        banks = copy.deepcopy(self.banks)
+        banks[1]["mergers"] = [{"cert": 1, "target": "T", "closed": "2026-05-01"}]
+        n = build.prepare(raw, banks)["rows"][12368][d]["n"]
+        self.assertEqual((n["dep"], n["loan"], n["roa"], n["nim"]), (2, 2, 2, 3))
 
     def test_cre_36_month_balance_growth(self):
         series = self.p["rows"][12368]

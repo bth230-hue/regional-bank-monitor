@@ -32,11 +32,13 @@ Use **Print brief** for a one-page summary of the current selection. **Export CS
 | Group | Metrics | FDIC inputs |
 |---|---|---|
 | Growth | Year-over-year deposit and net loan growth | DEP, LNLSNET |
-| Profitability | Quarterly annualized net interest margin and quarterly efficiency | NIMYQ, EEFFQR |
-| Credit | Noncurrent loans and estimated CRE exposure relative to risk-based capital | NCLNLSR and (LNRECONS + LNREMULT + LNRENROT) / RBC |
-| Funding | Net loans / deposits, noninterest-bearing share, estimated uninsured share | LNLSDEPR, DEPNIDOM / DEPDOM, DEPUNINS / DEPDOM |
+| Profitability | Quarterly annualized net interest margin and return on assets, quarterly efficiency | NIMYQ, ROAQ, EEFFQR |
+| Credit | Noncurrent loans, quarterly annualized net charge-offs, reserve coverage of noncurrent loans, and estimated CRE exposure relative to risk-based capital | NCLNLSR, NTLNLSQR, LNATRES / NCLNLS, and (LNRECONS + LNREMULT + LNRENROT) / RBC |
+| Funding | Net loans / deposits, noninterest-bearing share, estimated uninsured share, quarterly annualized cost of deposits | LNLSDEPR, DEPNIDOM / DEPDOM, DEPUNINS / DEPDOM, 4 × (EDEPDOMQ + EDEPFORQ) / DEP2 |
 | Capital | CET1 ratio and net unrealized securities losses relative to CET1 | RBCT1CER and (SCAA − SCAF + SCHA − SCHF) / RBCT1C |
 
+- **Single-quarter basis.** Income and loss ratios use only FDIC quarterly fields, annualized by multiplying by four. Year-to-date fields are never mixed in. Cost of deposits divides by DEP2, the average of the current and prior quarter-end total deposits. Reserve coverage uses quarter-end balances and is blank when a bank reports no noncurrent loans.
+- **Peer counts and gap changes.** Each peer median shows how many banks it includes. When the gap to peers changes from the prior quarter, the research note splits the change into the bank's own move and the peer median's move, and says when the set of banks in the median changed.
 - **Entity and peer selection.** Figures are for operating banks. Tickers identify the listed parents. Check parent filings separately. Each unweighted peer median excludes the selected bank and missing values. The historical comparison uses the selected cohort and includes revisions. It is unsuitable for point-in-time backtests.
 - **Growth.** Compare each balance with the same quarter a year earlier. For deposit and loan growth only, a bank is left out of the peer median in any quarter where one of its listed mergers closed after the year-ago quarter end and on or before the current quarter end. Its own growth still shows, marked "includes acquisition" in the table and research note. Other metrics use every bank. A gap of at least two percentage points below the peer median for two consecutive quarters triggers a deposit review. ACTEVT codes in the last four quarters prompt a [structure history check](https://banks.data.fdic.gov/bankfind-suite/oscr). A code alone cannot quantify how acquisitions or sales affected growth.
 - **CRE concentration.** The proxy includes construction and land development, multifamily, and non-owner-occupied nonfarm nonresidential loans. It omits certain CRE exposures without real estate collateral. The [2006 interagency guidance, page 7](https://www.federalreserve.gov/Boarddocs/srletters/2007/SR0701a2.pdf#page=7) pairs at least 300% of total risk-based capital with at least 50% growth in CRE loan balances over 36 months. The report tests this pair on its proxy only. A separate construction and land screen and other considerations can also prompt review. Growth is blank without a valid balance 12 quarters earlier. The flag is a research prompt and cannot determine regulatory status.
@@ -47,7 +49,7 @@ Use **Print brief** for a one-page summary of the current selection. **Export CS
 Use Python 3.10 or later. No external packages are required. Open a terminal in the extracted folder containing this file. On Windows, use `py` if `python3` is unavailable.
 
 ```sh
-python3 -m unittest -v        # 30 offline checks against fixed fixtures
+python3 -m unittest -v        # 36 offline checks against fixed fixtures
 python3 build.py              # rebuild from the saved snapshot
 python3 build.py --refresh    # download, validate and rebuild
 ```
@@ -80,7 +82,7 @@ Find certificates in [BankFind](https://banks.data.fdic.gov/bankfind-suite/bankf
  "link_label":"Read the Regions Financial release"}
 ```
 
-Use one of `dep, loan, nim, eff, ncl, cre, ldr, mix, unins, cet1, aoci`. The key `aoci` is retained for compatibility and identifies the securities-loss comparison. The metric differs from reported AOCI. Omit the metric to supply a default for the bank and quarter. Specific notes take precedence. Only HTTPS links are supported.
+Use one of `dep, loan, nim, eff, ncl, cre, ldr, mix, unins, cet1, aoci, roa, cod, nco, cov`. The key `aoci` is retained for compatibility and identifies the securities-loss comparison. The metric differs from reported AOCI. Omit the metric to supply a default for the bank and quarter. Specific notes take precedence. Only HTTPS links are supported.
 
 ## Turn on automatic updates
 
