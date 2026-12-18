@@ -2,9 +2,9 @@
 
 Open **site/index.html** in a browser to use the dashboard immediately. Select a bank, quarter and metric to update the chart, research note and peer comparison. The offline report uses free public FDIC data. An account is needed only for the optional hosted workflow.
 
-The included Q3 2026 snapshot covers the lead banks of 11 regional bank holding companies: Regions, Citizens, KeyBank, M&T, Huntington, Fifth Third, First Citizens, Zions, First Horizon, East West and Pinnacle. All four new risk measures are populated for 220 observations over 20 quarters. Four starting quarters provide prior-year comparisons, which leaves 16 selectable periods. The chart displays up to eight periods at a time.
+The included Q3 2026 snapshot covers the lead banks of 12 regional bank holding companies: Regions, Citizens, KeyBank, M&T, Huntington, Fifth Third, First Citizens, Zions, First Horizon, East West, Pinnacle and Western Alliance. All four new risk measures are populated for 240 observations over 20 quarters. Four starting quarters provide prior-year comparisons, which leaves 16 selectable periods. The chart displays up to eight periods at a time.
 
-Webster is not included. Santander Bank absorbed Webster Bank, N.A. (certificate 18221) on August 20, 2026, so it filed no call report for Q3 2026.
+Webster is not included. Santander Bank absorbed Webster Bank, N.A. (certificate 18221) on August 20, 2026, so it filed no call report for Q3 2026. Western Alliance takes its place.
 
 Several banks grew through whole-bank acquisitions during the window: First Citizens (CIT in January 2022, Silicon Valley Bridge Bank in March 2023), Citizens (Investors, April 2022), M&T (People's United, April 2022), Huntington (Veritex, October 2025, and Cadence, February 2026), Pinnacle (Synovus, January 2026) and Fifth Third (Comerica, February 2026). `notes.json` flags each quarter where these deals inflate year-over-year deposit or loan growth and links to the merger announcement. While those quarters are in the comparison, the deposit-growth peer median runs high, so deposit-review flags for other banks should be read with that in mind.
 
@@ -23,6 +23,7 @@ Several banks grew through whole-bank acquisitions during the window: First Citi
 | First Horizon | 44.13% | 10.88% | 14.15% | 149.86% |
 | East West | 55.50% | 13.67% | 19.68% | 206.03% |
 | Pinnacle | 50.71% | 11.08% | 11.14% | 219.92% |
+| Western Alliance | 39.73% | 11.45% | 19.09% | 163.06% |
 
 Use **Print brief** for a one-page summary of the current selection. **Export CSV** saves all banks and quarters. Balances are in thousands of US dollars. Percentage fields use percentage units, so 11.59 means 11.59%. In Excel, divide by 100 before applying Percentage format. The source URL and retrieval date in UTC are in **Sources, calculations and underlying balances** and the snapshot file.
 
