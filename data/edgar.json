@@ -1,0 +1,221 @@
+{
+  "checked": "2026-12-18",
+  "filings": [
+    {
+      "cik": 798941,
+      "ticker": "FCNCA",
+      "parent": "First Citizens BancShares",
+      "form": "8-K",
+      "filed": "2026-10-23",
+      "report_date": "2026-10-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000041/fcnca-20261023.htm"
+    },
+    {
+      "cik": 49196,
+      "ticker": "HBAN",
+      "parent": "Huntington Bancshares",
+      "form": "8-K",
+      "filed": "2026-10-22",
+      "report_date": "2026-10-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000084/hban-20261022.htm"
+    },
+    {
+      "cik": 2082866,
+      "ticker": "PNFP",
+      "parent": "Pinnacle Financial Partners",
+      "form": "8-K",
+      "filed": "2026-10-21",
+      "report_date": "2026-10-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/2082866/000208286626000087/pnfp-20261021.htm"
+    },
+    {
+      "cik": 91576,
+      "ticker": "KEY",
+      "parent": "KeyCorp",
+      "form": "8-K",
+      "filed": "2026-10-20",
+      "report_date": "2026-10-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157626000020/key-20261020.htm"
+    },
+    {
+      "cik": 1069157,
+      "ticker": "EWBC",
+      "parent": "East West Bancorp",
+      "form": "8-K",
+      "filed": "2026-10-20",
+      "report_date": "2026-10-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915726000048/ewbc-20261020.htm"
+    },
+    {
+      "cik": 109380,
+      "ticker": "ZION",
+      "parent": "Zions Bancorporation, N.A.",
+      "form": "8-K",
+      "filed": "2026-10-19",
+      "report_date": "2026-10-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000125/zion-20261019.htm"
+    },
+    {
+      "cik": 1212545,
+      "ticker": "WAL",
+      "parent": "Western Alliance Bancorporation",
+      "form": "8-K",
+      "filed": "2026-10-19",
+      "report_date": "2026-10-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026066286/wal-20261019.htm"
+    },
+    {
+      "cik": 35527,
+      "ticker": "FITB",
+      "parent": "Fifth Third Bancorp",
+      "form": "8-K",
+      "filed": "2026-10-19",
+      "report_date": "2026-10-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552726000229/fitb-20261019.htm"
+    },
+    {
+      "cik": 1281761,
+      "ticker": "RF",
+      "parent": "Regions Financial",
+      "form": "8-K",
+      "filed": "2026-10-16",
+      "report_date": "2026-10-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000063/rf-20261016.htm"
+    },
+    {
+      "cik": 36270,
+      "ticker": "MTB",
+      "parent": "M&T Bank Corporation",
+      "form": "8-K",
+      "filed": "2026-10-16",
+      "report_date": "2026-10-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627026000057/mbt-20261016.htm"
+    },
+    {
+      "cik": 759944,
+      "ticker": "CFG",
+      "parent": "Citizens Financial Group",
+      "form": "8-K",
+      "filed": "2026-10-16",
+      "report_date": "2026-10-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994426000206/cfg-20261016.htm"
+    },
+    {
+      "cik": 36966,
+      "ticker": "FHN",
+      "parent": "First Horizon Corporation",
+      "form": "8-K",
+      "filed": "2026-10-15",
+      "report_date": "2026-10-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000178/fhn-20261015.htm"
+    },
+    {
+      "cik": 49196,
+      "ticker": "HBAN",
+      "parent": "Huntington Bancshares",
+      "form": "8-K",
+      "filed": "2026-07-23",
+      "report_date": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000060/hban-20260723.htm"
+    },
+    {
+      "cik": 798941,
+      "ticker": "FCNCA",
+      "parent": "First Citizens BancShares",
+      "form": "8-K",
+      "filed": "2026-07-23",
+      "report_date": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000027/fcnca-20260723.htm"
+    },
+    {
+      "cik": 2082866,
+      "ticker": "PNFP",
+      "parent": "Pinnacle Financial Partners",
+      "form": "8-K",
+      "filed": "2026-07-22",
+      "report_date": "2026-07-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/2082866/000208286626000075/pnfp-20260722.htm"
+    },
+    {
+      "cik": 1212545,
+      "ticker": "WAL",
+      "parent": "Western Alliance Bancorporation",
+      "form": "8-K",
+      "filed": "2026-07-21",
+      "report_date": "2026-07-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026049001/wal-20260721.htm"
+    },
+    {
+      "cik": 91576,
+      "ticker": "KEY",
+      "parent": "KeyCorp",
+      "form": "8-K",
+      "filed": "2026-07-21",
+      "report_date": "2026-07-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157626000017/key-20260721.htm"
+    },
+    {
+      "cik": 1069157,
+      "ticker": "EWBC",
+      "parent": "East West Bancorp",
+      "form": "8-K",
+      "filed": "2026-07-21",
+      "report_date": "2026-07-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915726000041/ewbc-20260721.htm"
+    },
+    {
+      "cik": 109380,
+      "ticker": "ZION",
+      "parent": "Zions Bancorporation, N.A.",
+      "form": "8-K",
+      "filed": "2026-07-20",
+      "report_date": "2026-07-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000103/zion-20260720.htm"
+    },
+    {
+      "cik": 1281761,
+      "ticker": "RF",
+      "parent": "Regions Financial",
+      "form": "8-K",
+      "filed": "2026-07-17",
+      "report_date": "2026-07-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000050/rf-20260717.htm"
+    },
+    {
+      "cik": 35527,
+      "ticker": "FITB",
+      "parent": "Fifth Third Bancorp",
+      "form": "8-K",
+      "filed": "2026-07-17",
+      "report_date": "2026-07-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552726000193/fitb-20260717.htm"
+    },
+    {
+      "cik": 759944,
+      "ticker": "CFG",
+      "parent": "Citizens Financial Group",
+      "form": "8-K",
+      "filed": "2026-07-16",
+      "report_date": "2026-07-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994426000133/cfg-20260716.htm"
+    },
+    {
+      "cik": 36270,
+      "ticker": "MTB",
+      "parent": "M&T Bank Corporation",
+      "form": "8-K",
+      "filed": "2026-07-15",
+      "report_date": "2026-07-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627026000046/mbt-20260715.htm"
+    },
+    {
+      "cik": 36966,
+      "ticker": "FHN",
+      "parent": "First Horizon Corporation",
+      "form": "8-K",
+      "filed": "2026-07-15",
+      "report_date": "2026-07-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000143/fhn-20260715.htm"
+    }
+  ]
+}
