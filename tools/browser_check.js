@@ -66,10 +66,11 @@ const text = (page, sel) => page.locator(sel).innerText();
 
   // Copy for AI: content, private-note exclusion, and the manual fallback.
   await p.fill("#privateNote", "PRIVATE-AI-CHECK");
-  await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  // Capture what the button writes; the real clipboard depends on window focus in headless runs.
+  await p.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: { writeText: async t => { window.copied = t } }, configurable: true }));
   await p.click("#copyAI");
   check((await text(p, "#copyStatus")) === "Copied", "copy for AI: shows Copied");
-  const ai = await p.evaluate(() => navigator.clipboard.readText());
+  const ai = await p.evaluate(() => window.copied);
   check(!ai.includes("PRIVATE-AI-CHECK"), "copy for AI: never includes private notes");
   check(/FDIC/.test(ai) && /SEC EDGAR/.test(ai) && ai.includes(await p.evaluate(() => D.retrieved)), "copy for AI: sources and snapshot date");
   check(await p.evaluate(t => D.keys.every(k => t.includes("- " + tags[k] + ": ")), ai), "copy for AI: every metric listed");
