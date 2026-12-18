@@ -56,7 +56,7 @@ Use **Print brief** for a one-page summary of the current selection. **Export CS
 Use Python 3.10 or later. No external packages are required. Open a terminal in the extracted folder containing this file. On Windows, use `py` if `python3` is unavailable.
 
 ```sh
-python3 -m unittest -v        # 41 offline checks against fixed fixtures
+python3 -m unittest -v        # 43 offline checks against fixed fixtures
 python3 build.py              # rebuild from the saved snapshot
 python3 build.py --refresh    # download, validate and rebuild
 ```
@@ -101,6 +101,12 @@ No GitHub site has been published as part of this package. The supplied workflow
 4. Open **Actions → Weekly bank report → Run workflow** and select `main`. Check the run summary for the published URL and open it to verify the quarter and figures.
 
 The job needs permission to write its generated files to main. It commits the report and snapshot together with a plain push when there are changes. It records the month of the most recent successful check in `data/checked.txt`. If another edit moves main or branch protection blocks a push, check the failure log and rerun from the latest revision. A validation failure leaves the previously published report in place. Schedules may start late, and GitHub can disable them after 60 days of inactivity in a public repository. Check the Actions tab monthly.
+
+## Profile links and share card
+
+`site.json` holds the public URL, your name and your LinkedIn and GitHub links for the header, About section and link previews. Replace the two placeholder links before sharing the page. The URL must be the published GitHub Pages address, ending in `/`, because LinkedIn and X need an absolute address for the preview image.
+
+The preview image (`site/preview.png`, 1200 × 630) and the PNG icons are saved in the repository. After a visible change to the page, rebuild them with `python3 build.py && node tools/preview.js`. That needs Node.js and Playwright. To check how a link will look, paste the page URL into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). It also refreshes LinkedIn's cached preview.
 
 ## Earnings release check
 

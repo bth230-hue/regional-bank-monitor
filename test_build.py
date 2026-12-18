@@ -235,6 +235,30 @@ class MonitorTests(unittest.TestCase):
                 ok, dict(ok, url="javascript:alert(1)"), dict(ok, url="https://example.com/x"), dict(ok, cik="1")]}))
             self.assertEqual(build.load_edgar(path)["filings"], [ok])
 
+    def test_share_tags_and_profile_links(self):
+        site = {"url": "https://example.github.io/monitor/", "author": "A <B>",
+                "linkedin": "https://www.linkedin.com/in/x", "github": "https://github.com/x"}
+        page = build.render(self.panel(), site)
+        self.assertIn('<meta property="og:image" content="https://example.github.io/monitor/preview.png">', page)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', page)
+        self.assertIn("Data through Q3 2026.", page)
+        self.assertIn("A &lt;B&gt;", page)
+        self.assertNotIn("{{", page.split('id="panel-data"')[0])
+        for bad in [dict(site, url="http://example.com/"), dict(site, url="https://example.com"),
+                    dict(site, github="javascript:alert(1)"), dict(site, author=" ")]:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "site.json"
+                path.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    build.load_site(path)
+        build.load_site()  # the packaged file is valid
+
+    def test_site_assets_exist(self):
+        for name in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "preview.png"):
+            self.assertTrue((build.ROOT / "site" / name).exists(), name)
+        png = (build.ROOT / "site" / "preview.png").read_bytes()
+        self.assertEqual((int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")), (1200, 630))
+
     def test_packaged_notes_are_valid(self):
         build.load_notes(build.NOTES, json.loads((build.ROOT / "banks.json").read_text()))
 

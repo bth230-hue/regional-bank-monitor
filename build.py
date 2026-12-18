@@ -1,5 +1,6 @@
 """Rebuild the Regional Bank Monitor page from the saved FDIC response or fresh data."""
 import argparse
+import html
 import json
 import math
 from datetime import datetime, timezone
@@ -15,6 +16,7 @@ DATA = ROOT / "data" / "snapshot.json"
 TARGET = ROOT / "site" / "index.html"
 NOTES = ROOT / "notes.json"
 EDGAR = ROOT / "data" / "edgar.json"
+SITE = ROOT / "site.json"
 BASE = "https://api.fdic.gov/banks/financials"
 
 # Core fields. Every bank must report each of these every quarter, or the build stops.
@@ -331,12 +333,41 @@ def load_edgar(path=EDGAR):
     return {"checked": str(data.get("checked", "")), "filings": keep}
 
 
-def render(panel):
+def load_site(path=SITE):
+    """Public URL, author and profile links for the page header, About section and share cards."""
+    site = json.loads(path.read_text(encoding="utf-8"))
+    for key in ("url", "linkedin", "github"):
+        if not str(site.get(key, "")).startswith("https://"):
+            raise ValueError(f"site.json needs an https:// value for {key}.")
+    if not site["url"].endswith("/"):
+        raise ValueError("site.json url must end with /, so preview.png resolves inside the site.")
+    if not str(site.get("author", "")).strip():
+        raise ValueError("site.json needs an author.")
+    return site
+
+
+def quarter_label(d):
+    return f"Q{int(d[4:6]) // 3} {d[:4]}"
+
+
+def render(panel, site=None):
+    site = site or load_site()
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     if template.count("{{DATA}}") != 1:
         raise ValueError("The template needs one data marker.")
+    description = (f"Quarterly FDIC data on deposit growth, credit, funding and capital for {len(panel['banks'])} "
+                   f"U.S. regional banks, compared with a merger-adjusted peer median. "
+                   f"Data through {quarter_label(panel['dates'][-1])}.")
+    fields = {"URL": site["url"], "AUTHOR": site["author"], "LINKEDIN": site["linkedin"],
+              "GITHUB": site["github"], "DESCRIPTION": description}
     payload = json.dumps(panel, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
-    return template.replace("{{DATA}}", payload)
+    page = template.replace("{{DATA}}", payload)
+    head, marker, tail = page.partition('<script type="application/json" id="panel-data">')
+    for key, value in fields.items():
+        head = head.replace("{{" + key + "}}", html.escape(value, quote=True))
+    if "{{" in head.replace("{{DATA}}", ""):
+        raise ValueError("Unfilled marker in template.html.")
+    return head + marker + tail
 
 
 def main():

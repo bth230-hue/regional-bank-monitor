@@ -16,6 +16,9 @@ on:
       - build.py
       - .github/workflows/refresh.yml
       - data/edgar.json
+      - site.json
+      - site/preview.png
+      - site/favicon.svg
 concurrency:
   group: bank-pages
   cancel-in-progress: false

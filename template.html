@@ -3,7 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Regional Bank Monitor | Equity research</title>
+<title>Regional Bank Monitor | FDIC data for 12 U.S. regional banks</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="{{AUTHOR}}">
+<meta name="theme-color" content="#112e39">
+<link rel="canonical" href="{{URL}}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Regional Bank Monitor">
+<meta property="og:title" content="Regional Bank Monitor">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regional Bank Monitor dashboard comparing deposit growth with the peer median">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regional Bank Monitor">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="{{URL}}preview.png">
+<meta name="twitter:image:alt" content="Regional Bank Monitor dashboard comparing deposit growth with the peer median">
 <style>
 :root{--ink:#112e39;--sea:#00796c;--mist:#e3f5ef;--blue:#596a96;--faint:#f4f7f8;--muted:#506875;--rule:#dce5e6;--gold:#935416}
 *{box-sizing:border-box}body{margin:0;background:var(--faint);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;cursor:pointer}button,a,select{touch-action:manipulation}button{padding:0;border:0;background:none}a{text-underline-offset:3px;color:var(--sea);font-weight:600}button:hover,summary:hover,a:hover{text-decoration:underline;text-underline-offset:3px}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db8b30;outline-offset:3px}
@@ -34,13 +56,16 @@ tbody tr.out{color:var(--muted)}tbody tr.out th small:after{content:" · not in 
 .stress label.inline{display:flex;align-items:center;gap:8px;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}.stress input{width:80px;font:600 15px/1.3 -apple-system,sans-serif;padding:6px 8px;border:1px solid #bacbce;border-radius:6px}.stress .note{padding:12px 0 0;border:0}.stress th:first-child,.stress td:first-child{padding-left:0}
 .private{width:100%;border-top:1px solid #42616b;padding-top:12px}.private textarea{width:100%;box-sizing:border-box;margin-top:6px;border-radius:6px;border:1px solid #42616b;background:#0c2a33;color:#fff;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:8px}.private small{color:#a4e5d1;font-size:12px}
 @media print{.controls,.stress .row label,.private textarea:placeholder-shown,.private:has(textarea:placeholder-shown){display:none!important}.banner{display:none!important}}
+.brand{color:white;text-decoration:none}.brand svg{width:28px;height:28px}.navlink{color:white;font-size:13px;font-weight:600;padding:7px 6px}.about{padding:21px 24px;margin-top:16px}.about p{max-width:80ch;margin:8px 0 12px;color:var(--ink)}.about dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0;font-size:14px}.about dt{font-weight:650;color:var(--muted)}.about dd{margin:0}.disclaimer{flex-basis:100%;margin:6px 0 0;font-size:12px;color:var(--muted)}
+@media(max-width:660px){.brand svg{width:24px;height:24px}.about dl{grid-template-columns:1fr}.about dd{margin-bottom:6px}.navlink{display:none}}
+@media print{.about,.navlink{display:none!important}}
 </style>
 </head>
 <body>
-<header><div><div class="brand"><svg viewBox="0 0 26 24" aria-hidden="true"><path fill="#a8e8d5" d="M1 22V12l6-4v14zm9 0V7l6-4v19zm9 0V4l6-4v22z"/></svg> Equity research</div>
-<div class="tool"><button id="print">Print brief</button><button class="export" id="export">Export CSV ↓</button></div></div></header>
-<main>
-<div class="row top"><div><div class="label">Financial services &nbsp; / &nbsp; United States</div><h1>Regional Bank Monitor</h1><p id="scope" class="dim"></p></div>
+<header><div><a class="brand" href="#top" aria-label="Regional Bank Monitor, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4552"/><path fill="#a8e8d5" d="M13 50V33l10-7v24zm14 0V24l10-7v33zm14 0V16l10-7v41z"/><path fill="none" stroke="#a8e8d5" stroke-width="3" stroke-linecap="round" d="M11 54h42"/></svg> Regional Bank Monitor</a>
+<div class="tool"><a class="navlink" href="#about">About</a><button id="print">Print brief</button><button class="export" id="export">Export CSV ↓</button></div></div></header>
+<main id="top">
+<div class="row top"><div><div class="label">U.S. regional banks &nbsp; / &nbsp; FDIC Call Report data</div><h1>Peer funding, credit and capital</h1><p id="scope" class="dim"></p></div>
 <div class="filters"><label>Operating bank<select id="bank"></select></label><label>Period ending<select id="quarter"></select></label></div></div>
 <div id="pending"></div>
 <div id="edgar" class="banner" role="status" hidden></div>
@@ -64,7 +89,13 @@ tbody tr.out{color:var(--muted)}tbody tr.out th small:after{content:" · not in 
 <div class="scroller" tabindex="0"><table id="stressTable" aria-label="Estimated CET1 ratio after the outflow"></table></div><div class="note" id="stressNote"></div></section>
 <details class="panel secondary"><summary>Sources, calculations and underlying balances</summary>
 <div class="methods" id="methods"></div></details>
-<footer><span id="stamp"></span><span>FDIC BankFind Suite &nbsp; · &nbsp; Operating banks only &nbsp; · &nbsp; Public data</span></footer>
+<section class="panel about" id="about" aria-labelledby="aboutTitle"><h2 id="aboutTitle">About this project</h2>
+<p>Regional Bank Monitor compares 12 large U.S. regional banks quarter by quarter on deposit and loan growth, profitability, credit quality, funding and capital. Each bank is measured against a peer median that leaves out the bank itself and, for growth, any bank whose numbers include an acquisition. Flags, notes and a stress test point to questions worth researching.</p>
+<dl><dt>Data sources</dt><dd><a href="https://banks.data.fdic.gov/bankfind-suite/bankfind" target="_blank" rel="noopener">FDIC BankFind Suite</a> for bank-level Call Report data, and <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a> for parent company earnings releases (Form 8-K, Item 2.02).</dd>
+<dt>Update schedule</dt><dd>FDIC data refreshes every Tuesday at 13:17 UTC. Banks file about 30 days after quarter end, and complete FDIC data usually follows within about eight weeks. EDGAR is checked every day at 12:41 UTC.</dd>
+<dt>Built by</dt><dd>{{AUTHOR}} &nbsp;·&nbsp; <a href="{{LINKEDIN}}" target="_blank" rel="noopener me">LinkedIn</a> &nbsp;·&nbsp; <a href="{{GITHUB}}" target="_blank" rel="noopener me">GitHub</a></dd></dl></section>
+<footer><span id="stamp"></span><span>FDIC BankFind Suite &nbsp;·&nbsp; SEC EDGAR &nbsp;·&nbsp; Operating banks only &nbsp;·&nbsp; Public data</span>
+<p class="disclaimer">For research and education only. Not investment advice. Figures are bank-level regulatory data, may be revised, and can differ from what parent companies report. Check the original filings before relying on any number.</p></footer>
 </main>
 <script type="application/json" id="panel-data">{{DATA}}</script>
 <script>
@@ -101,7 +132,7 @@ function recompute(){
   row.p=p;row.n=n;row.gap=row.v.dep!=null&&p.dep!=null?row.v.dep-p.dep:null;
   const last=i>0?D.rows[c][dates[i-1]]:null;
   row.flag=row.gap!=null&&row.gap<=-threshold&&!!last&&last.gap!=null&&last.gap<=-threshold}})}
-$('peers').innerHTML=B.map(b=>'<label><input type="checkbox" data-peer="'+b.cert+'" checked> '+esc(b.ticker)+'</label>').join('')+'<span class="links"><button type="button" data-all="1">All banks</button><button type="button" data-all="0">Clear</button></span>';
+$('peers').innerHTML=B.map(b=>'<label><input type="checkbox" name="peer" value="'+b.cert+'" data-peer="'+b.cert+'" checked> '+esc(b.ticker)+'</label>').join('')+'<span class="links"><button type="button" data-all="1">All banks</button><button type="button" data-all="0">Clear</button></span>';
 $('peers').addEventListener('change',e=>{const t=e.target.closest('[data-peer]');if(!t)return;t.checked?peerSet.add(+t.dataset.peer):peerSet.delete(+t.dataset.peer);refresh()});
 $('peers').addEventListener('click',e=>{const t=e.target.closest('[data-all]');if(!t)return;for(const x of $('peers').querySelectorAll('[data-peer]')){x.checked=t.dataset.all==='1';x.checked?peerSet.add(+x.dataset.peer):peerSet.delete(+x.dataset.peer)}refresh()});
 $('threshold').value=threshold;
