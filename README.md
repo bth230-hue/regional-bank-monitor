@@ -6,7 +6,7 @@ The included Q3 2026 snapshot covers the lead banks of 12 regional bank holding 
 
 Webster is not included. Santander Bank absorbed Webster Bank, N.A. (certificate 18221) on August 20, 2026, so it filed no call report for Q3 2026. Western Alliance takes its place.
 
-Several banks grew through whole-bank acquisitions during the window: First Citizens (CIT in January 2022, Silicon Valley Bridge Bank in March 2023), Citizens (Investors, April 2022), M&T (People's United, April 2022), Huntington (Veritex, October 2025, and Cadence, February 2026), Pinnacle (Synovus, January 2026) and Fifth Third (Comerica, February 2026). `notes.json` flags each quarter where these deals inflate year-over-year deposit or loan growth and links to the merger announcement. While those quarters are in the comparison, the deposit-growth peer median runs high, so deposit-review flags for other banks should be read with that in mind.
+Several banks grew through whole-bank acquisitions during the window: First Citizens (CIT in January 2022, Silicon Valley Bridge Bank in March 2023), Citizens (Investors, April 2022), M&T (People's United, April 2022), Huntington (Veritex, October 2025, and Cadence, February 2026), Pinnacle (Synovus, January 2026) and Fifth Third (Comerica, February 2026). These deals are listed under `mergers` in `banks.json`, and `notes.json` links each affected quarter to the merger announcement. In those quarters the acquiring bank is left out of the deposit and loan growth peer medians, and its own growth is marked "includes acquisition".
 
 ## Quick check for Q3 2026
 
@@ -38,7 +38,7 @@ Use **Print brief** for a one-page summary of the current selection. **Export CS
 | Capital | CET1 ratio and net unrealized securities losses relative to CET1 | RBCT1CER and (SCAA − SCAF + SCHA − SCHF) / RBCT1C |
 
 - **Entity and peer selection.** Figures are for operating banks. Tickers identify the listed parents. Check parent filings separately. Each unweighted peer median excludes the selected bank and missing values. The historical comparison uses the selected cohort and includes revisions. It is unsuitable for point-in-time backtests.
-- **Growth.** Compare each balance with the same quarter a year earlier. A gap of at least two percentage points below the peer median for two consecutive quarters triggers a deposit review. ACTEVT codes in the last four quarters prompt a [structure history check](https://banks.data.fdic.gov/bankfind-suite/oscr). A code alone cannot quantify how acquisitions or sales affected growth.
+- **Growth.** Compare each balance with the same quarter a year earlier. For deposit and loan growth only, a bank is left out of the peer median in any quarter where one of its listed mergers closed after the year-ago quarter end and on or before the current quarter end. Its own growth still shows, marked "includes acquisition" in the table and research note. Other metrics use every bank. A gap of at least two percentage points below the peer median for two consecutive quarters triggers a deposit review. ACTEVT codes in the last four quarters prompt a [structure history check](https://banks.data.fdic.gov/bankfind-suite/oscr). A code alone cannot quantify how acquisitions or sales affected growth.
 - **CRE concentration.** The proxy includes construction and land development, multifamily, and non-owner-occupied nonfarm nonresidential loans. It omits certain CRE exposures without real estate collateral. The [2006 interagency guidance, page 7](https://www.federalreserve.gov/Boarddocs/srletters/2007/SR0701a2.pdf#page=7) pairs at least 300% of total risk-based capital with at least 50% growth in CRE loan balances over 36 months. The report tests this pair on its proxy only. A separate construction and land screen and other considerations can also prompt review. Growth is blank without a valid balance 12 quarters earlier. The flag is a research prompt and cannot determine regulatory status.
 - **Securities losses.** The combined pre-tax gap between amortized cost and fair value for available-for-sale and held-to-maturity securities is divided by reported CET1 capital. Negative values indicate net gains. Tax effects, prior recognition and regulatory treatment can make the actual capital impact different. See the [FDIC examination manual](https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/risk-management-manual-complete.pdf#page=164).
 
@@ -47,7 +47,7 @@ Use **Print brief** for a one-page summary of the current selection. **Export CS
 Use Python 3.10 or later. No external packages are required. Open a terminal in the extracted folder containing this file. On Windows, use `py` if `python3` is unavailable.
 
 ```sh
-python3 -m unittest -v        # 26 offline checks against fixed fixtures
+python3 -m unittest -v        # 30 offline checks against fixed fixtures
 python3 build.py              # rebuild from the saved snapshot
 python3 build.py --refresh    # download, validate and rebuild
 ```
@@ -60,6 +60,13 @@ Edit `banks.json`. Each record links an FDIC certificate number to a display nam
 
 ```json
 {"cert":12368,"label":"Regions Bank","ticker":"RF","parent":"Regions Financial","cik":1281761}
+```
+
+Record whole-bank acquisitions in an optional `mergers` list on the acquiring bank. Each entry gives the target's FDIC certificate, its name and the close date from the FDIC structure history.
+
+```json
+{"cert":6672,"label":"Fifth Third Bank","ticker":"FITB","parent":"Fifth Third Bancorp","cik":35527,
+ "mergers":[{"cert":983,"target":"Comerica Bank","closed":"2026-02-01"}]}
 ```
 
 Find certificates in [BankFind](https://banks.data.fdic.gov/bankfind-suite/bankfind) and CIKs in [EDGAR](https://www.sec.gov/edgar/search/). Select at least four comparable banks with continuous data back to Q4 2021. Delete or update notes for removed banks before refreshing. Verify the legal name and two quarters in a [BankFind financial report](https://banks.data.fdic.gov/bankfind-suite/financialreporting).

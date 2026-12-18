@@ -1,14 +1,14 @@
 [
   {"cert":12368,"label":"Regions Bank","ticker":"RF","parent":"Regions Financial","cik":1281761},
-  {"cert":57957,"label":"Citizens Bank","ticker":"CFG","parent":"Citizens Financial Group","cik":759944},
+  {"cert":57957,"label":"Citizens Bank","ticker":"CFG","parent":"Citizens Financial Group","cik":759944,"mergers":[{"cert":28892,"target":"Investors Bank","closed":"2022-04-07"}]},
   {"cert":17534,"label":"KeyBank","ticker":"KEY","parent":"KeyCorp","cik":91576},
-  {"cert":588,"label":"M&T Bank","ticker":"MTB","parent":"M&T Bank Corporation","cik":36270},
-  {"cert":6560,"label":"Huntington National Bank","ticker":"HBAN","parent":"Huntington Bancshares","cik":49196},
-  {"cert":6672,"label":"Fifth Third Bank","ticker":"FITB","parent":"Fifth Third Bancorp","cik":35527},
-  {"cert":11063,"label":"First-Citizens Bank & Trust","ticker":"FCNCA","parent":"First Citizens BancShares","cik":798941},
+  {"cert":588,"label":"M&T Bank","ticker":"MTB","parent":"M&T Bank Corporation","cik":36270,"mergers":[{"cert":27334,"target":"People's United Bank, N.A.","closed":"2022-04-02"}]},
+  {"cert":6560,"label":"Huntington National Bank","ticker":"HBAN","parent":"Huntington Bancshares","cik":49196,"mergers":[{"cert":57665,"target":"Veritex Community Bank","closed":"2025-10-20"},{"cert":11813,"target":"Cadence Bank","closed":"2026-02-01"}]},
+  {"cert":6672,"label":"Fifth Third Bank","ticker":"FITB","parent":"Fifth Third Bancorp","cik":35527,"mergers":[{"cert":983,"target":"Comerica Bank","closed":"2026-02-01"},{"cert":1596,"target":"Comerica Bank & Trust, N.A.","closed":"2026-02-01"}]},
+  {"cert":11063,"label":"First-Citizens Bank & Trust","ticker":"FCNCA","parent":"First Citizens BancShares","cik":798941,"mergers":[{"cert":58978,"target":"CIT Bank, N.A.","closed":"2022-01-04"},{"cert":59334,"target":"Silicon Valley Bridge Bank, N.A.","closed":"2023-03-26"}]},
   {"cert":2270,"label":"Zions Bancorporation, N.A.","ticker":"ZION","parent":"Zions Bancorporation, N.A.","cik":109380},
   {"cert":4977,"label":"First Horizon Bank","ticker":"FHN","parent":"First Horizon Corporation","cik":36966},
   {"cert":31628,"label":"East West Bank","ticker":"EWBC","parent":"East West Bancorp","cik":1069157},
-  {"cert":35583,"label":"Pinnacle Bank","ticker":"PNFP","parent":"Pinnacle Financial Partners","cik":2082866},
+  {"cert":35583,"label":"Pinnacle Bank","ticker":"PNFP","parent":"Pinnacle Financial Partners","cik":2082866,"mergers":[{"cert":873,"target":"Synovus Bank","closed":"2026-01-02"}]},
   {"cert":57512,"label":"Western Alliance Bank","ticker":"WAL","parent":"Western Alliance Bancorporation","cik":1212545}
 ]

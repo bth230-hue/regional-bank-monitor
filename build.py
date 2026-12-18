@@ -118,6 +118,32 @@ def metrics(r, prior):
                 **level_metrics(r))
 
 
+def merger_dates(banks):
+    """Close dates (YYYYMMDD) and target names of whole-bank acquisitions listed in banks.json."""
+    out = {}
+    for b in banks:
+        deals = b.get("mergers", [])
+        if not isinstance(deals, list):
+            raise ValueError(f"mergers for {b['cert']} must be a list.")
+        for m in deals:
+            closed = m.get("closed") if isinstance(m, dict) else None
+            try:
+                day = datetime.strptime(closed, "%Y-%m-%d").strftime("%Y%m%d")
+            except (TypeError, ValueError):
+                raise ValueError(f"Check this merger for {b['cert']}: {m}") from None
+            if not (isinstance(m.get("target"), str) and m["target"].strip() and type(m.get("cert")) == int):
+                raise ValueError(f"Check this merger for {b['cert']}: {m}")
+            out.setdefault(b["cert"], []).append((day, m["target"], closed))
+    return out
+
+
+def acquisitions(deals, d):
+    """Deals that closed after the year-ago quarter end and on or before quarter end d.
+    Year-over-year growth for d then compares a combined bank with a pre-merger base."""
+    start = add_quarters(d, -4)
+    return [dict(target=t, closed=c) for day, t, c in deals if start < day <= d]
+
+
 def peer_median(values):
     present = [x for x in values if x is not None]
     return median(present) if present else None
@@ -175,12 +201,16 @@ def prepare(raw, banks, notes=()):
         pending = dates.pop()
     if len(dates) < 5 or any((c, d) not in records for d in dates for c in certs):
         raise ValueError("Incomplete historical panel. Prior publication retained.")
+    deals = merger_dates(banks)
     levels = {c: {d: level_metrics(records[c, d]) for d in dates} for c in certs}
     results = {c: {} for c in certs}
     for i, d in enumerate(dates[4:], 4):
         ms = {c: metrics(records[c, d], records[c, dates[i - 4]]) for c in certs}
+        acq = {c: acquisitions(deals.get(c, []), d) for c in certs}
         for c in certs:
-            peers = {k: peer_median(ms[o][k] for o in certs if o != c) for k in KEYS}
+            # Growth medians leave out peers whose growth includes an acquisition.
+            peers = {k: peer_median(ms[o][k] for o in certs
+                                    if o != c and not (k in GROWTH and acq[o])) for k in KEYS}
             v = ms[c]
             gap = v["dep"] - peers["dep"]
             last = results[c].get(dates[i - 1])
@@ -188,7 +218,7 @@ def prepare(raw, banks, notes=()):
             flags = sorted({str(records[c, x]["ACTEVT"]) for x in dates[i - 3:i + 1] if records[c, x].get("ACTEVT")})
             context = cre_context(records[c, d], records.get((c, add_quarters(d, -12))))
             results[c][d] = dict(v=v, p=peers, gap=gap, flag=flag, events=flags,
-                                 creContext=context)
+                                 creContext=context, acquisitions=acq[c])
     missing = sorted({k for c in certs for d in dates[4:] for k in KEYS if results[c][d]["v"][k] is None})
     return dict(banks=banks, keys=KEYS, dates=dates[4:], allDates=dates, rows=results, levels=levels,
                 raw={c: {d: records[c, d] for d in dates} for c in certs}, threshold=GAP,

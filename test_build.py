@@ -153,6 +153,58 @@ class MonitorTests(unittest.TestCase):
                     build.load_notes(path, self.banks)
         self.assertEqual(self.panel(good)["notes"], good)
 
+    # --- merger exclusion ---------------------------------------------------
+    def test_acquisition_window_boundaries(self):
+        deals = build.merger_dates([{"cert": 588, "mergers": [
+            {"cert": 1, "target": "A", "closed": "2025-09-30"},   # on the year-ago quarter end
+            {"cert": 2, "target": "B", "closed": "2025-10-01"},   # day after the year-ago quarter end
+            {"cert": 3, "target": "C", "closed": "2026-09-30"},   # on the current quarter end
+            {"cert": 4, "target": "D", "closed": "2026-10-01"}]}])[588]  # after the current quarter
+        self.assertEqual([a["target"] for a in build.acquisitions(deals, "20260930")], ["B", "C"])
+        self.assertEqual([a["target"] for a in build.acquisitions(deals, "20250930")], ["A"])
+        self.assertEqual([a["target"] for a in build.acquisitions(deals, "20261231")], ["C", "D"])
+        self.assertEqual([a["target"] for a in build.acquisitions(deals, "20270930")], ["D"])  # C now in the base
+
+    def test_merger_leaves_growth_medians_only(self):
+        banks = copy.deepcopy(self.banks)
+        banks[3]["mergers"] = [{"cert": 1, "target": "Target Bank", "closed": "2026-02-01"}]
+        plain, merged = self.panel(), build.prepare(self.raw, banks)
+        d = "20260930"
+        rows = merged["rows"]
+        others = [rows[c][d]["v"] for c in (57957, 17534)]
+        for k in build.KEYS:
+            if k in build.GROWTH:
+                self.assertAlmostEqual(rows[12368][d]["p"][k], median(v[k] for v in others))
+            else:
+                self.assertEqual(rows[12368][d]["p"][k], plain["rows"][12368][d]["p"][k])
+        # The merged bank keeps its own growth and is marked.
+        self.assertEqual(rows[588][d]["v"], plain["rows"][588][d]["v"])
+        self.assertEqual(rows[588][d]["acquisitions"], [{"target": "Target Bank", "closed": "2026-02-01"}])
+        self.assertEqual(rows[12368][d]["acquisitions"], [])
+        # Its own peer median is unaffected because it already excludes itself.
+        self.assertEqual(rows[588][d]["p"], plain["rows"][588][d]["p"])
+        # Before the close, and once the base quarter includes the deal, nothing changes.
+        self.assertEqual(rows[12368]["20251231"]["p"], plain["rows"][12368]["20251231"]["p"])
+        self.assertEqual(rows[588]["20251231"]["acquisitions"], [])
+        # Flags follow the adjusted median.
+        gap = rows[12368][d]["v"]["dep"] - rows[12368][d]["p"]["dep"]
+        self.assertAlmostEqual(rows[12368][d]["gap"], gap)
+
+    def test_bad_merger_rejected(self):
+        for bad in [{"cert": 1, "target": "X", "closed": "2026/02/01"},
+                    {"cert": 1, "target": "", "closed": "2026-02-01"},
+                    {"cert": "1", "target": "X", "closed": "2026-02-01"},
+                    "Comerica"]:
+            banks = copy.deepcopy(self.banks)
+            banks[0]["mergers"] = [bad]
+            with self.assertRaises(ValueError):
+                build.prepare(self.raw, banks)
+
+    def test_packaged_mergers_are_valid(self):
+        banks = json.loads((build.ROOT / "banks.json").read_text())
+        deals = build.merger_dates(banks)
+        self.assertIn(6672, deals)
+
     def test_packaged_notes_are_valid(self):
         build.load_notes(build.NOTES, json.loads((build.ROOT / "banks.json").read_text()))
 

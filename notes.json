@@ -27,7 +27,7 @@
     "cert": 11063,
     "quarter": "20230331",
     "metric": "dep",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q1 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q1 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -35,7 +35,7 @@
     "cert": 11063,
     "quarter": "20230331",
     "metric": "loan",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q1 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q1 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -43,7 +43,7 @@
     "cert": 11063,
     "quarter": "20230630",
     "metric": "dep",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q2 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q2 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -51,7 +51,7 @@
     "cert": 11063,
     "quarter": "20230630",
     "metric": "loan",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q2 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q2 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -59,7 +59,7 @@
     "cert": 11063,
     "quarter": "20230930",
     "metric": "dep",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q3 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q3 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -67,7 +67,7 @@
     "cert": 11063,
     "quarter": "20230930",
     "metric": "loan",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q3 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q3 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -75,7 +75,7 @@
     "cert": 11063,
     "quarter": "20231231",
     "metric": "dep",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q4 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q4 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -83,7 +83,7 @@
     "cert": 11063,
     "quarter": "20231231",
     "metric": "loan",
-    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q4 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 26, 2023, so Q4 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
     "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
     "link_label": "Read the FDIC release on the SVB purchase"
   },
@@ -123,7 +123,7 @@
     "cert": 588,
     "quarter": "20221231",
     "metric": "dep",
-    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q4 2022 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "question": "M&T absorbed People's United Bank on April 2, 2022, so Q4 2022 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
     "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
     "link_label": "Read the M&T–People's United merger announcement"
   },
@@ -131,7 +131,7 @@
     "cert": 588,
     "quarter": "20221231",
     "metric": "loan",
-    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q4 2022 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "question": "M&T absorbed People's United Bank on April 2, 2022, so Q4 2022 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
     "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
     "link_label": "Read the M&T–People's United merger announcement"
   },
@@ -139,7 +139,7 @@
     "cert": 588,
     "quarter": "20230331",
     "metric": "dep",
-    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q1 2023 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "question": "M&T absorbed People's United Bank on April 2, 2022, so Q1 2023 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
     "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
     "link_label": "Read the M&T–People's United merger announcement"
   },
@@ -147,7 +147,7 @@
     "cert": 588,
     "quarter": "20230331",
     "metric": "loan",
-    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q1 2023 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "question": "M&T absorbed People's United Bank on April 2, 2022, so Q1 2023 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
     "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
     "link_label": "Read the M&T–People's United merger announcement"
   },
