@@ -180,7 +180,9 @@ class MonitorTests(unittest.TestCase):
                 self.assertEqual(rows[12368][d]["p"][k], plain["rows"][12368][d]["p"][k])
         # The merged bank keeps its own growth and is marked.
         self.assertEqual(rows[588][d]["v"], plain["rows"][588][d]["v"])
-        self.assertEqual(rows[588][d]["acquisitions"], [{"target": "Target Bank", "closed": "2026-02-01"}])
+        self.assertEqual(rows[588][d]["acquisitions"], [{"target": "Target Bank", "closed": "2026-02-01",
+                                                          "cert": 1, "assisted": False, "method": "missing"}])
+        self.assertEqual(rows[588][d]["growthBasis"], "excluded")  # no target history, so it falls back
         self.assertEqual(rows[12368][d]["acquisitions"], [])
         # Its own peer median is unaffected because it already excludes itself.
         self.assertEqual(rows[588][d]["p"], plain["rows"][588][d]["p"])
@@ -190,6 +192,60 @@ class MonitorTests(unittest.TestCase):
         # Flags follow the adjusted median.
         gap = rows[12368][d]["v"]["dep"] - rows[12368][d]["p"]["dep"]
         self.assertAlmostEqual(rows[12368][d]["gap"], gap)
+
+    def target_raw(self, rows):
+        raw = copy.deepcopy(self.raw)
+        raw["targets"] = {"source": "x", "data": [{"data": dict(CERT=c, REPDTE=d, DEP=dep, LNLSNET=loan)}
+                                                   for c, d, dep, loan in rows]}
+        return raw
+
+    def test_pro_forma_growth(self):
+        banks = copy.deepcopy(self.banks)
+        banks[3]["mergers"] = [{"cert": 1, "target": "T1", "closed": "2026-02-01"},
+                               {"cert": 2, "target": "T2", "closed": "2026-02-01"}]
+        raw = self.target_raw([(1, "20250930", 5000000, 4000000), (2, "20250930", 1000, 0)])
+        p = build.prepare(raw, banks)
+        d, now, ago = "20260930", self.row(588, "20260930"), self.row(588, "20250930")
+        row = p["rows"][588][d]
+        self.assertEqual(row["growthBasis"], "pro_forma")
+        self.assertAlmostEqual(row["v"]["dep"], 100 * (now["DEP"] / (ago["DEP"] + 5000000 + 1000) - 1))
+        self.assertAlmostEqual(row["v"]["loan"], 100 * (now["LNLSNET"] / (ago["LNLSNET"] + 4000000) - 1))
+        self.assertAlmostEqual(row["reported"]["dep"], 100 * (now["DEP"] / ago["DEP"] - 1))
+        self.assertEqual({a["method"] for a in row["acquisitions"]}, {"pro_forma"})
+        # Pro forma banks stay in every peer median.
+        others = [p["rows"][c][d]["v"]["dep"] for c in (57957, 17534, 588)]
+        self.assertAlmostEqual(p["rows"][12368][d]["p"]["dep"], median(others))
+        self.assertEqual(p["rows"][12368][d]["n"]["dep"], 3)
+        # Outside the window, growth is as reported.
+        self.assertEqual(p["rows"][588]["20251231"]["growthBasis"], "reported")
+        # A missing target quarter falls back to exclusion for that quarter only.
+        p2 = build.prepare(self.target_raw([(1, "20250930", 5000000, 4000000)]), banks)
+        self.assertEqual(p2["rows"][588][d]["growthBasis"], "excluded")
+        self.assertEqual(p2["rows"][12368][d]["n"]["dep"], 2)
+        self.assertEqual([a["method"] for a in p2["rows"][588][d]["acquisitions"]], ["pro_forma", "missing"])
+
+    def test_assisted_deal_stays_excluded(self):
+        banks = copy.deepcopy(self.banks)
+        banks[3]["mergers"] = [{"cert": 1, "target": "Failed", "closed": "2026-02-01", "assisted": True}]
+        p = build.prepare(self.target_raw([(1, "20250930", 5000000, 4000000)]), banks)
+        row = p["rows"][588]["20260930"]
+        self.assertEqual((row["growthBasis"], row["acquisitions"][0]["method"]), ("excluded", "assisted"))
+        self.assertAlmostEqual(row["v"]["dep"], row["reported"]["dep"])
+        self.assertEqual(p["rows"][12368]["20260930"]["n"]["dep"], 2)
+        banks[3]["mergers"][0]["assisted"] = "yes"
+        with self.assertRaises(ValueError):
+            build.prepare(self.raw, banks)
+
+    def test_target_rows_count_as_data_changes(self):
+        a = self.target_raw([(1, "20250930", 5, 4)])
+        b = self.target_raw([(1, "20250930", 6, 4)])
+        self.assertTrue(build.data_changed(a, b))
+        self.assertFalse(build.data_changed(a, copy.deepcopy(a)))
+
+    def test_target_query(self):
+        url = build.target_query([983, 873], "20261231")
+        self.assertIn("CERT%3A983%20OR%20CERT%3A873", url)
+        self.assertIn("DEP,LNLSNET", url)
 
     def test_bad_merger_rejected(self):
         for bad in [{"cert": 1, "target": "X", "closed": "2026/02/01"},

@@ -29,7 +29,7 @@
 <style>
 :root{--ink:#112e39;--sea:#00796c;--mist:#e3f5ef;--blue:#596a96;--faint:#f4f7f8;--muted:#506875;--rule:#dce5e6;--gold:#935416}
 *{box-sizing:border-box}body{margin:0;background:var(--faint);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;cursor:pointer}button,a,select{touch-action:manipulation}button{padding:0;border:0;background:none}a{text-underline-offset:3px;color:var(--sea);font-weight:600}button:hover,summary:hover,a:hover{text-decoration:underline;text-underline-offset:3px}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db8b30;outline-offset:3px}
-main,header>div{max-width:1180px;width:93%;margin:auto}header{background:var(--ink);color:white}header>div,.brand,.row,.tool,.legend,.labelbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div,.row,.labelbar{justify-content:space-between}header>div{min-height:60px;padding:10px 0}.brand{font-weight:650;font-size:16px;letter-spacing:-.25px;gap:10px}.brand svg{width:27px;height:25px}.tool{gap:9px}.tool button{color:white;font-size:13px;font-weight:600;border:1px solid #647d84;padding:7px 12px;border-radius:6px}.tool .export{background:#bdedde;color:#103f3c;border-color:#bdedde}.top{padding:29px 0 20px}h1,h2,h3,p{margin:0}h1{font:500 clamp(30px,3.4vw,43px)/1.18 Georgia,serif;letter-spacing:-1.25px;margin:4px 0 6px}h2{font-size:18px;line-height:1.25;letter-spacing:-.4px}h3{font-size:15px}small,.dim,.note{font-size:13px;color:var(--muted)}.label,.caps,label{display:block;font:bold 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.32px;text-transform:uppercase;color:var(--sea)}label{color:var(--muted);font-size:10px;letter-spacing:1px}select{display:block;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;margin-top:5px;border:1px solid #bacbce;background:#fff;border-radius:6px;padding:10px 26px 10px 11px;color:var(--ink);max-width:100%}.filters{display:flex;gap:12px}.panel{background:white;border:1px solid var(--rule);border-radius:12px;min-width:0}section,.brief{padding:21px 24px}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.big{font-size:34px;line-height:1.1;letter-spacing:-1px;color:var(--sea);font-weight:650}.readout{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:13px 0 5px}.gap{color:var(--muted);font-size:14px}.legend{gap:18px;font-size:12px;font-weight:600;margin-bottom:5px}.legend span{display:flex;gap:7px;align-items:center}.legend span:before{content:"";width:23px;border-top:3px solid var(--sea)}.legend span+span:before{border-top:2px dashed var(--blue)}#plot{position:relative;min-height:175px}#plot svg{display:block;width:100%;overflow:visible}#plot svg text{fill:var(--muted);font-size:11px}#plot .tip{position:absolute;background:#102f3a;color:white;padding:8px 12px;font-size:12px;line-height:1.65;pointer-events:none;border-radius:7px;top:1px;box-shadow:0 3px 5px #0001}#metric{margin:0;font-size:14px;padding:7px 8px}.brief{background:#10343e;color:white;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.brief .caps{color:#a4e5d1}.brief h2{font:500 25px/1.16 Georgia,serif;letter-spacing:-.48px}.brief p{color:#e0edf0;font-size:14px}.brief .question{border-top:1px solid #42616b;padding-top:12px;width:100%;margin-top:auto}#check{display:block;color:#fff;font-size:15px;line-height:1.38;margin-top:4px}#follow{font-size:13px;color:#a4e5d1}#status{font-size:12px;font-weight:650;color:var(--gold);padding:4px 9px;border-radius:4px;background:#fff1d8}#status[hidden]{display:none}.matrix{padding:19px 0 0;overflow:hidden}.matrix .row{margin:0 24px 15px}.scroller{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;line-height:1.25}th,td{padding:11px 13px;border-top:1px solid var(--rule)}th{font-weight:600}td{font-size:14px}td small.count{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px}td small.acq{display:block;font-size:10.5px;font-weight:500;color:var(--gold);margin-top:2px}th:first-child,td:first-child{text-align:left;padding-left:24px}th:last-child,td:last-child{padding-right:24px}thead th{background:#f4f8f9;color:var(--muted);font-size:12px;white-space:normal}thead button{min-width:64px}thead th.active{color:#055e56;background:#d8f1e9}tbody tr.selected{background:var(--mist);color:#004f49;box-shadow:inset 4px 0 var(--sea)}tbody tr.selected td{font-weight:bold}th button{font-weight:650}tbody th{font-size:14px}th small{font-size:11px;font-weight:500;margin-left:5px}tfoot tr{background:#f7fafb;font-weight:600;font-size:14px}.note{font-size:12px;padding:12px 24px;border-top:1px solid var(--rule)}.note a{font-weight:500}.secondary{margin-top:16px;padding:0}summary{cursor:pointer;font-size:15px;font-weight:600;padding:17px 24px}.methods{padding:0 24px 18px;font-size:14px}.methods p{margin:8px 0}.sources{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:14px}.methods ul{padding-left:17px;line-height:1.6}.methods li{margin:7px 0}.methods .scroller{margin:12px 0}code{font:13px/1.4 monospace;color:#264b58}footer{padding:16px 0 26px;display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;color:var(--muted);font-size:12px}#pending{background:#fff2d4;color:#694400;padding:10px;margin-bottom:12px;border-radius:6px}#pending:empty{display:none}.groups td,.groups th{background:#fff!important;border-top:0;padding-top:4px;padding-bottom:6px;font:bold 10px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--sea);text-align:center}.gstart{border-left:1px solid var(--rule)}.empty{color:var(--muted);font-size:14px;padding:50px 0;text-align:center}
+main,header>div{max-width:1180px;width:93%;margin:auto}header{background:var(--ink);color:white}header>div,.brand,.row,.tool,.legend,.labelbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div,.row,.labelbar{justify-content:space-between}header>div{min-height:60px;padding:10px 0}.brand{font-weight:650;font-size:16px;letter-spacing:-.25px;gap:10px}.brand svg{width:27px;height:25px}.tool{gap:9px}.tool button{color:white;font-size:13px;font-weight:600;border:1px solid #647d84;padding:7px 12px;border-radius:6px}.tool .export{background:#bdedde;color:#103f3c;border-color:#bdedde}.top{padding:29px 0 20px}h1,h2,h3,p{margin:0}h1{font:500 clamp(30px,3.4vw,43px)/1.18 Georgia,serif;letter-spacing:-1.25px;margin:4px 0 6px}h2{font-size:18px;line-height:1.25;letter-spacing:-.4px}h3{font-size:15px}small,.dim,.note{font-size:13px;color:var(--muted)}.label,.caps,label{display:block;font:bold 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.32px;text-transform:uppercase;color:var(--sea)}label{color:var(--muted);font-size:10px;letter-spacing:1px}select{display:block;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;margin-top:5px;border:1px solid #bacbce;background:#fff;border-radius:6px;padding:10px 26px 10px 11px;color:var(--ink);max-width:100%}.filters{display:flex;gap:12px}.panel{background:white;border:1px solid var(--rule);border-radius:12px;min-width:0}section,.brief{padding:21px 24px}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.big{font-size:34px;line-height:1.1;letter-spacing:-1px;color:var(--sea);font-weight:650}.readout{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:13px 0 5px}.gap{color:var(--muted);font-size:14px}.legend{gap:18px;font-size:12px;font-weight:600;margin-bottom:5px}.legend span{display:flex;gap:7px;align-items:center}.legend span:before{content:"";width:23px;border-top:3px solid var(--sea)}.legend span+span:before{border-top:2px dashed var(--blue)}#plot{position:relative;min-height:175px}#plot svg{display:block;width:100%;overflow:visible}#plot svg text{fill:var(--muted);font-size:11px}#plot .tip{position:absolute;background:#102f3a;color:white;padding:8px 12px;font-size:12px;line-height:1.65;pointer-events:none;border-radius:7px;top:1px;box-shadow:0 3px 5px #0001}#metric{margin:0;font-size:14px;padding:7px 8px}.brief{background:#10343e;color:white;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.brief .caps{color:#a4e5d1}.brief h2{font:500 25px/1.16 Georgia,serif;letter-spacing:-.48px}.brief p{color:#e0edf0;font-size:14px}#body p{margin:0 0 7px}#body p:last-child{margin:0}#body b{color:#a4e5d1;font-weight:650}.brief .question{border-top:1px solid #42616b;padding-top:12px;width:100%;margin-top:auto}#check{display:block;color:#fff;font-size:15px;line-height:1.38;margin-top:4px}#follow{font-size:13px;color:#a4e5d1}#status{font-size:12px;font-weight:650;color:var(--gold);padding:4px 9px;border-radius:4px;background:#fff1d8}#status[hidden]{display:none}.matrix{padding:19px 0 0;overflow:hidden}.matrix .row{margin:0 24px 15px}.scroller{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;line-height:1.25}th,td{padding:11px 13px;border-top:1px solid var(--rule)}th{font-weight:600}td{font-size:14px}td small.count{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px}td small.pf{color:var(--sea)!important}td small.acq{display:block;font-size:10.5px;font-weight:500;color:var(--gold);margin-top:2px}th:first-child,td:first-child{text-align:left;padding-left:24px}th:last-child,td:last-child{padding-right:24px}thead th{background:#f4f8f9;color:var(--muted);font-size:12px;white-space:normal}thead button{min-width:64px}thead th.active{color:#055e56;background:#d8f1e9}tbody tr.selected{background:var(--mist);color:#004f49;box-shadow:inset 4px 0 var(--sea)}tbody tr.selected td{font-weight:bold}th button{font-weight:650}tbody th{font-size:14px}th small{font-size:11px;font-weight:500;margin-left:5px}tfoot tr{background:#f7fafb;font-weight:600;font-size:14px}.note{font-size:12px;padding:12px 24px;border-top:1px solid var(--rule)}.note a{font-weight:500}.secondary{margin-top:16px;padding:0}summary{cursor:pointer;font-size:15px;font-weight:600;padding:17px 24px}.methods{padding:0 24px 18px;font-size:14px}.methods p{margin:8px 0}.sources{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:14px}.methods ul{padding-left:17px;line-height:1.6}.methods li{margin:7px 0}.methods .scroller{margin:12px 0}code{font:13px/1.4 monospace;color:#264b58}footer{padding:16px 0 26px;display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;color:var(--muted);font-size:12px}#pending{background:#fff2d4;color:#694400;padding:10px;margin-bottom:12px;border-radius:6px}#pending:empty{display:none}.groups td,.groups th{background:#fff!important;border-top:0;padding-top:4px;padding-bottom:6px;font:bold 10px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--sea);text-align:center}.gstart{border-left:1px solid var(--rule)}.empty{color:var(--muted);font-size:14px;padding:50px 0;text-align:center}
 @media(max-width:940px){.grid{grid-template-columns:1fr}.brief h2{font-size:23px}.top{padding:20px 0 15px}.filters{align-items:stretch}.matrix thead th,.matrix td,.matrix th{padding:10px 9px}.matrix th:first-child{padding-left:16px}.matrix .row{margin:0 16px 12px}.note{padding:12px 16px}section,.brief{padding:17px 16px}.brief{gap:9px}.brief .question{margin-top:0}}
 @media(max-width:660px){main,header>div{width:94%}header>div{gap:8px;min-height:54px}.brand{font-size:14px;gap:6px}.brand svg{width:22px}.tool button{font-size:12px;padding:6px 8px}.top{gap:13px}.filters{width:100%;gap:9px}.filters label:first-child{flex:1}.filters select{width:100%;font-size:14px;padding:10px 8px}#metric{width:100%}.labelbar{gap:7px}.readout{gap:5px 9px}.big{font-size:28px}.gap{font-size:12px}.matrix .row{gap:5px}.matrix table{min-width:1700px}.matrix tr th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 #dce5e6;z-index:2}.matrix tr.selected th:first-child{background:var(--mist)}.matrix tr th small{display:none}.matrix th:first-child{padding-left:10px}summary{padding:16px}.methods{padding:0 14px 15px}h1{letter-spacing:-1px}.tool{gap:6px}.methods th:first-child{padding-left:8px}.legend{gap:12px}.legend span:before{width:16px}.note{font-size:12px}}
 @media print{@page{size:landscape;margin:9mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,header>div{width:100%;max-width:none}.tool,.matrix .row .dim,#follow,.tip,header,summary,.expand,.private,.controls{display:none!important}.secondary{border:0}.grid{grid-template-columns:1.5fr 1fr;gap:10px;margin-bottom:10px}.top{padding:0 0 10px}h1{font-size:27px}.brief,section{padding:13px 16px}.brief{gap:8px}.brief h2{font-size:21px}.brief p,#check{font-size:13px}.legend{font-size:11px}select{appearance:none;border:0;padding:0}.matrix table{min-width:0;width:100%}.matrix th,.matrix td,.matrix th:first-child,.matrix th:last-child,.matrix td:last-child{padding:7px 9px;font-size:12px}.matrix{padding-top:10px}.matrix .row{margin-bottom:8px}.scroller{overflow:visible}#plot{min-height:110px}#plot svg{height:154px}footer,.note{padding-top:8px;padding-bottom:8px;font-size:11px}#metric{width:auto;padding:0}#status{padding:2px 6px}.readout{margin:6px 0 4px}.big{font-size:26px}.panel{break-inside:avoid}}
@@ -108,7 +108,7 @@ tbody tr.out{color:var(--muted)}tbody tr.out th small:after{content:" · not in 
 <div class="legend"><span id="series"></span><span id="peerLegend">Peer median</span></div>
 <div id="plot"></div>
 </section>
-<aside class="panel brief" aria-live="polite"><div class="caps" id="briefLabel"></div><h2 id="headline"></h2><p id="body"></p>
+<aside class="panel brief" aria-live="polite"><div class="caps" id="briefLabel"></div><h2 id="headline"></h2><div id="body"></div>
 <div class="question"><div class="caps">Research question</div><span id="check"></span></div>
 <a href="#" id="follow" target="_blank" rel="noopener">Review parent filings</a>
 <div class="private"><label for="privateNote" class="caps">Your private note</label><textarea id="privateNote" rows="3" placeholder="Saved in this browser only. Not shared or published."></textarea><small id="noteStatus"></small></div></aside>
@@ -123,7 +123,7 @@ tbody tr.out{color:var(--muted)}tbody tr.out th small:after{content:" · not in 
 <details class="panel secondary"><summary>Sources, calculations and underlying balances</summary>
 <div class="methods" id="methods"></div></details>
 <section class="panel about" id="about" aria-labelledby="aboutTitle"><h2 id="aboutTitle">About this project</h2>
-<p>Regional Bank Monitor compares 12 large U.S. regional banks quarter by quarter on deposit and loan growth, profitability, credit quality, funding and capital. Each bank is measured against a peer median that leaves out the bank itself and, for growth, any bank whose numbers include an acquisition. Flags, notes and a stress test point to questions worth researching.</p>
+<p>Regional Bank Monitor compares 12 large U.S. regional banks quarter by quarter on deposit and loan growth, profitability, credit quality, funding and capital. Each bank is measured against a peer median that leaves out the bank itself. Growth after an acquisition is pro forma, so it measures organic change. Flags, notes and a stress test point to questions worth researching.</p>
 <dl><dt>Data sources</dt><dd><a href="https://banks.data.fdic.gov/bankfind-suite/bankfind" target="_blank" rel="noopener">FDIC BankFind Suite</a> for bank-level Call Report data, and <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a> for parent company earnings releases (Form 8-K, Item 2.02).</dd>
 <dt>Update schedule</dt><dd>FDIC data refreshes every Tuesday at 13:17 UTC. Banks file about 30 days after quarter end, and complete FDIC data usually follows within about eight weeks. EDGAR is checked every day at 12:41 UTC.</dd>
 <dt>Built by</dt><dd>{{AUTHOR}}{{PROFILE_LINKS}}</dd></dl></section>
@@ -139,7 +139,6 @@ const tags={dep:'Deposit growth YoY',loan:'Net loan growth YoY',nim:'Net interes
 const groups=[['Growth',['dep','loan']],['Profitability',['nim','eff','roa']],['Credit',['ncl','ncla','nco','cov','cova','cre']],['Funding',['ldr','mix','unins','cod']],['Capital',['cet1','aoci']]];
 const short={dep:'Deposits YoY',loan:'Net loans YoY',nim:'Net interest margin',eff:'Efficiency ratio',ncl:'Noncurrent loans',cre:'CRE proxy / capital',ldr:'Loans / deposits',mix:'Noninterest share',unins:'Uninsured share',cet1:'CET1 ratio',aoci:'Securities losses / CET1',roa:'Return on assets',cod:'Cost of deposits',nco:'Net charge-offs',cov:'Reserve coverage',ncla:'Noncurrent ex-guaranteed',cova:'Coverage ex-guaranteed'};
 const keys=groups.flatMap(g=>g[1]), starts=new Set(groups.map(g=>g[1][0]));
-const ask={dep:'Did customers move cash elsewhere, or did the bank choose to let expensive deposits run off?',loan:'Which loan categories grew, and how much came from acquisitions or a change in reserves?',nim:'Did asset yields improve, or did deposit costs fall? Which effect could last another quarter?',eff:'Did expenses change, or did a one-time revenue item move the ratio?',ncl:'Which loan category explains the move, and do net charge-offs point in the same direction?',cre:'Which property types drive the change? Check loan maturities, recent acquisitions and the full CRE disclosures.',ldr:'How much of the change came from deposit balances, and how is new lending being funded?',mix:'Did noninterest-bearing balances change, or did the total deposit base move around them?',unins:'How much of the uninsured base is operating accounts of business clients, and how quickly could it leave in a stress?',cet1:'Is capital rising from earnings or from slower balance sheet growth, and how much will buybacks, dividends or deals draw it down?',aoci:'How much of the valuation gap comes from each securities portfolio, and what could force a sale before maturity?',roa:'Did core earnings drive the quarter, or did provisions, securities gains or losses, or one-time items?',cod:'Are deposit costs following market rates, and is the bank paying up to hold or win balances?',nco:'Which loan categories produced the losses, and were they already reserved for or classified as noncurrent?',cov:'Is the allowance keeping pace with noncurrent loans, and how much of the noncurrent book is well secured?',ncla:'Which loan categories are noncurrent once government-guaranteed balances are set aside?',cova:'Does the allowance cover the noncurrent loans that carry real loss risk, and how is that changing?'};
 const labels={dep:'Deposit growth',loan:'Net loan growth',nim:'Margin',eff:'Efficiency ratio',ncl:'Noncurrent loan ratio',cre:'CRE concentration estimate',ldr:'Loans to deposits',mix:'Noninterest share',unins:'Uninsured deposit share',cet1:'CET1 ratio',aoci:'Unrealized loss ratio',roa:'Return on assets',cod:'Cost of deposits',nco:'Net charge-off ratio',cov:'Reserve coverage',ncla:'Noncurrent ratio excluding guaranteed loans',cova:'Reserve coverage excluding guaranteed loans'};
 const coreCols=['DEP','LNLSNET','NIMYQ','NCLNLSR','EEFFQR','LNLSDEPR','DEPNIDOM','DEPDOM'];
 const riskCols=['DEPUNINS','SCAA','SCAF','SCHA','SCHF','RBCT1C','RBCT1CER','RBC','LNRECONS','LNREMULT','LNRENROT'];
@@ -155,6 +154,7 @@ const nPeers=(row,k)=>row&&row.n?row.n[k]:0;
 // What the bank is compared with: the peer median, the one peer's name, or nothing.
 const peerName=(row,k)=>nPeers(row,k)===1?B.find(x=>x.cert===row.only[k]).label:'the peer median';
 const peerTag=(row,k)=>nPeers(row,k)===0?NOPEER:nPeers(row,k)===1?peerName(row,k):'Peer median · '+nb(row,k);
+const joinAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const diff=(a,b)=>a==null||b==null?null:a-b;
 const gapText=(x,k)=>x==null?'n/a':bp(k)?fmt(x*100,0,true)+' bp':fmt(x,2,true)+' pp';
 const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
@@ -162,7 +162,11 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const set=(id,t)=>$(id).textContent=t;
 // --- Live peer group and review threshold --------------------------------
 const peerSet=new Set(B.map(b=>b.cert));let threshold=D.threshold;
-const hasAcq=(c,d)=>!!(D.rows[c][d].acquisitions&&D.rows[c][d].acquisitions.length);
+// Pro forma banks stay in growth medians. Banks whose growth still includes an acquisition
+// (FDIC-assisted deals, or targets without history) are left out, as in build.py.
+const hasAcq=(c,d)=>D.rows[c][d].growthBasis==='excluded';
+const growthTag=row=>row.growthBasis==='pro_forma'?'<small class="acq pf" title="Organic growth: the year-ago base adds the acquired bank">pro forma</small>':row.growthBasis==='excluded'?'<small class="acq" title="Reported growth includes acquired balances, so it is left out of peer medians">includes acquisition</small>':'';
+const dealText=a=>a.target+' (closed '+a.closed+')';
 function recompute(){
  // Same rules as build.py: leave out the bank itself, banks outside the peer group, gaps, and for
  // deposit and loan growth any bank whose growth includes an acquisition.
@@ -198,7 +202,7 @@ function compactTable(s){
  const change=(cert)=>{const v=D.rows[cert][d].v[k],pv=prevD?D.rows[cert][prevD].v[k]:growth(k)?null:D.levels[cert][D.allDates[s.pos-1]][k];return v==null||pv==null?'—':gapText(v-pv,k)};
  let h='<thead><tr><th scope="col">Operating bank</th><th scope="col" class="active"><button data-metric="'+k+'" aria-pressed="true" title="Show the chart">'+short[k]+'</button></th><th scope="col">Change since last quarter</th><th scope="col">Rank, highest first</th></tr></thead><tbody>';
  for(const b of B){const row=D.rows[b.cert][d],at=group.findIndex(x=>x.cert===b.cert);
-  h+='<tr class="'+(b.cert===c?'selected':'')+(peerSet.has(b.cert)?'':' out')+'"><th scope="row"><button data-bank="'+b.cert+'" aria-pressed="'+(b.cert===c)+'">'+esc(b.label)+'</button><small>'+esc(b.ticker)+'</small></th><td>'+pct(row.v[k],growth(k))+(row.acquisitions&&row.acquisitions.length&&growth(k)?'<small class="acq">includes acquisition</small>':'')+(oneOff(b.cert,d,k)||oneOff(b.cert,d)?'<small class="oneoff">one-time item</small>':'')+'</td><td>'+change(b.cert)+'</td><td>'+(at<0?'—':(at+1)+' of '+group.length)+'</td></tr>'}
+  h+='<tr class="'+(b.cert===c?'selected':'')+(peerSet.has(b.cert)?'':' out')+'"><th scope="row"><button data-bank="'+b.cert+'" aria-pressed="'+(b.cert===c)+'">'+esc(b.label)+'</button><small>'+esc(b.ticker)+'</small></th><td>'+pct(row.v[k],growth(k))+(growth(k)?growthTag(row):'')+(oneOff(b.cert,d,k)||oneOff(b.cert,d)?'<small class="oneoff">one-time item</small>':'')+'</td><td>'+change(b.cert)+'</td><td>'+(at<0?'—':(at+1)+' of '+group.length)+'</td></tr>'}
  const pc=nPeers(r,k)&&prevD&&nPeers(D.rows[c][prevD],k)?gapText(r.p[k]-D.rows[c][prevD].p[k],k):'—';
  return h+'</tbody><tfoot><tr><th scope="row">'+footLabel(r,[k])+'</th><td>'+peerCell(r,k)+'</td><td>'+pc+'</td><td>—</td></tr></tfoot>';
 }
@@ -208,74 +212,160 @@ function showTable(s){
  $('compare').classList.toggle('compact',compact);
  const {c,d,k,r}=s;
  let h='<thead><tr class="groups"><td></td>'+groups.map(([g,ks])=>'<th scope="colgroup" colspan="'+ks.length+'" class="gstart">'+g+'</th>').join('')+'</tr><tr><th scope="col">Operating bank</th>'+keys.map(j=>'<th scope="col" class="'+(k===j?'active ':'')+(starts.has(j)?'gstart':'')+'"><button data-metric="'+j+'" aria-pressed="'+(k===j)+'" title="'+tags[j]+'">'+short[j]+'</button></th>').join('')+'</tr></thead><tbody>';
- const cells=(v,acq,cb)=>keys.map(j=>'<td class="'+(starts.has(j)?'gstart':'')+'">'+pct(v[j],growth(j))+(acq&&acq.length&&growth(j)?'<small class="acq">includes acquisition</small>':'')+(cb&&oneOff(cb,d,j)?'<small class="oneoff">one-time item</small>':'')+'</td>').join('');
- const merged=[];
+ const cells=(v,row,cb)=>keys.map(j=>'<td class="'+(starts.has(j)?'gstart':'')+'">'+pct(v[j],growth(j))+(row&&growth(j)?growthTag(row):'')+(cb&&oneOff(cb,d,j)?'<small class="oneoff">one-time item</small>':'')+'</td>').join('');
+ const merged=[],proforma=[];
  const marked=[];
- for(const b of B){const row=D.rows[b.cert][d];if(row.events.length)marked.push(b.label);if(row.acquisitions&&row.acquisitions.length)merged.push(b.label);
- h+='<tr class="'+(b.cert===c?'selected':'')+(peerSet.has(b.cert)?'':' out')+'"><th scope="row"><button data-bank="'+b.cert+'" aria-pressed="'+(b.cert===c)+'">'+esc(b.label)+'</button><small>'+esc(b.ticker)+'</small>'+(oneOff(b.cert,d)?'<span class="oneoff" title="See the research note">one-time item</span>':'')+'</th>'+cells(row.v,row.acquisitions,b.cert)+'</tr>'}
+ for(const b of B){const row=D.rows[b.cert][d];if(row.events.length)marked.push(b.label);if(row.growthBasis==='excluded')merged.push(b.label);if(row.growthBasis==='pro_forma')proforma.push(b.label);
+ h+='<tr class="'+(b.cert===c?'selected':'')+(peerSet.has(b.cert)?'':' out')+'"><th scope="row"><button data-bank="'+b.cert+'" aria-pressed="'+(b.cert===c)+'">'+esc(b.label)+'</button><small>'+esc(b.ticker)+'</small>'+(oneOff(b.cert,d)?'<span class="oneoff" title="See the research note">one-time item</span>':'')+'</th>'+cells(row.v,row,b.cert)+'</tr>'}
  $('compare').innerHTML=h+'</tbody><tfoot><tr><th scope="row">'+footLabel(r,keys)+'</th>'+keys.map(j=>'<td class="'+(starts.has(j)?'gstart':'')+'">'+peerCell(r,j)+'</td>').join('')+'</tr></tfoot>';
  if(compact)$('compare').innerHTML=compactTable(s);
  const none=B.every(b=>b.cert===c||!peerSet.has(b.cert));
- $('events').innerHTML=(none?'<b>'+NOPEER+'.</b> Select at least one other bank in the peer group. ':'')+'Each median uses the peer group without the selected bank. With one peer, the table names that bank instead. The count under it shows how many banks it includes. A dash means no data. Growth compares the same quarter a year ago.'+(merged.length?' Deposit and loan growth medians leave out '+esc(merged.join(', '))+' this quarter because their growth includes an acquisition.':'')+(marked.length?'<br>'+link(eventURL,'Review structure changes')+' for '+esc(marked.join(', '))+'. The FDIC lists a structure-change code in the last four quarters, so reported growth can include acquired or sold balances.':'');
+ $('events').innerHTML=(none?'<b>'+NOPEER+'.</b> Select at least one other bank in the peer group. ':'')+'Each median uses the peer group without the selected bank. With one peer, the table names that bank instead. The count under it shows how many banks it includes. A dash means no data. Growth compares the same quarter a year ago.'+(proforma.length?' Growth for '+esc(joinAnd(proforma))+' is pro forma: the year-ago base adds the acquired bank, so it measures organic growth and stays in the medians.':'')+(merged.length?' Deposit and loan growth medians leave out '+esc(joinAnd(merged))+' this quarter because reported growth includes an FDIC-assisted deal or a target without FDIC history.':'')+(marked.length?'<br>'+link(eventURL,'Review structure changes')+' for '+esc(marked.join(', '))+'. The FDIC lists a structure-change code in the last four quarters, so reported growth can include acquired or sold balances.':'');
  $('status').hidden=!r.flag; set('status',s.b.label+' · Review deposit growth');
  set('printGroup','Peer group: '+(B.filter(b=>peerSet.has(b.cert)).map(b=>b.ticker).join(', ')||'none selected')+'. Deposit review threshold: '+fmt(threshold)+' pp.');
 }
-function showBrief(s){
- const {c,d,k,b,r,i,pos}=s,L=D.levels[c],now=D.raw[c][d],old=D.raw[c][D.allDates[pos-4]],prev=D.raw[c][D.allDates[pos-1]];
- const v=r.v[k],p=r.p[k],g=diff(v,p);
- set('briefLabel',q(d)+'  /  Research note');
- let head,body;
- if(v==null){
-  head=labels[k]+' is not available';
-  body=hasRisk?'The FDIC has no usable value for '+b.label+' in '+q(d)+'. The peer median uses the banks that do report it.':'This snapshot was saved before the risk metrics were added. They load on the next data refresh, either the scheduled update or a manual refresh (see the README).';
- }else{
-  const who=peerName(r,k);
-  head=labels[k]+(p==null?'':Math.abs(g)<.005?' matches '+who:g<0?' is below '+who:' is above '+who);
-  body='The ratio was '+pct(v)+(p==null?'':nPeers(r,k)===1?' versus '+pct(p)+' at '+who:' versus a peer median of '+pct(p)+' ('+nb(r,k)+')')+'. ';
-  if(growth(k)){
-   const field=k==='dep'?'DEP':'LNLSNET';
-   body=b.label+' moved from $'+fmt(old[field]/1e6)+'B to $'+fmt(now[field]/1e6)+'B over the year. '+(k==='dep'?'Deposits':'Net loans')+' changed '+pct((now[field]/prev[field]-1)*100,true)+' since last quarter.';
-   if(k==='dep'&&r.flag){head='Deposit growth has lagged peers';body='The gap to peers was '+fmt(D.rows[c][dates[i-1]].gap,2,true)+' percentage points in '+q(dates[i-1])+' and '+fmt(g,2,true)+' in '+q(d)+'. The share of domestic deposits paying no interest went from '+pct(100*old.DEPNIDOM/old.DEPDOM)+' to '+pct(r.v.mix)+' over the year.'}
-   const acq=r.acquisitions||[];
-   if(acq.length){head=labels[k]+' includes acquisition';body+=' Growth includes acquired balances from '+acq.map(a=>a.target+' (closed '+a.closed+')').join(' and ')+'. This bank is left out of the other banks\u2019 deposit and loan growth medians for '+q(d)+'.'}
-   else if(r.events.length)body+=' The FDIC lists a structure-change code for this bank in the last four quarters, so check whether acquired or sold balances are in these numbers.';
+// --- Research note: what changed, what explains it, why it matters --------
+// Each figure appears once per note. Every sentence offers a version without numbers,
+// used when a figure was already said.
+const better=new Set(['dep','loan','nim','roa','mix','cet1','cov','cova']),worse=new Set(['eff','ncl','ncla','nco','cod','cre','unins','aoci']);
+const noun={dep:'deposit growth',loan:'net loan growth',nim:'the margin',eff:'the efficiency ratio',ncl:'the noncurrent loan ratio',cre:'the CRE concentration estimate',ldr:'the loan-to-deposit ratio',mix:'the noninterest-bearing share of deposits',unins:'the uninsured deposit share',cet1:'the CET1 ratio',aoci:'the unrealized loss ratio',roa:'return on assets',cod:'the cost of deposits',nco:'the net charge-off ratio',cov:'reserve coverage',ncla:'the noncurrent ratio excluding guaranteed loans',cova:'reserve coverage excluding guaranteed loans'};
+const related={dep:['cod','mix','unins'],loan:['dep','ldr','nco'],nim:['cod','ldr','mix'],roa:['nim','eff','nco'],eff:['nim','roa'],ncl:['nco','cov','ncla'],ncla:['ncl','cova','nco'],nco:['ncl','cov'],cov:['ncl','nco'],cova:['ncla','cov'],cre:['cet1','loan','ncl'],ldr:['loan','dep','cod'],mix:['cod','dep','nim'],unins:['mix','dep','aoci'],cet1:['roa','aoci','loan'],aoci:['cet1','unins'],cod:['mix','dep','nim']};
+const tol=j=>bp(j)?.05:growth(j)?.5:1;
+const NUM=/\$?\d[\d,]*(?:\.\d+)?\s?(?:%|pp|bp|B\b|banks?\b)/g;
+const numbersIn=t=>(t.match(NUM)||[]).map(x=>x.replace(/[^\d.]/g,''));
+function noteWriter(){const used=new Set();
+ return (...alts)=>{for(const a of alts){if(!a)continue;const ns=numbersIn(a);if(new Set(ns).size===ns.length&&ns.every(x=>!used.has(x))){ns.forEach(x=>used.add(x));return a}}return ''}}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+// Where a bank sits against peers (1 above, 0 in line, -1 below) and how the measure moved.
+function standing(row,j){const v=row.v[j],p=row.p[j];if(v==null||p==null||!nPeers(row,j))return null;const g=v-p;return Math.abs(g)<tol(j)?0:Math.sign(g)}
+function trend(s,j){const {c,d,pos,i}=s,v=D.rows[c][d].v[j];
+ const v0=growth(j)?(i>0?D.rows[c][dates[i-1]].v[j]:null):(D.levels[c][D.allDates[pos-4]]||{})[j];
+ if(v==null||v0==null)return null;const x=v-v0;return Math.abs(x)<tol(j)?0:Math.sign(x)}
+const helps=(row,j)=>{const st=standing(row,j);return st==null||st===0?0:better.has(j)?st:worse.has(j)?-st:0};
+function describe(s,j){const st=standing(s.r,j),tr=trend(s,j);if(st==null&&tr==null)return null;
+ const where=st==null?'':st===0?'in line with peers':st>0?'above peers':'below peers';
+ const move=tr==null?'':growth(j)?(tr===0?'steady since last quarter':tr>0?'faster than last quarter':'slower than last quarter'):(tr===0?'little changed over the year':tr>0?'up over the year':'down over the year');
+ return noun[j]+' is '+[where,move].filter(Boolean).join(' and ')}
+// How the related measures combine with the selected one.
+function combine(s,k){const r=s.r,st=j=>standing(r,j),tr=j=>trend(s,j),out=[];
+ if(k==='dep'||k==='cod'||k==='mix'||k==='unins'){
+  const dg=st('dep'),cd=st('cod');
+  if(dg!=null&&cd!=null){
+   if(dg<0&&cd>0)out.push('Paying more than peers has not kept balances growing, which points to customers moving money rather than a pricing choice.');
+   else if(dg<0)out.push('The bank pays no more than peers for deposits, so slower growth may partly be a choice to let rate-sensitive balances leave.');
+   else if(dg>0&&cd>0)out.push('Growth is coming at a higher price than peers pay.');
+   else if(dg>0)out.push('The bank is adding deposits without paying up for them, a sign of a strong customer franchise.');
+   else if(cd>0)out.push('Paying more than peers is only keeping growth in line with theirs.');}
+  if(tr('mix')<0)out.push('A falling noninterest-bearing share means customers are moving cash into accounts that pay interest, which raises funding costs.');
+  else if(tr('mix')>0)out.push('A rising noninterest-bearing share is holding funding costs down.');
+  if(k==='unins'&&st('unins')>0)out.push('A larger uninsured base makes those balances more sensitive to confidence.');}
+ if(k==='loan'||k==='ldr'){const L=r.v.loan,Dg=r.v.dep;
+  if(L!=null&&Dg!=null)out.push(L>Dg+tol('loan')?'Loans are growing faster than deposits, so new lending draws on liquidity or wholesale funding.':Dg>L+tol('loan')?'Deposits are growing faster than loans, which builds liquidity but leaves more funding in lower-yielding assets.':'Loans and deposits are growing at a similar pace, so the funding mix is stable.');
+  if(k==='loan'&&st('nco')>0)out.push('Charge-offs above peers argue for checking whether growth is stretching underwriting.');}
+ if(k==='nim'){
+  if(st('cod')>0)out.push('Higher deposit costs than peers weigh on the margin.');else if(st('cod')<0)out.push('Lower deposit costs than peers support the margin.');
+  if(st('ldr')>0)out.push('A higher loan-to-deposit ratio puts more of the balance sheet into higher-yielding loans.');else if(st('ldr')<0)out.push('A lower loan-to-deposit ratio leaves more money in lower-yielding securities and cash.');}
+ if(k==='roa'||k==='eff'){const pick=['nim','eff','nco','roa'].filter(j=>j!==k&&related[k].includes(j)),good=pick.filter(j=>helps(r,j)>0).map(j=>noun[j]),bad=pick.filter(j=>helps(r,j)<0).map(j=>noun[j]);
+  if(good.length||bad.length)out.push('Against peers, '+[good.length?joinAnd(good)+(good.length>1?' help':' helps'):'',bad.length?joinAnd(bad)+(bad.length>1?' hold':' holds')+' results back':''].filter(Boolean).join(' while ')+'.');}
+ if(['ncl','ncla','nco','cov','cova'].includes(k)){const nl=tr(k==='ncla'||k==='cova'?'ncla':'ncl'),co=tr('nco'),cv=tr(k==='cova'||k==='ncla'?'cova':'cov');
+  if(nl>0&&co>0)out.push('Problem loans and realized losses are rising together, so the pressure is reaching earnings, not only loan classifications.');
+  else if(nl>0)out.push('Problem loans are rising before losses do, so charge-offs could follow.');
+  else if(nl<0&&co>0)out.push('Losses are being taken on loans already flagged as problems, which clears the pipeline.');
+  else if(nl<0)out.push('Fewer problem loans point to easing credit pressure.');
+  if(cv<0&&nl>0)out.push('Reserves are not keeping pace with problem loans.');else if(cv>0)out.push('Reserves are growing faster than problem loans.');}
+ if(k==='cet1'){if(helps(r,'roa')>0)out.push('Earnings above peers build capital from within.');else if(helps(r,'roa')<0)out.push('Earnings below peers add less capital each quarter.');
+  if(st('loan')<0)out.push('Slower lending than peers also eases the draw on capital.');else if(st('loan')>0)out.push('Faster lending than peers consumes capital.');
+  if(tr('aoci')>0)out.push('Larger unrealized securities losses would cut into that capital if the bonds were sold.');}
+ if(k==='aoci'){if(st('unins')>0)out.push('A high uninsured deposit share makes these losses matter more, because a deposit run could force sales.');
+  if(st('cet1')>0)out.push('A CET1 ratio above peers gives more room to absorb them.');else if(st('cet1')<0)out.push('A CET1 ratio below peers leaves less room to absorb them.');}
+ if(k==='cre'){if(st('cet1')<0)out.push('Thinner capital than peers makes the concentration weigh more.');if(st('ncl')>0)out.push('Noncurrent loans above peers deserve a check on the CRE book.');}
+ return out}
+const matters={
+ dep:x=>x<0?'Slower deposit growth than peers can push a bank toward costlier borrowing or slower lending, which squeezes the margin and earnings.':'Faster deposit growth gives a bank room to lend without costly wholesale funding, as long as it is not buying the balances with high rates.',
+ loan:x=>x>0?'Faster lending lifts future interest income, but it needs funding and can bring higher credit costs later.':'Slower lending limits revenue growth, though it preserves capital and liquidity.',
+ nim:()=>'Net interest income is most of a regional bank’s revenue, so a lasting margin gap to peers shows up directly in earnings.',
+ eff:()=>'A higher efficiency ratio means more of each revenue dollar goes to expenses, leaving less for earnings and capital.',
+ ncl:()=>'Noncurrent loans are the pipeline for future charge-offs, so this ratio is an early read on provisions and earnings.',
+ ncla:()=>'Setting aside government-guaranteed balances shows the problem loans that can actually cost the bank money.',
+ nco:()=>'Charge-offs are realized losses, and they come straight out of earnings through provisions.',
+ cov:()=>'Coverage shows how much of the problem loan book is already reserved; thin coverage means future losses would hit earnings.',
+ cova:()=>'Coverage of the loans that carry real loss risk is the better test of whether reserves are adequate.',
+ cre:()=>'Concentrated commercial real estate exposure draws supervisory attention and can tie up capital if property values fall.',
+ ldr:()=>'A high ratio leaves less liquidity if deposits leave, while a low one can mean funding that earns less than it could.',
+ mix:()=>'Deposits that pay no interest are the cheapest funding a bank has, so losing them raises funding costs.',
+ unins:()=>'Uninsured deposits can leave fastest in a stress, as the 2023 bank failures showed.',
+ cet1:()=>'CET1 is the buffer that absorbs losses, and it sets how much room is left for buybacks, dividends and growth.',
+ aoci:()=>'Unrealized losses would reduce capital if the bank had to sell securities, which limits its options in a deposit run.',
+ roa:()=>'Return on assets shows whether the bank earns enough to build capital and pay shareholders.',
+ cod:()=>'Deposit interest is a bank’s largest expense, so a gap to peers flows straight into the margin.'};
+const ask={dep:x=>x<0?'Did customers move cash elsewhere, or did the bank choose to let expensive deposits run off?':'Is new deposit growth coming from new customers or from paying higher rates?',
+ loan:x=>x>0?'Which loan categories are growing, and how will the bank fund them?':'Is slower lending a choice to protect credit quality, or a sign of weak demand?',
+ nim:()=>'Is the margin moving because of asset yields or because of deposit costs?',eff:()=>'Did expenses change, or did a one-time revenue item move the ratio?',
+ ncl:()=>'Which loan category explains the move, and do charge-offs point the same way?',cre:()=>'Which property types and maturities drive the CRE exposure?',
+ ldr:()=>'How is new lending being funded if deposits do not keep up?',mix:()=>'Did noninterest-bearing balances change, or did the total deposit base move around them?',
+ unins:()=>'How much of the uninsured base is operating accounts of business clients?',cet1:()=>'Is capital moving because of earnings, balance sheet growth or capital returns?',
+ aoci:()=>'What could force the bank to sell securities before they mature?',roa:()=>'Did core earnings drive the quarter, or did provisions and one-time items?',
+ cod:()=>'Is the bank paying up to hold balances, or are its deposit costs simply following market rates?',
+ nco:()=>'Which loan categories produced the losses, and were they already reserved for?',cov:()=>'Is the allowance keeping pace with noncurrent loans?',
+ ncla:()=>'Which loan categories are noncurrent once guaranteed balances are set aside?',cova:()=>'Does the allowance cover the noncurrent loans that carry real loss risk?'};
+function researchNote(s){
+ const {c,d,k,b,r,i,pos}=s,L=D.levels[c],now=D.raw[c][d],old=D.raw[c][D.allDates[pos-4]];
+ const v=r.v[k],p=r.p[k],n=nPeers(r,k),say=noteWriter(),changed=[],explains=[];
+ if(v==null)return {head:labels[k]+' is not available',parts:[hasRisk?'The FDIC has no usable value for '+b.label+' in '+q(d)+'. The peer median uses the banks that do report it.':'This snapshot was saved before the risk metrics were added. They load on the next data refresh, either the scheduled update or a manual refresh (see the README).'],question:ask[k](0)};
+ const who=peerName(r,k),g=diff(v,p),side=helps(r,k),acq=r.acquisitions||[];
+ let head=labels[k]+(p==null||!n?'':Math.abs(g)<.005?' matches '+who:g<0?' is below '+who:' is above '+who);
+ if(growth(k)){
+  const field=k==='dep'?'DEP':'LNLSNET',what=k==='dep'?'Deposits':'Net loans',names=joinAnd(acq.map(a=>a.target));
+  if(r.growthBasis==='pro_forma'){head=labels[k]+' is pro forma';
+   changed.push(say(what+' '+(v<0?'fell ':'grew ')+pct(Math.abs(v))+' year over year on a pro forma basis, measured against a year-ago base that adds '+names+'.',what+' '+(v<0?'fell':'grew')+' year over year on a pro forma basis, measured against a year-ago base that adds '+names+'.'));
+   changed.push(say('Reported growth, which includes the acquired balances, was '+pct(r.reported[k])+'.','Reported growth is much larger because it includes the acquired balances.'));
   }else{
-   const qoq=diff(v,L[D.allDates[pos-1]][k]),yoy=diff(v,L[D.allDates[pos-4]][k]);
-   if(qoq!=null&&yoy!=null)body+='The change was '+gapText(qoq,k)+' since last quarter and '+gapText(yoy,k)+' year over year.';
-   if(k==='nim'){const other=med(B.filter(x=>x.cert!==c&&peerSet.has(x.cert)).map(x=>diff(D.levels[x.cert][d].nim,D.levels[x.cert][D.allDates[pos-4]].nim)));
-    body='Margin was '+pct(v)+(p==null?'':' versus '+pct(p)+(nPeers(r,k)===1?' at '+peerName(r,k):' for peers'))+'. The year-over-year change was '+gapText(yoy,k)+(other==null?'':' versus '+(nPeers(r,k)===1?'a move of '+gapText(other,k)+' at '+peerName(r,k):'a median move of '+gapText(other,k)+' at the other banks'))+'.'}
-   if(k==='cre'){
-    const ctx=r.creContext;
-    body='Selected CRE loans equal '+pct(v)+' of total risk-based capital'+(p==null?'.':', versus '+pct(p)+(nPeers(r,k)===1?' at '+peerName(r,k):' for peers')+'.');
-    if(ctx.growth36!=null)body+=' The loan balance changed '+pct(ctx.growth36,true)+' over 36 months.';
-    else body+=' Three-year growth is unavailable for this period.';
-    if(ctx.review) body+=' Both screening levels are met on this estimate. Verify the full regulatory measure.';
-    else if(v>=300) body+=' The ratio alone cannot establish that both screening levels are met.';
-    else body+=' The reference levels are 300% of capital and 50% growth over 36 months.';
-   }
-   if(k==='aoci'){
-    const afs=(now.SCAA-now.SCAF)/1e6, htm=(now.SCHA-(now.SCHF??0))/1e6;
-    const money=x=>'$'+fmt(Math.abs(x),2)+'B';
-    body='The combined pre-tax '+(v<0?'gain':'loss')+' of '+money(afs+htm)+' equals '+pct(Math.abs(v))+' of CET1 capital. ';
-    body+=v<0?'The chart shows gains as negative losses. ':'';
-    body+='The actual effect on regulatory capital depends on taxes, prior recognition and which securities are sold.';
-   }
+   changed.push(say(what+' '+(v<0?'fell ':'grew ')+pct(Math.abs(v))+' year over year, from $'+fmt(old[field]/1e6)+'B to $'+fmt(now[field]/1e6)+'B.',what+' '+(v<0?'fell ':'grew ')+pct(Math.abs(v))+' year over year.',what+' '+(v<0?'fell':'grew')+' year over year.'));
+   if(r.growthBasis==='excluded'){head=labels[k]+' includes acquisition';changed.push(say('The figure includes balances from '+acq.map(a=>a.target+(a.assisted?' (an FDIC-assisted purchase of part of a failed bank)':' (no FDIC history for the target)')).join(' and ')+', so '+b.label+' is left out of the other banks’ growth medians for '+q(d)+'.'))}
   }
+  if(n)changed.push(say((n===1?'That compares with '+pct(p)+' at '+who:'The peer median was '+pct(p)+' across '+nb(r,k))+'.',n===1?'That compares with '+pct(p)+' at '+who+'.':'The peer median was '+pct(p)+'.',(g<0?'That is below ':'That is above ')+who+'.'));
+  if(k==='dep'&&r.flag){head='Deposit growth has lagged peers';changed.push(say('This is the second quarter in a row more than '+fmt(threshold)+' pp below peers, which triggers a review.','This is the second quarter in a row far enough below peers to trigger a review.'))}
+ }else{
+  changed.push(say(cap(noun[k])+' was '+pct(v)+' in '+q(d)+(n?(n===1?', versus '+pct(p)+' at '+who:', versus a peer median of '+pct(p)+' across '+nb(r,k)):'')+'.',cap(noun[k])+' was '+pct(v)+(n?', versus '+pct(p)+(n===1?' at '+who:' for peers'):'')+'.',cap(noun[k])+' was '+pct(v)+'.'));
+  const yoy=diff(v,(L[D.allDates[pos-4]]||{})[k]);
+  if(yoy!=null)changed.push(say('It moved '+gapText(yoy,k)+' over the year.',Math.abs(bp(k)?yoy*100:yoy)<.5?'It was little changed over the year.':'It was '+(yoy>0?'higher':'lower')+' than a year earlier.'));
+  if(k==='cre'){const ctx=r.creContext;
+   if(ctx.growth36!=null)changed.push(say('The CRE balance changed '+pct(ctx.growth36,true)+' over 36 months.'));
+   changed.push(ctx.review?'Both screening levels are met on this estimate, so verify the full regulatory measure.':v>=300?'The ratio alone cannot establish that both screening levels are met.':say('The reference levels are 300% of capital and 50% growth over 36 months.','The estimate is below the supervisory reference levels.'))}
+  if(k==='aoci'){const afs=(now.SCAA-now.SCAF)/1e6,htm=(now.SCHA-(now.SCHF??0))/1e6;
+   changed.push(say('The combined pre-tax '+(v<0?'gain':'loss')+' on securities is $'+fmt(Math.abs(afs+htm),2)+'B'+(v<0?', shown on the chart as a negative loss':'')+'.'));
+   explains.push('The effect on regulatory capital depends on taxes, prior recognition and which securities are sold.')}
  }
  const before=i>0?D.rows[c][dates[i-1]]:null;
- if(v!=null&&p!=null&&before&&before.v[k]!=null&&before.p[k]!=null){
-  const g0=before.v[k]-before.p[k],dv=v-before.v[k],dp=p-before.p[k],dg=g-g0;
-  if(Math.abs(bp(k)?dg*100:dg)>=.005){
-   body+=' The gap to peers went from '+gapText(g0,k)+' in '+q(dates[i-1])+' to '+gapText(g,k)+'. '+b.label+'’s own figure moved '+gapText(dv,k)+' and '+(nPeers(r,k)===1&&nPeers(before,k)===1&&r.only[k]===before.only[k]?peerName(r,k):'the peer median')+' moved '+gapText(dp,k)+(before.n&&r.n&&before.n[k]!==r.n[k]?', partly because the median now covers '+nb(r,k)+' instead of '+nb(before,k):'')+'.';
+ if(n&&before&&before.v[k]!=null&&before.p[k]!=null&&nPeers(before,k)){
+  const g0=before.v[k]-before.p[k],dv=v-before.v[k],dp=p-before.p[k],dg=g-g0,narrow=Math.abs(g)<Math.abs(g0);
+  if(Math.abs(bp(k)?dg*100:dg)>=.5){
+   const lead=Math.sign(g)!==Math.sign(g0)?'flipped sides':narrow?'narrowed':'widened';
+   changed.push(say('The gap to '+(n===1?who:'peers')+' '+lead+', from '+gapText(g0,k)+' in '+q(dates[i-1])+' to '+gapText(g,k)+'.','The gap to '+(n===1?who:'peers')+' '+lead+' since '+q(dates[i-1])+'.'));
+   const own=Math.abs(dv)>=Math.abs(dp),them=n===1&&nPeers(before,k)===1&&r.only[k]===before.only[k]?peerName(r,k):'the peer median';
+   explains.push(say('The gap moved mostly because '+(own?'the bank’s own figure moved '+gapText(dv,k)+', while '+them+' moved '+gapText(dp,k):them+' moved '+gapText(dp,k)+', while the bank’s own figure moved '+gapText(dv,k))+(before.n[k]!==r.n[k]?', partly because the median now covers a different number of banks':'')+'.',own?'The change came mostly from the bank’s own move rather than from peers.':'The change came mostly from peers moving rather than from the bank itself.'));
   }
  }
- if(v!=null&&nPeers(r,k)===0){head=labels[k]+': '+NOPEER.toLowerCase();body+=' '+NOPEER+'. Select at least one other bank in the peer group to compare.'}
- const candidates=D.notes.filter(n=>n.cert===c&&n.quarter===d);const note=candidates.find(n=>n.metric===k)||candidates.find(n=>!n.metric);
- set('headline',head);set('body',body);set('check',note?note.question:ask[k]);
+ if(k==='nim'&&n){const others=med(B.filter(x=>x.cert!==c&&peerSet.has(x.cert)).map(x=>diff(D.levels[x.cert][d].nim,(D.levels[x.cert][D.allDates[pos-4]]||{}).nim)));
+  if(others!=null)explains.push(say('Over the same year, '+(n===1?who:'the typical peer')+' moved '+gapText(others,k)+'.'))}
+ if(!n){head=labels[k]+': '+NOPEER.toLowerCase();explains.push(NOPEER+'. Select at least one other bank in the peer group to compare.')}
+ const ctx=(related[k]||[]).map(j=>describe(s,j)).filter(Boolean);
+ explains.push(...ctx.map(x=>cap(x)+'.'));
+ explains.push(...combine(s,k));
+ const question=growth(k)&&r.growthBasis==='pro_forma'?(k==='dep'?'How much of the acquired deposit base has stayed since the deal closed?':'Is the acquired loan book shrinking by design, or are borrowers leaving?'):ask[k](side||(g==null?0:Math.sign(g)));
+ return {head,parts:[changed.filter(Boolean).join(' '),explains.filter(Boolean).join(' '),matters[k](side||(g==null?0:Math.sign(g)))],question};
+}
+const partNames=['What changed','What explains it','Why it matters'];
+function showBrief(s){
+ const {c,d,k,b}=s,note=researchNote(s);
+ set('briefLabel',q(d)+'  /  Research note');
+ const candidates=D.notes.filter(n=>n.cert===c&&n.quarter===d);const own=candidates.find(n=>n.metric===k)||candidates.find(n=>!n.metric);
+ set('headline',note.head);
+ $('body').innerHTML=note.parts.map((t,j)=>t?'<p><b>'+partNames[j]+'.</b> '+esc(t)+'</p>':'').join('');
+ set('check',own?own.question:note.question);
  $('privateNote').value=store.get(noteKey(c,d));set('noteStatus',$('privateNote').value?'Saved in this browser':'');
- const own=note&&note.link;
- $('follow').href=own?note.link:'https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude';
- set('follow',own?(note.link_label||'Read the source'):'Review '+b.parent+' filings');
+ $('follow').href=own&&own.link?own.link:'https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude';
+ set('follow',own&&own.link?(own.link_label||'Read the source'):'Review '+b.parent+' filings');
 }
 function draw(){
  const {c,i,k,b}=state(),a=dates.slice(Math.max(0,i-7),i+1),pts=a.map(d=>[D.rows[c][d].v[k],D.rows[c][d].p[k]]);
@@ -310,7 +400,7 @@ function rawTable(c,periods,cols){
 }
 function methods(s){
  const {c,b,d,pos}=s,periods=D.allDates.slice(Math.max(0,pos-7),pos+1).reverse();
- $('methods').innerHTML='<h3>'+esc(b.label)+' &nbsp; / &nbsp; FDIC certificate '+c+'</h3><p>'+esc(D.raw[c][d].NAME)+' reports these figures. The listed parent is '+esc(b.parent)+' ('+esc(b.ticker)+'). Its consolidated figures may differ. The historical comparison uses today’s fixed set of banks. A structure event code in the latest four quarters prompts a review. The series includes acquisitions.</p>'+
+ $('methods').innerHTML='<h3>'+esc(b.label)+' &nbsp; / &nbsp; FDIC certificate '+c+'</h3><p>'+esc(D.raw[c][d].NAME)+' reports these figures. The listed parent is '+esc(b.parent)+' ('+esc(b.ticker)+'). Its consolidated figures may differ. The historical comparison uses today’s fixed set of banks. A structure event code in the latest four quarters prompts a review. Reported balances include acquisitions. Growth is pro forma where noted.</p>'+
  rawTable(c,periods,coreCols)+'<p>Risk inputs</p>'+rawTable(c,periods,riskCols)+'<p>Quarterly earnings, credit and deposit cost inputs</p>'+rawTable(c,periods,qtrCols)+
  '<p>Balances are in thousands of US dollars. The chart shows up to eight quarters ending in the selected period. The CSV includes all banks and dates in this snapshot, including the four starting quarters used for growth calculations.</p>'+
  '<ul><li><b>Growth.</b> Divide total deposits (DEP) or net loans and leases (LNLSNET) by the balance four quarters earlier, subtract one, then multiply by 100. Comparing the same quarter across years reduces seasonal differences.</li>'+
@@ -324,7 +414,7 @@ function methods(s){
  '<li><b>Peer group.</b> Use the checkboxes above the table to choose the peers. Medians, gaps, flags and the CSV follow the current selection in this browser. The published figures use every bank.</li>'+
  '<li><b>Stress test.</b> The test asks how much CET1 capital the bank would lose if the chosen share of uninsured deposits left and the bank paid for it only by selling securities. Simplifying assumptions: (1) the outflow is that share of estimated uninsured domestic deposits (DEPUNINS) at quarter end, and insured deposits stay; (2) the bank uses no cash, borrowing, discount window or loan sales; (3) available-for-sale and held-to-maturity securities are sold in proportion at quarter-end fair value, so the realized loss is the same share of the combined unrealized loss; (4) the loss comes out of CET1 in full, pre-tax, and none of it was already deducted (banks of this size generally exclude AOCI from CET1); (5) risk-weighted assets do not change, so they are estimated as CET1 capital divided by the CET1 ratio; (6) no earnings, dividends, pledging limits or market discounts beyond quarter-end fair value; (7) any outflow larger than the securities book is shown as not covered. Bank-level figures only. This is a sizing exercise, not a forecast.</li>'+
  '<li><b>Private notes.</b> Notes typed in the research panel stay in this browser’s local storage for each bank and quarter. They are not in the CSV, the repository or the published page, and clearing browser data deletes them.</li>'+
- '<li><b>Comparisons.</b> Each quarter excludes the selected bank from the unweighted median, and banks without a value are skipped. For deposit and loan growth only, the median also leaves out any bank with a whole-bank acquisition (listed in banks.json) that closed after the year-ago quarter and on or before the current quarter. That bank still shows its own growth, marked as including an acquisition. Gaps for margin, return on assets, noncurrent loans, net charge-offs, cost of deposits and CET1 are in basis points (bp). The count next to each peer median shows how many banks it includes. When the gap to peers changes from the prior quarter, the research note splits the change into the bank’s own move and the peer median’s move. Other gaps are in percentage points (pp). One percentage point equals 100 bp. Calculations use unrounded inputs.</li>'+
+ '<li><b>Comparisons.</b> Each quarter excludes the selected bank from the unweighted median, and banks without a value are skipped. When a whole-bank acquisition listed in banks.json closed after the year-ago quarter and on or before the current quarter, deposit and loan growth are pro forma: current balance / (acquirer year-ago balance + target year-ago balance) − 1, from the target’s own FDIC certificate. The bank stays in every median and the CSV keeps the reported figure. FDIC-assisted purchases of part of a failed bank, and targets without FDIC history, fall back to reported growth, marked as including an acquisition and left out of the growth medians. Gaps for margin, return on assets, noncurrent loans, net charge-offs, cost of deposits and CET1 are in basis points (bp). The count next to each peer median shows how many banks it includes. When the gap to peers changes from the prior quarter, the research note splits the change into the bank’s own move and the peer median’s move. Other gaps are in percentage points (pp). One percentage point equals 100 bp. Calculations use unrounded inputs.</li>'+
  '<li><b>Deposit review.</b> Flag the bank when year-over-year deposit growth trails peers by at least '+fmt(threshold)+' percentage points for two consecutive quarters. This is a screening choice. Verify funding mix, deals and management commentary before drawing conclusions.</li></ul>'+
  '<div class="sources">'+((D.edgar&&D.edgar.filings.find(f=>f.cik===b.cik))?link(D.edgar.filings.find(f=>f.cik===b.cik).url,'Latest earnings release ('+D.edgar.filings.find(f=>f.cik===b.cik).filed+')'):'')+link('https://banks.data.fdic.gov/bankfind-suite/bankfind/details/'+c,'Bank profile')+link(D.source,'FDIC source data')+link('https://api.fdic.gov/banks/docs/risview_properties.yaml','Field dictionary')+link('https://api.fdic.gov/banks/docs/','API documentation')+link('https://www.federalreserve.gov/Boarddocs/srletters/2007/SR0701a2.pdf#page=7','CRE guidance')+link('https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/risk-management-manual-complete.pdf#page=164','Securities accounting')+link('https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude','Parent filings')+'</div>';
 }
@@ -376,7 +466,6 @@ function showEdgar(){
 // --- Executive brief ------------------------------------------------------
 const shortName=b=>b.short||b.label;
 const poss=n=>n+(/s$/.test(n)?'’':'’s');
-const joinAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const qShort=(d,ref)=>d.slice(0,4)===ref.slice(0,4)?'Q'+Number(d.slice(4,6))/3:q(d);
 const longDate=d=>new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const briefKind={dep:'Funding',loan:'Funding',ldr:'Funding',mix:'Funding',unins:'Funding',cod:'Funding',nim:'Profitability',eff:'Profitability',roa:'Profitability',ncl:'Credit',ncla:'Credit',nco:'Credit',cov:'Credit',cova:'Credit',cre:'Credit',cet1:'Capital',aoci:'Capital'};
@@ -426,7 +515,7 @@ function briefWatch(s){
  if(gc!=null)out.push(nm+(gc<0&&L>Dg?' still':'')+' paid '+fmt(Math.abs(gc)*100,0)+' basis points '+(gc<0?'less':'more')+' on total deposits than '+(nc===1?peerName(r,'cod'):'the peer median')+'.');
  if(L!=null&&Dg!=null&&gc!=null)out.push(L>Dg?(gc<0?'Can it keep that advantage as lending grows?':'Can it fund loan growth without paying up further for deposits?'):(gc<0?'Can it keep deposit costs low as balances grow?':'Can it bring deposit costs closer to peers while balances grow?'));
  out.push('Watch deposit costs alongside the share of deposits that pay no interest.');
- if(r.acquisitions&&r.acquisitions.length)out.push('Growth includes acquired balances from '+joinAnd(r.acquisitions.map(a=>a.target))+'.');
+ if(r.growthBasis==='pro_forma')out.push('Growth is pro forma for '+joinAnd(r.acquisitions.map(a=>a.target))+', so it shows organic change.');else if(r.growthBasis==='excluded')out.push('Reported growth includes acquired balances from '+joinAnd(r.acquisitions.map(a=>a.target))+'.');
  if(D.notes.some(x=>x.one_off&&x.cert===c&&x.quarter===d))out.push('This quarter includes a one-time item. See the research note on the dashboard.');
  return out.join(' ');
 }
@@ -456,7 +545,9 @@ function buildBrief(s){
   return '<tr><td>'+names[j]+'</td><td>'+pct(v0,growth(j))+'</td><td class="now">'+pct(v,growth(j))+'</td>'+(n?'<td>'+pct(r.p[j],growth(j))+'</td><td>'+gapText(g,j)+'</td>':'<td class="na" colspan="2">'+NOPEER+'</td>')+'<td>'+n+'</td></tr>'}).join('');
  const others=B.filter(x=>x.cert!==c),inGroup=others.filter(x=>peerSet.has(x.cert)),excl=inGroup.filter(x=>hasAcq(x.cert,d)).map(shortName);
  let group=inGroup.length===others.length?'The default group is the other '+others.length+' banks in the monitor and excludes '+nm+'.':inGroup.length===0?'No peer banks are selected, so this brief has no peer comparison.':'This brief uses a custom group of '+inGroup.length+(inGroup.length===1?' bank: ':' banks: ')+joinAnd(inGroup.map(shortName))+'.';
- if(excl.length)group+=' '+qShort(d,d)+' growth medians also exclude '+joinAnd(excl)+' because acquisitions affected their comparisons.';
+ const pf=inGroup.filter(x=>D.rows[x.cert][d].growthBasis==='pro_forma').map(shortName);
+ if(pf.length)group+=' '+qShort(d,d)+' growth for '+joinAnd(pf)+' is pro forma, adding the acquired banks to the year-ago base.';
+ if(excl.length)group+=' '+qShort(d,d)+' growth medians exclude '+joinAnd(excl)+' because reported growth includes an FDIC-assisted deal or a target without history.';
  if(inGroup.length)group+=' Each period uses the eligible banks at that time.';
  const release=(D.edgar?.filings||[]).filter(f=>f.cik===b.cik&&f.filed>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)).sort((x,y)=>x.filed<y.filed?-1:1)[0];
  const site=document.querySelector('link[rel=canonical]')?.href||location.href;
@@ -481,11 +572,11 @@ function fitBrief(){const e=$('execBrief'),shown=e.style.display;e.style.display
  e.style.display=shown;e.style.position='';e.style.left=''}
 function exportCSV(){
  const cols=['CERT','REPDTE','NAME','NAMEHCR','ASSET','DEP','LNLSNET','NIMYQ','NCLNLSR','EEFFQR','LNLSDEPR','DEPNIDOM','DEPDOM',...riskCols,...qtrCols,'ACTEVT'];
- const headers=['Parent ticker',...cols,...keys.map(k=>tags[k]+' pct'),...keys.map(k=>'Peer median '+tags[k]+' pct'),...keys.map(k=>'Peer count '+tags[k]),...keys.map(k=>'Single peer '+tags[k]),'Deposit gap pp','Deposit review','Peer group','Review threshold pp','Structure codes in four quarters','Growth includes acquisition','CRE loan balance growth 36m pct','CRE proxy meets both levels','Snapshot date UTC'];
+ const headers=['Parent ticker',...cols,...keys.map(k=>tags[k]+' pct'),...keys.map(k=>'Peer median '+tags[k]+' pct'),...keys.map(k=>'Peer count '+tags[k]),...keys.map(k=>'Single peer '+tags[k]),'Growth basis','Reported deposit growth pct','Reported net loan growth pct','Acquisitions in window','Deposit gap pp','Deposit review','Peer group','Review threshold pp','Structure codes in four quarters','Growth includes acquisition','CRE loan balance growth 36m pct','CRE proxy meets both levels','Snapshot date UTC'];
  const out=[headers];
  for(const b of B)for(const d of D.allDates){
  const a=D.raw[b.cert][d],t=D.rows[b.cert][d],lv=D.levels[b.cert][d];
- out.push([b.ticker,...cols.map(z=>a[z]),...keys.map(k=>t?t.v[k]:growth(k)?'':lv[k]),...keys.map(k=>!t?'':nPeers(t,k)===0?NOPEER:t.p[k]),...keys.map(k=>t?.n?.[k]),...keys.map(k=>t&&nPeers(t,k)===1?peerName(t,k):''),t?(nPeers(t,'dep')===0?NOPEER:t.gap):'',t?(d===dates[0]?'':nPeers(t,'dep')===0?NOPEER:t.flag?'Yes':'No'):'',B.filter(x=>peerSet.has(x.cert)&&x.cert!==b.cert).map(x=>x.ticker).join(' '),threshold,t?.events.join(' / '),t?(t.acquisitions||[]).map(a=>a.target+' '+a.closed).join(' / '):'',t?.creContext.growth36,t?.creContext.review==null?'':(t.creContext.review?'Yes':'No'),D.retrieved])}
+ out.push([b.ticker,...cols.map(z=>a[z]),...keys.map(k=>t?t.v[k]:growth(k)?'':lv[k]),...keys.map(k=>!t?'':nPeers(t,k)===0?NOPEER:t.p[k]),...keys.map(k=>t?.n?.[k]),...keys.map(k=>t&&nPeers(t,k)===1?peerName(t,k):''),t?t.growthBasis:'',t?.reported?.dep,t?.reported?.loan,t?(t.acquisitions||[]).map(a=>dealText(a)+' '+a.method).join(' / '):'',t?(nPeers(t,'dep')===0?NOPEER:t.gap):'',t?(d===dates[0]?'':nPeers(t,'dep')===0?NOPEER:t.flag?'Yes':'No'):'',B.filter(x=>peerSet.has(x.cert)&&x.cert!==b.cert).map(x=>x.ticker).join(' '),threshold,t?.events.join(' / '),t?(t.acquisitions||[]).map(a=>a.target+' '+a.closed).join(' / '):'',t?.creContext.growth36,t?.creContext.review==null?'':(t.creContext.review?'Yes':'No'),D.retrieved])}
  const safe=x=>{let v=x==null?'':String(x);if(typeof x==='string'&&/^[=+@\-\t\r]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
  const csv=out.map(r=>r.map(safe).join(',')).join('\r\n');
  const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=u;a.download='Regional_Banks_'+dates.at(-1)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)

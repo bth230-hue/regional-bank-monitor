@@ -59,20 +59,39 @@ def query(banks, end):
     return BASE + "?" + urlencode(params, safe=",", quote_via=quote)
 
 
-def fetch(banks):
-    today = datetime.now(timezone.utc).date()
-    uri = query(banks, today.strftime("%Y%m%d"))
+def target_query(certs, end):
+    """Deposit and loan history of acquired banks, for pro forma growth."""
+    params = {"filters": f"({' OR '.join('CERT:' + str(c) for c in certs)}) AND REPDTE:[{START} TO {end}]",
+              "fields": "CERT,NAME,REPDTE,DEP,LNLSNET", "sort_by": "REPDTE", "sort_order": "DESC",
+              "limit": 1000, "format": "json"}
+    return BASE + "?" + urlencode(params, safe=",", quote_via=quote)
+
+
+def download(uri):
     for attempt in range(3):
         try:
             with urlopen(uri, timeout=35) as response:
-                raw = json.load(response)
-            raw["retrieved"] = today.isoformat()
-            raw["source"] = uri
-            return raw
+                return json.load(response)
         except (URLError, TimeoutError) as error:
             if attempt == 2 or (isinstance(error, HTTPError) and error.code < 500 and error.code != 429):
                 raise
             sleep(2 ** (attempt + 1))
+
+
+def fetch(banks):
+    today = datetime.now(timezone.utc).date()
+    uri = query(banks, today.strftime("%Y%m%d"))
+    raw = download(uri)
+    raw["retrieved"] = today.isoformat()
+    raw["source"] = uri
+    certs = sorted({m["cert"] for b in banks for m in b.get("mergers", [])})
+    if certs:
+        turi = target_query(certs, today.strftime("%Y%m%d"))
+        targets = download(turi)
+        if len(targets["data"]) != targets["meta"]["total"]:
+            raise ValueError("Truncated acquired-bank response.")
+        raw["targets"] = {"source": turi, "data": targets["data"]}
+    return raw
 
 
 def number(r, key):
@@ -180,9 +199,10 @@ def merger_dates(banks):
                 day = datetime.strptime(closed, "%Y-%m-%d").strftime("%Y%m%d")
             except (TypeError, ValueError):
                 raise ValueError(f"Check this merger for {b['cert']}: {m}") from None
-            if not (isinstance(m.get("target"), str) and m["target"].strip() and type(m.get("cert")) == int):
+            if not (isinstance(m.get("target"), str) and m["target"].strip() and type(m.get("cert")) == int
+                    and isinstance(m.get("assisted", False), bool)):
                 raise ValueError(f"Check this merger for {b['cert']}: {m}")
-            out.setdefault(b["cert"], []).append((day, m["target"], closed))
+            out.setdefault(b["cert"], []).append((day, m["target"], closed, m["cert"], m.get("assisted", False)))
     return out
 
 
@@ -190,7 +210,32 @@ def acquisitions(deals, d):
     """Deals that closed after the year-ago quarter end and on or before quarter end d.
     Year-over-year growth for d then compares a combined bank with a pre-merger base."""
     start = add_quarters(d, -4)
-    return [dict(target=t, closed=c) for day, t, c in deals if start < day <= d]
+    return [dict(target=t, closed=c, cert=cert, assisted=a) for day, t, c, cert, a in deals if start < day <= d]
+
+
+def pro_forma(now, year_ago, deals, targets, base):
+    """Organic growth: the current balance against the acquirer's and targets' combined year-ago
+    balances. Returns (growth dict or None, deals with a method each).
+
+    FDIC-assisted deals stay excluded, because the acquirer took only part of the failed bank.
+    A target without a usable year-ago balance also falls back to exclusion."""
+    marked, combined = [], {"DEP": year_ago["DEP"], "LNLSNET": year_ago["LNLSNET"]}
+    for deal in deals:
+        row = targets.get((deal["cert"], base))
+        if deal["assisted"]:
+            method = "assisted"
+        elif row and all(type(row.get(f)) in (int, float) and math.isfinite(row[f]) and row[f] >= 0
+                         for f in ("DEP", "LNLSNET")):
+            method = "pro_forma"
+            combined["DEP"] += row["DEP"]
+            combined["LNLSNET"] += row["LNLSNET"]
+        else:
+            method = "missing"
+        marked.append(dict(deal, method=method))
+    if not deals or any(m["method"] != "pro_forma" for m in marked):
+        return None, marked
+    return {"dep": 100 * (now["DEP"] / combined["DEP"] - 1),
+            "loan": 100 * (now["LNLSNET"] / combined["LNLSNET"] - 1)}, marked
 
 
 def peer_median(values):
@@ -252,14 +297,23 @@ def prepare(raw, banks, notes=()):
     if len(dates) < 5 or any((c, d) not in records for d in dates for c in certs):
         raise ValueError("Incomplete historical panel. Prior publication retained.")
     deals = merger_dates(banks)
+    targets = {(x["data"]["CERT"], x["data"]["REPDTE"]): x["data"] for x in raw.get("targets", {}).get("data", [])}
     levels = {c: {d: level_metrics(records[c, d]) for d in dates} for c in certs}
     results = {c: {} for c in certs}
     for i, d in enumerate(dates[4:], 4):
         ms = {c: metrics(records[c, d], records[c, dates[i - 4]]) for c in certs}
-        acq = {c: acquisitions(deals.get(c, []), d) for c in certs}
+        acq, basis, reported = {}, {}, {}
         for c in certs:
-            # Growth medians leave out peers whose growth includes an acquisition.
-            included = {k: [ms[o][k] for o in certs if o != c and not (k in GROWTH and acq[o])
+            found = acquisitions(deals.get(c, []), d)
+            organic, acq[c] = pro_forma(records[c, d], records[c, dates[i - 4]], found, targets, dates[i - 4])
+            reported[c] = {k: ms[c][k] for k in GROWTH}
+            basis[c] = "reported" if not found else "pro_forma" if organic else "excluded"
+            if organic:
+                ms[c].update(organic)
+        for c in certs:
+            # Growth medians keep pro forma banks and leave out banks whose growth still includes
+            # an acquisition (FDIC-assisted deals, or a target without history).
+            included = {k: [ms[o][k] for o in certs if o != c and not (k in GROWTH and basis[o] == "excluded")
                             and ms[o][k] is not None] for k in KEYS}
             peers = {k: peer_median(included[k]) for k in KEYS}
             counts = {k: len(included[k]) for k in KEYS}
@@ -270,7 +324,8 @@ def prepare(raw, banks, notes=()):
             flags = sorted({str(records[c, x]["ACTEVT"]) for x in dates[i - 3:i + 1] if records[c, x].get("ACTEVT")})
             context = cre_context(records[c, d], records.get((c, add_quarters(d, -12))))
             results[c][d] = dict(v=v, p=peers, gap=gap, flag=flag, events=flags,
-                                 creContext=context, acquisitions=acq[c], n=counts)
+                                 creContext=context, acquisitions=acq[c], n=counts,
+                                 growthBasis=basis[c], reported=reported[c])
     missing = sorted({k for c in certs for d in dates[4:] for k in KEYS if results[c][d]["v"][k] is None})
     return dict(banks=banks, keys=KEYS, dates=dates[4:], allDates=dates, rows=results, levels=levels,
                 raw={c: {d: records[c, d] for d in dates} for c in certs}, threshold=GAP,
@@ -283,9 +338,13 @@ def rows_by_key(raw):
     return {(x["data"]["CERT"], x["data"]["REPDTE"]): x["data"] for x in raw["data"]}
 
 
+def target_rows(raw):
+    return {(x["data"]["CERT"], x["data"]["REPDTE"]): x["data"] for x in raw.get("targets", {}).get("data", [])}
+
+
 def data_changed(prev, raw):
-    """True when the bank rows differ. Retrieval date and FDIC index timestamps are ignored."""
-    return prev is None or rows_by_key(prev) != rows_by_key(raw)
+    """True when the bank or acquired-bank rows differ. Retrieval dates and FDIC index timestamps are ignored."""
+    return prev is None or rows_by_key(prev) != rows_by_key(raw) or target_rows(prev) != target_rows(raw)
 
 
 def validated_snapshot(prev, raw, banks, notes):

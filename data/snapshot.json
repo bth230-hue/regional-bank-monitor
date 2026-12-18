@@ -10337,5 +10337,1209 @@
     "count": 240
   },
   "retrieved": "2026-12-18",
-  "source": "https://api.fdic.gov/banks/financials?filters=%28CERT%3A12368%20OR%20CERT%3A57957%20OR%20CERT%3A17534%20OR%20CERT%3A588%20OR%20CERT%3A6560%20OR%20CERT%3A6672%20OR%20CERT%3A11063%20OR%20CERT%3A2270%20OR%20CERT%3A4977%20OR%20CERT%3A31628%20OR%20CERT%3A35583%20OR%20CERT%3A57512%29%20AND%20REPDTE%3A%5B20211231%20TO%2020261218%5D&fields=CERT,NAME,NAMEHCR,REPDTE,ASSET,DEP,LNLSNET,NIMYQ,NCLNLSR,EEFFQR,LNLSDEPR,DEPNIDOM,DEPDOM,LNLSGR,DEPUNINS,SCAA,SCAF,SCHA,SCHF,RBCT1C,RBCT1CER,RBC,LNRECONS,LNREMULT,LNRENROT,ROAQ,NTLNLSQR,LNATRES,NCLNLS,EDEPDOMQ,EDEPFORQ,DEP2,P9GTY,NAGTY,P9GTYGNM,NAGTYGNM,ACTEVT&sort_by=REPDTE&sort_order=DESC&limit=1000&format=json"
+  "source": "https://api.fdic.gov/banks/financials?filters=%28CERT%3A12368%20OR%20CERT%3A57957%20OR%20CERT%3A17534%20OR%20CERT%3A588%20OR%20CERT%3A6560%20OR%20CERT%3A6672%20OR%20CERT%3A11063%20OR%20CERT%3A2270%20OR%20CERT%3A4977%20OR%20CERT%3A31628%20OR%20CERT%3A35583%20OR%20CERT%3A57512%29%20AND%20REPDTE%3A%5B20211231%20TO%2020261218%5D&fields=CERT,NAME,NAMEHCR,REPDTE,ASSET,DEP,LNLSNET,NIMYQ,NCLNLSR,EEFFQR,LNLSDEPR,DEPNIDOM,DEPDOM,LNLSGR,DEPUNINS,SCAA,SCAF,SCHA,SCHF,RBCT1C,RBCT1CER,RBC,LNRECONS,LNREMULT,LNRENROT,ROAQ,NTLNLSQR,LNATRES,NCLNLS,EDEPDOMQ,EDEPFORQ,DEP2,P9GTY,NAGTY,P9GTYGNM,NAGTYGNM,ACTEVT&sort_by=REPDTE&sort_order=DESC&limit=1000&format=json",
+  "targets": {
+    "source": "https://api.fdic.gov/banks/financials?filters=%28CERT%3A873%20OR%20CERT%3A983%20OR%20CERT%3A1596%20OR%20CERT%3A11813%20OR%20CERT%3A27334%20OR%20CERT%3A28892%20OR%20CERT%3A29566%20OR%20CERT%3A57665%20OR%20CERT%3A58978%20OR%20CERT%3A59334%29%20AND%20REPDTE%3A%5B20211231%20TO%2020261218%5D&fields=CERT,NAME,REPDTE,DEP,LNLSNET&sort_by=REPDTE&sort_order=DESC&limit=1000&format=json",
+    "data": [
+      {
+        "data": {
+          "REPDTE": "20260930",
+          "CERT": 29566,
+          "LNLSNET": 3053067,
+          "DEP": 5369687,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20260930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20260630",
+          "CERT": 29566,
+          "LNLSNET": 3354359,
+          "DEP": 5622418,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20260630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20260331",
+          "CERT": 29566,
+          "LNLSNET": 3413250,
+          "DEP": 5474638,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20260331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20251231",
+          "CERT": 11813,
+          "LNLSNET": 37018572,
+          "DEP": 44139279,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20251231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20251231",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 505,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20251231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20251231",
+          "CERT": 29566,
+          "LNLSNET": 3434274,
+          "DEP": 5419610,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20251231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20251231",
+          "CERT": 873,
+          "LNLSNET": 44253914,
+          "DEP": 51914514,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20251231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20251231",
+          "CERT": 983,
+          "LNLSNET": 50229000,
+          "DEP": 66282000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20251231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250930",
+          "CERT": 11813,
+          "LNLSNET": 36567317,
+          "DEP": 43921456,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20250930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250930",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 510,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20250930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250930",
+          "CERT": 29566,
+          "LNLSNET": 3455855,
+          "DEP": 5442177,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20250930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250930",
+          "CERT": 57665,
+          "LNLSNET": 9544598,
+          "DEP": 10814840,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20250930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250930",
+          "CERT": 873,
+          "LNLSNET": 43431524,
+          "DEP": 50535964,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20250930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250930",
+          "CERT": 983,
+          "LNLSNET": 50371000,
+          "DEP": 64131000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20250930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250630",
+          "CERT": 11813,
+          "LNLSNET": 35262589,
+          "DEP": 40493518,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20250630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250630",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 516,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20250630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250630",
+          "CERT": 29566,
+          "LNLSNET": 3472698,
+          "DEP": 5537014,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20250630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250630",
+          "CERT": 57665,
+          "LNLSNET": 9410258,
+          "DEP": 10451059,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20250630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250630",
+          "CERT": 873,
+          "LNLSNET": 43224922,
+          "DEP": 50771713,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20250630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250630",
+          "CERT": 983,
+          "LNLSNET": 50661000,
+          "DEP": 61584000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20250630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250331",
+          "CERT": 11813,
+          "LNLSNET": 33814260,
+          "DEP": 40335728,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20250331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250331",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 506,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20250331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250331",
+          "CERT": 29566,
+          "LNLSNET": 3590990,
+          "DEP": 5512608,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20250331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250331",
+          "CERT": 57665,
+          "LNLSNET": 9357910,
+          "DEP": 10696190,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20250331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250331",
+          "CERT": 873,
+          "LNLSNET": 42292200,
+          "DEP": 51540313,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20250331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20250331",
+          "CERT": 983,
+          "LNLSNET": 49455000,
+          "DEP": 63003000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20250331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20241231",
+          "CERT": 11813,
+          "LNLSNET": 33525154,
+          "DEP": 40496201,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20241231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20241231",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 508,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20241231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20241231",
+          "CERT": 29566,
+          "LNLSNET": 3613771,
+          "DEP": 5523172,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20241231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20241231",
+          "CERT": 57665,
+          "LNLSNET": 9482108,
+          "DEP": 10780947,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20241231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20241231",
+          "CERT": 873,
+          "LNLSNET": 42212294,
+          "DEP": 52005192,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20241231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20241231",
+          "CERT": 983,
+          "LNLSNET": 50068000,
+          "DEP": 65201000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20241231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240930",
+          "CERT": 11813,
+          "LNLSNET": 33049054,
+          "DEP": 38844360,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20240930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240930",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 549,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20240930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240930",
+          "CERT": 29566,
+          "LNLSNET": 3674435,
+          "DEP": 5501887,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20240930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240930",
+          "CERT": 57665,
+          "LNLSNET": 9590559,
+          "DEP": 11062380,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20240930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240930",
+          "CERT": 873,
+          "LNLSNET": 42757159,
+          "DEP": 50697977,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20240930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240930",
+          "CERT": 983,
+          "LNLSNET": 50036000,
+          "DEP": 64581000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20240930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240630",
+          "CERT": 11813,
+          "LNLSNET": 33040424,
+          "DEP": 37858659,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20240630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240630",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 520,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20240630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240630",
+          "CERT": 29566,
+          "LNLSNET": 3709946,
+          "DEP": 5474953,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20240630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240630",
+          "CERT": 57665,
+          "LNLSNET": 9720756,
+          "DEP": 10767429,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20240630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240630",
+          "CERT": 873,
+          "LNLSNET": 42747619,
+          "DEP": 50744903,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20240630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240630",
+          "CERT": 983,
+          "LNLSNET": 51383000,
+          "DEP": 63949000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20240630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240331",
+          "CERT": 11813,
+          "LNLSNET": 32579597,
+          "DEP": 38120226,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20240331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240331",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 524,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20240331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240331",
+          "CERT": 29566,
+          "LNLSNET": 3741708,
+          "DEP": 5353452,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20240331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240331",
+          "CERT": 57665,
+          "LNLSNET": 9651812,
+          "DEP": 10659233,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20240331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240331",
+          "CERT": 873,
+          "LNLSNET": 42947802,
+          "DEP": 51179997,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20240331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20240331",
+          "CERT": 983,
+          "LNLSNET": 50320000,
+          "DEP": 65194000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20240331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20231231",
+          "CERT": 11813,
+          "LNLSNET": 32215289,
+          "DEP": 38497138,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20231231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20231231",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 506,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20231231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20231231",
+          "CERT": 29566,
+          "LNLSNET": 3765821,
+          "DEP": 5499852,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20231231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20231231",
+          "CERT": 57665,
+          "LNLSNET": 9553596,
+          "DEP": 10364186,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20231231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20231231",
+          "CERT": 873,
+          "LNLSNET": 42977873,
+          "DEP": 51343156,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20231231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20231231",
+          "CERT": 983,
+          "LNLSNET": 51657000,
+          "DEP": 68355000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20231231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230930",
+          "CERT": 11813,
+          "LNLSNET": 32236110,
+          "DEP": 38344886,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20230930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230930",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 632,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20230930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230930",
+          "CERT": 29566,
+          "LNLSNET": 3759464,
+          "DEP": 5474387,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20230930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230930",
+          "CERT": 57665,
+          "LNLSNET": 9559696,
+          "DEP": 10219917,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20230930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230930",
+          "CERT": 873,
+          "LNLSNET": 43268936,
+          "DEP": 50849840,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20230930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230930",
+          "CERT": 983,
+          "LNLSNET": 52941000,
+          "DEP": 68841000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20230930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230630",
+          "CERT": 11813,
+          "LNLSNET": 32283929,
+          "DEP": 38701669,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20230630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230630",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 506,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20230630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230630",
+          "CERT": 29566,
+          "LNLSNET": 3877288,
+          "DEP": 5122151,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20230630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230630",
+          "CERT": 57665,
+          "LNLSNET": 9621164,
+          "DEP": 9249557,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20230630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230630",
+          "CERT": 873,
+          "LNLSNET": 44396749,
+          "DEP": 50637902,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20230630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230630",
+          "CERT": 983,
+          "LNLSNET": 55301000,
+          "DEP": 68065000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20230630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230331",
+          "CERT": 11813,
+          "LNLSNET": 31024977,
+          "DEP": 39420655,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20230331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230331",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 506,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20230331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230331",
+          "CERT": 29566,
+          "LNLSNET": 3758531,
+          "DEP": 4877139,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20230331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230331",
+          "CERT": 57665,
+          "LNLSNET": 9618782,
+          "DEP": 9046493,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20230331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230331",
+          "CERT": 873,
+          "LNLSNET": 44257376,
+          "DEP": 50500418,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20230331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20230331",
+          "CERT": 983,
+          "LNLSNET": 54470000,
+          "DEP": 66703000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20230331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20221231",
+          "CERT": 11813,
+          "LNLSNET": 30096856,
+          "DEP": 38972922,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20221231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20221231",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 506,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20221231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20221231",
+          "CERT": 29566,
+          "LNLSNET": 3501976,
+          "DEP": 4724702,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20221231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20221231",
+          "CERT": 57665,
+          "LNLSNET": 9412240,
+          "DEP": 9141932,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20221231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20221231",
+          "CERT": 873,
+          "LNLSNET": 43664431,
+          "DEP": 49414623,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20221231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20221231",
+          "CERT": 983,
+          "LNLSNET": 52793000,
+          "DEP": 73391000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20221231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220930",
+          "CERT": 11813,
+          "LNLSNET": 29061468,
+          "DEP": 39009906,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20220930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220930",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 506,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20220930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220930",
+          "CERT": 29566,
+          "LNLSNET": 2903762,
+          "DEP": 4178736,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20220930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220930",
+          "CERT": 57665,
+          "LNLSNET": 8969666,
+          "DEP": 8768213,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20220930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220930",
+          "CERT": 873,
+          "LNLSNET": 42846549,
+          "DEP": 48519033,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20220930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220930",
+          "CERT": 983,
+          "LNLSNET": 51139000,
+          "DEP": 74935000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20220930"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220630",
+          "CERT": 11813,
+          "LNLSNET": 28133831,
+          "DEP": 40194481,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20220630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220630",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 508,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20220630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220630",
+          "CERT": 29566,
+          "LNLSNET": 2281560,
+          "DEP": 3474490,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20220630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220630",
+          "CERT": 57665,
+          "LNLSNET": 8486056,
+          "DEP": 8534384,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20220630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220630",
+          "CERT": 873,
+          "LNLSNET": 41714622,
+          "DEP": 49534990,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20220630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220630",
+          "CERT": 983,
+          "LNLSNET": 50895000,
+          "DEP": 77438000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20220630"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 11813,
+          "LNLSNET": 27053139,
+          "DEP": 40572968,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 509,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 27334,
+          "LNLSNET": 35967617,
+          "DEP": 53542021,
+          "NAME": "PEOPLES UNITED BANK NA",
+          "ID": "27334_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 28892,
+          "LNLSNET": 22563759,
+          "DEP": 20611876,
+          "NAME": "INVESTORS BANK",
+          "ID": "28892_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 29566,
+          "LNLSNET": 1548851,
+          "DEP": 2646816,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 57665,
+          "LNLSNET": 7633054,
+          "DEP": 7923059,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 873,
+          "LNLSNET": 40478115,
+          "DEP": 49086904,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20220331",
+          "CERT": 983,
+          "LNLSNET": 49015000,
+          "DEP": 78990000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20220331"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 11813,
+          "LNLSNET": 26770436,
+          "DEP": 39812482,
+          "NAME": "CADENCE BANK",
+          "ID": "11813_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 1596,
+          "LNLSNET": 0,
+          "DEP": 509,
+          "NAME": "COMERICA B&T NA",
+          "ID": "1596_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 27334,
+          "LNLSNET": 37539946,
+          "DEP": 54284847,
+          "NAME": "PEOPLES UNITED BANK NA",
+          "ID": "27334_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 28892,
+          "LNLSNET": 22346961,
+          "DEP": 21175342,
+          "NAME": "INVESTORS BANK",
+          "ID": "28892_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 29566,
+          "LNLSNET": 1141386,
+          "DEP": 2308386,
+          "NAME": "UNITED FIDELITY BANK FSB",
+          "ID": "29566_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 57665,
+          "LNLSNET": 7333276,
+          "DEP": 7408506,
+          "NAME": "VERITEX COMMUNITY BANK",
+          "ID": "57665_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 58978,
+          "LNLSNET": 29729745,
+          "DEP": 40214687,
+          "NAME": "CIT BANK NATIONAL ASSN",
+          "ID": "58978_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 873,
+          "LNLSNET": 39635003,
+          "DEP": 49833507,
+          "NAME": "SYNOVUS BANK",
+          "ID": "873_20211231"
+        },
+        "score": 0
+      },
+      {
+        "data": {
+          "REPDTE": "20211231",
+          "CERT": 983,
+          "LNLSNET": 48703000,
+          "DEP": 83829000,
+          "NAME": "COMERICA BANK",
+          "ID": "983_20211231"
+        },
+        "score": 0
+      }
+    ]
+  }
 }

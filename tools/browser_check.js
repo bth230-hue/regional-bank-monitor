@@ -31,6 +31,39 @@ const text = (page, sel) => page.locator(sel).innerText();
   const desk = await open(browser, { width: 1300, height: 900 });
   const p = desk.page;
 
+  // Peer medians in the browser match build.py with every bank selected, pro forma banks included.
+  const medianMismatch = await p.evaluate(() => {
+    const py = JSON.parse(document.getElementById("panel-data").textContent), bad = [];
+    for (const b of B) for (const d of dates) for (const k of D.keys) {
+      const a = py.rows[b.cert][d].p[k], j = D.rows[b.cert][d].p[k];
+      if ((a == null) !== (j == null) || (a != null && Math.abs(a - j) > 1e-9) || py.rows[b.cert][d].n[k] !== D.rows[b.cert][d].n[k]) bad.push(b.ticker + " " + d + " " + k);
+      if (py.rows[b.cert][d].flag !== D.rows[b.cert][d].flag) bad.push(b.ticker + " " + d + " flag");
+    }
+    return bad;
+  });
+  check(medianMismatch.length === 0, "browser medians and flags match build.py " + medianMismatch.slice(0, 5).join(", "));
+  check(await p.evaluate(() => D.rows[6560]["20260930"].growthBasis === "pro_forma" && D.rows[6560]["20260930"].n.dep === 11), "pro forma bank stays in the deposit growth median");
+  check((await text(p, "#compare")).includes("pro forma"), "table marks pro forma growth");
+
+  // Every research note has three parts, ends with one question and never repeats a number.
+  const noteProblems = await p.evaluate(() => {
+    const NUMS = /\$?\d[\d,]*(?:\.\d+)?\s?(?:%|pp|bp|B\b|banks?\b)/g, bad = [];
+    for (const b of B) for (const d of dates) for (const k of D.keys) {
+      $("bank").value = b.cert; $("quarter").value = d; $("metric").value = k; refresh();
+      const where = b.ticker + " " + d + " " + k, parts = [...$("body").querySelectorAll("p")].map(x => x.querySelector("b").textContent);
+      if (D.rows[b.cert][d].v[k] != null && parts.join("|") !== "What changed.|What explains it.|Why it matters.") bad.push(where + " parts");
+      const qn = $("check").textContent.trim();
+      if (!qn.endsWith("?") || (!D.notes.some(n => n.cert === b.cert && n.quarter === d) && qn.split("?").length !== 2)) bad.push(where + " question");
+      const nums = ($("headline").textContent + " " + $("body").textContent).match(NUMS) || [], keys = nums.map(x => x.replace(/[^\d.]/g, ""));
+      if (new Set(keys).size !== keys.length) bad.push(where + " repeats " + nums.join(" "));
+    }
+    $("bank").value = 12368; $("quarter").value = "20260930"; $("metric").value = "dep"; refresh();
+    return bad;
+  });
+  check(noteProblems.length === 0, "research notes: three parts, one closing question, no repeated numbers " + noteProblems.slice(0, 5).join(" | "));
+  const pfNote = await p.evaluate(() => { $("bank").value = 6560; refresh(); const t = $("body").textContent; $("bank").value = 12368; refresh(); return t });
+  check(/pro forma/.test(pfNote) && /Reported growth/.test(pfNote), "research note explains pro forma growth");
+
   // No peers selected.
   await p.click('[data-all="0"]');
   check((await text(p, "#gap")).includes(NOPEER), "no peers: readout says insufficient peer data");
@@ -55,7 +88,7 @@ const text = (page, sel) => page.locator(sel).innerText();
   const oneCsv = await csv(p);
   check(oneCsv.includes('"KeyBank"'), "one peer: CSV names the peer");
   await p.click('[data-all="1"]');
-  check((await text(p, "#peerLegend")).startsWith("Peer median · 8 banks"), "all banks again: median with count");
+  check((await text(p, "#peerLegend")).startsWith("Peer median · 11 banks"), "all banks again: median with count");
 
   // Stress test input limits.
   const before = await text(p, "#stressTable");
