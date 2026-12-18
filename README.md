@@ -2,9 +2,10 @@
 
 Open **site/index.html** in a browser to use the dashboard immediately. Select a bank, quarter and metric to update the chart, research note and peer comparison. Everything below runs in the browser:
 
-- **Peer group.** Tick the banks to compare against. Medians, gaps, deposit flags and the CSV recalculate live. Every bank is selected by default.
+- **Peer group.** Tick the banks to compare against. Medians, gaps, deposit flags and the CSV recalculate live. Every bank is selected by default. With one peer, the page names that bank instead of a median. With none, it shows "Insufficient peer data" everywhere, including the CSV.
 - **Deposit review threshold.** A slider sets how far below the peer median deposit growth must fall, two quarters in a row, to raise a flag. The default is 2.0 percentage points.
-- **Stress test.** Enter an uninsured deposit outflow. The page estimates each bank's CET1 ratio after selling securities at quarter-end fair value to pay for it. The assumptions are listed under **Sources, calculations and underlying balances**.
+- **Stress test.** Enter an uninsured deposit outflow from 0 to 100%. Other entries are rejected with a message. The page estimates each bank's CET1 ratio after selling securities at quarter-end fair value to pay for it. The assumptions are listed under **Sources, calculations and underlying balances**.
+- **Phones.** Below 700 px wide the table opens in a compact view: the selected metric, its change since last quarter and its rank in the group, with a button for the full table. Bank names stay fixed while the table scrolls sideways at every width, and tapping a metric heading scrolls back to the chart.
 - **Private notes.** Type a note for any bank and quarter in the research panel. It is saved in this browser's local storage only, so it never reaches the repository or the published page.
 - **Earnings banner.** When a parent has filed an earnings release (8-K, Item 2.02) for a quarter the FDIC data does not cover yet, a banner links to it. The offline report uses free public FDIC data. An account is needed only for the optional hosted workflow.
 
@@ -31,7 +32,7 @@ Several banks grew through whole-bank acquisitions during the window: First Citi
 | Pinnacle | 50.71% | 11.08% | 11.14% | 219.92% |
 | Western Alliance | 39.73% | 11.45% | 19.09% | 163.06% |
 
-Use **Print brief** for a one-page summary of the current selection. **Export CSV** saves all banks and quarters. Balances are in thousands of US dollars. Percentage fields use percentage units, so 11.59 means 11.59%. In Excel, divide by 100 before applying Percentage format. The source URL and retrieval date in UTC are in **Sources, calculations and underlying balances** and the snapshot file.
+**Executive brief** prints a one-page Letter summary of the selected bank, quarter and metric: headline, summary, an eight-quarter chart with peer counts, a funding and profitability table, what to watch, the comparison group and sources. **Full report** (or the browser's own print command) prints every metric, the stress test and the methodology in landscape. Neither ever includes private notes. Choose **Save as PDF** in the print dialog to export. **Export CSV** saves all banks and quarters. Balances are in thousands of US dollars. Percentage fields use percentage units, so 11.59 means 11.59%. In Excel, divide by 100 before applying Percentage format. The source URL and retrieval date in UTC are in **Sources, calculations and underlying balances** and the snapshot file.
 
 ## What it tracks
 
@@ -56,7 +57,8 @@ Use **Print brief** for a one-page summary of the current selection. **Export CS
 Use Python 3.10 or later. No external packages are required. Open a terminal in the extracted folder containing this file. On Windows, use `py` if `python3` is unavailable.
 
 ```sh
-python3 -m unittest -v        # 43 offline checks against fixed fixtures
+python3 -m unittest -v        # 44 checks; the browser check runs only with Node.js and Playwright
+node tools/browser_check.js   # the browser checks on their own
 python3 build.py              # rebuild from the saved snapshot
 python3 build.py --refresh    # download, validate and rebuild
 ```
@@ -104,7 +106,7 @@ The job needs permission to write its generated files to main. It commits the re
 
 ## Profile links and share card
 
-`site.json` holds the public URL and your name for the About section and link previews. To show profile links next to your name, add `"linkedin"` and `"github"` keys with full https:// URLs. The URL must be the published GitHub Pages address, ending in `/`, because LinkedIn and X need an absolute address for the preview image.
+`site.json` holds the public URL and your name for the About section and link previews. The `linkedin` and `github` keys show `[paste your URL]` on the page until you replace each with a full https:// URL, which turns it into a link. Delete a key to hide it. The URL must be the published GitHub Pages address, ending in `/`, because LinkedIn and X need an absolute address for the preview image.
 
 The preview image (`site/preview.png`, 1200 × 630) and the PNG icons are saved in the repository. After a visible change to the page, rebuild them with `python3 build.py && node tools/preview.js`. That needs Node.js and Playwright. To check how a link will look, paste the page URL into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). It also refreshes LinkedIn's cached preview.
 

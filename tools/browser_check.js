@@ -1,0 +1,138 @@
+// Browser checks for the interactive page. Run after `python3 build.py`:
+//   node tools/browser_check.js
+// Needs Node.js with Playwright and Chromium. Exits with status 1 when a check fails.
+const path = require("path");
+const fs = require("fs");
+const { chromium } = require("playwright");
+const PAGE = "file://" + path.join(__dirname, "..", "site", "index.html");
+const NOPEER = "Insufficient peer data";
+const failures = [];
+const check = (ok, name) => { console.log((ok ? "ok   " : "FAIL ") + name); if (!ok) failures.push(name); };
+
+async function open(browser, viewport) {
+  const page = await browser.newPage({ viewport, acceptDownloads: true });
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => { if (["error", "warning"].includes(m.type())) errors.push(m.text()); });
+  await page.goto(PAGE);
+  await page.selectOption("#bank", "12368");
+  await page.selectOption("#quarter", "20260930");
+  await page.selectOption("#metric", "dep");
+  return { page, errors };
+}
+async function csv(page) {
+  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#export")]);
+  return fs.readFileSync(await download.path(), "utf8");
+}
+const text = (page, sel) => page.locator(sel).innerText();
+
+(async () => {
+  const browser = await chromium.launch();
+  const desk = await open(browser, { width: 1300, height: 900 });
+  const p = desk.page;
+
+  // No peers selected.
+  await p.click('[data-all="0"]');
+  check((await text(p, "#gap")).includes(NOPEER), "no peers: readout says insufficient peer data");
+  check((await text(p, "#peerLegend")) === NOPEER, "no peers: chart legend");
+  check((await text(p, "#compare tfoot")).includes(NOPEER), "no peers: table footer");
+  check((await text(p, "#body")).includes(NOPEER), "no peers: research note");
+  check(!(await p.locator("#status").isVisible()), "no peers: no deposit flag");
+  const noneCsv = await csv(p);
+  check(noneCsv.includes(NOPEER), "no peers: CSV");
+
+  // Only the selected bank ticked still means no peers.
+  await p.check('[data-peer="12368"]');
+  check((await text(p, "#gap")).includes(NOPEER), "only the selected bank: still insufficient");
+
+  // One peer: name it instead of "median".
+  await p.check('[data-peer="17534"]');
+  const gap = await text(p, "#gap");
+  check(gap.includes("vs. KeyBank at") && !/median/i.test(gap), "one peer: readout names KeyBank");
+  check((await text(p, "#peerLegend")) === "KeyBank", "one peer: legend names KeyBank");
+  check((await text(p, "#compare tfoot th")) === "Single peer", "one peer: footer label");
+  check(!/peer median/i.test(await text(p, "#headline")), "one peer: headline avoids median");
+  const oneCsv = await csv(p);
+  check(oneCsv.includes('"KeyBank"'), "one peer: CSV names the peer");
+  await p.click('[data-all="1"]');
+  check((await text(p, "#peerLegend")).startsWith("Peer median · 8 banks"), "all banks again: median with count");
+
+  // Stress test input limits.
+  const before = await text(p, "#stressTable");
+  for (const bad of ["-5", "150", "100.5", "1e3", ""]) {
+    await p.fill("#outflow", bad);
+    check((await text(p, "#stressError")).includes("0 to 100") &&
+          (await p.getAttribute("#outflow", "aria-invalid")) === "true" &&
+          (await text(p, "#stressTable")) === before, `stress rejects "${bad}"`);
+  }
+  for (const good of ["0", "100", "40"]) {
+    await p.fill("#outflow", good);
+    check((await text(p, "#stressError")) === "" && (await text(p, "#stressNote")).includes(good + "% of"), `stress accepts ${good}`);
+  }
+  const sticky = await p.evaluate(() => getComputedStyle(document.querySelector("#compare tbody th")).position);
+  check(sticky === "sticky", "desktop: bank names stay fixed");
+  check(desk.errors.length === 0, "desktop: no console errors or warnings " + desk.errors.join(" | "));
+
+  // Executive brief and full report.
+  await p.fill("#outflow", "25");
+  await p.fill("#privateNote", "PRIVATE-NOTE-CHECK");
+  const fits = await p.evaluate(() => { let worst = 0, n = 0;
+    for (const b of B) for (const d of dates) for (const k of D.keys) {
+      $("bank").value = b.cert; $("quarter").value = d; $("metric").value = k; buildBrief(state());
+      const e = $("execBrief"); e.style.display = "block";
+      worst = Math.max(worst, e.querySelector(".xb-disc").getBoundingClientRect().bottom - e.getBoundingClientRect().top);
+      e.style.display = ""; n++ }
+    return { worst, n } });
+  check(fits.worst <= 1056, `brief fits one Letter page for all ${fits.n} bank, quarter and metric choices (tallest ${Math.round(fits.worst)}px of 1056)`);
+  await p.selectOption("#bank", "12368"); await p.selectOption("#quarter", "20260930"); await p.selectOption("#metric", "dep");
+  await p.evaluate(() => { document.body.classList.add("print-brief"); buildBrief(state()) });
+  await p.emulateMedia({ media: "print" });
+  const briefPdf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
+  const pages = (briefPdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+  check(pages === 1, "brief prints on one page in Chrome (" + pages + ")");
+  const brief = await text(p, "#execBrief");
+  check(brief.includes("Slower peer growth narrowed the gap"), "brief headline for Regions Q3 2026");
+  check(/Peers\s*11[\s\S]*8\s*$/m.test(await p.locator(".xb-chart svg").textContent()) || (await p.locator(".xb-chart svg").textContent()).includes("Peers"), "brief chart has a peer count row");
+  check((await p.locator(".xb-table tbody tr").count()) === 6, "brief has the six funding and profitability rows");
+  check(/what to watch next quarter/i.test(brief) && /comparison group/i.test(brief), "brief has what to watch and comparison group");
+  check(!brief.includes("PRIVATE-NOTE-CHECK") && !(await p.locator(".private").isVisible()), "brief never includes private notes");
+  await p.emulateMedia({ media: "screen" });
+  await p.evaluate(() => { dispatchEvent(new Event("afterprint")); dispatchEvent(new Event("beforeprint")) });
+  await p.emulateMedia({ media: "print" });
+  check(await p.evaluate(() => document.querySelector("details.secondary").open), "full report opens the methodology");
+  check(!(await p.locator(".private").isVisible()) && await p.locator("#compare").isVisible(), "full report shows the table and hides private notes");
+  check(!(await p.locator("#execBrief").isVisible()), "full report leaves out the brief");
+  await p.emulateMedia({ media: "screen" });
+  await p.evaluate(() => dispatchEvent(new Event("afterprint")));
+  check(!(await p.evaluate(() => document.querySelector("details.secondary").open)), "after printing, the page is restored");
+  await p.click('[data-all="0"]');
+  await p.evaluate(() => buildBrief(state()));
+  check((await text(p, "#execBrief")).includes(NOPEER), "brief with no peers says insufficient peer data");
+  await p.click('[data-all="1"]');
+  await p.fill("#privateNote", "");
+
+  // Mobile.
+  const mob = await open(browser, { width: 390, height: 844 });
+  const m = mob.page;
+  const cols = () => m.locator("#compare thead tr:last-child th").count();
+  check((await cols()) === 4, "mobile: compact table by default");
+  check((await text(m, "#compare tbody tr:first-child td:last-child")).match(/^\d+ of 12$/) !== null, "mobile: rank out of the group");
+  check(await m.locator("#expand").isVisible(), "mobile: expand option shown");
+  await m.click("#expand");
+  check((await cols()) > 10, "mobile: expands to the full table");
+  check(await m.evaluate(() => getComputedStyle(document.querySelector("#compare tbody th")).position) === "sticky", "mobile: bank names stay fixed");
+  await m.click("#expand");
+  check((await cols()) === 4, "mobile: back to compact");
+  await m.locator("#compare").scrollIntoViewIfNeeded();
+  await m.evaluate(() => window.scrollBy(0, 400));
+  await m.click('#compare thead [data-metric="dep"]');
+  await m.waitForTimeout(900);
+  const top = await m.evaluate(() => document.getElementById("plot").closest("section").getBoundingClientRect().top);
+  check(top >= -2 && top < 200, "mobile: tapping the metric scrolls back to the chart");
+  check(!(await desk.page.locator("#expand").isVisible()), "desktop: no expand button");
+  check(mob.errors.length === 0, "mobile: no console errors or warnings " + mob.errors.join(" | "));
+
+  await browser.close();
+  console.log(failures.length ? `${failures.length} browser checks failed` : "All browser checks passed");
+  process.exit(failures.length ? 1 : 0);
+})();

@@ -414,5 +414,22 @@ class RefreshedDataTests(unittest.TestCase):
             build.validated_snapshot(self.raw, latest, self.banks, [])
 
 
+class BrowserTests(unittest.TestCase):
+    """Runs tools/browser_check.js when Node.js and Playwright are installed. Skipped otherwise."""
+    def test_page_in_a_browser(self):
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node or subprocess.run([node, "-e", "require('playwright')"], capture_output=True).returncode:
+            self.skipTest("Node.js with Playwright is not installed")
+        build.write_file(build.TARGET, build.render(build.prepare(
+            json.loads(build.DATA.read_text(encoding="utf-8")),
+            json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8")),
+            build.load_notes(build.NOTES, json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8"))))
+            | {"edgar": build.load_edgar()}))
+        run = subprocess.run([node, str(build.ROOT / "tools" / "browser_check.js")], capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stdout[-3000:] + run.stderr[-2000:])
+
+
 if __name__ == "__main__":
     unittest.main()

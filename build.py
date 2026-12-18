@@ -17,6 +17,7 @@ TARGET = ROOT / "site" / "index.html"
 NOTES = ROOT / "notes.json"
 EDGAR = ROOT / "data" / "edgar.json"
 SITE = ROOT / "site.json"
+PLACEHOLDER = "[paste your URL]"
 BASE = "https://api.fdic.gov/banks/financials"
 
 # Core fields. Every bank must report each of these every quarter, or the build stops.
@@ -338,9 +339,9 @@ def load_site(path=SITE):
     site = json.loads(path.read_text(encoding="utf-8"))
     if not str(site.get("url", "")).startswith("https://"):
         raise ValueError("site.json needs an https:// url.")
-    for key in ("linkedin", "github"):  # optional profile links
-        if key in site and not str(site[key]).startswith("https://"):
-            raise ValueError(f"site.json {key} must be an https:// link.")
+    for key in ("linkedin", "github"):  # optional profile links, or the placeholder text
+        if key in site and site[key] != PLACEHOLDER and not str(site[key]).startswith("https://"):
+            raise ValueError(f"site.json {key} must be an https:// link or {PLACEHOLDER}.")
     if not site["url"].endswith("/"):
         raise ValueError("site.json url must end with /, so preview.png resolves inside the site.")
     if not str(site.get("author", "")).strip():
@@ -361,8 +362,10 @@ def render(panel, site=None):
                    f"U.S. regional banks, compared with a merger-adjusted peer median. "
                    f"Data through {quarter_label(panel['dates'][-1])}.")
     fields = {"URL": site["url"], "AUTHOR": site["author"], "DESCRIPTION": description}
-    links = "".join(f' &nbsp;·&nbsp; <a href="{html.escape(site[k], quote=True)}" target="_blank" rel="noopener me">{name}</a>'
-                    for k, name in (("linkedin", "LinkedIn"), ("github", "GitHub")) if site.get(k))
+    links = "".join(
+        f" &nbsp;·&nbsp; {name} {html.escape(PLACEHOLDER)}" if site[k] == PLACEHOLDER else
+        f' &nbsp;·&nbsp; <a href="{html.escape(site[k], quote=True)}" target="_blank" rel="noopener me">{name}</a>'
+        for k, name in (("linkedin", "LinkedIn"), ("github", "GitHub")) if site.get(k))
     payload = json.dumps(panel, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     page = template.replace("{{DATA}}", payload)
     head, marker, tail = page.partition('<script type="application/json" id="panel-data">')
