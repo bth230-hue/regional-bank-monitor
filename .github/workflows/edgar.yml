@@ -1,0 +1,67 @@
+# Daily check of SEC EDGAR for new earnings releases (Form 8-K, Item 2.02) from the parents in
+# banks.json. When the list changes, it saves data/edgar.json, rebuilds the page from the saved
+# FDIC snapshot and republishes it. The page shows a banner for releases newer than the FDIC data.
+# One-time setup: add a repository variable SEC_USER_AGENT (Settings → Secrets and variables →
+# Actions → Variables) with a name and contact email, as the SEC requires.
+name: Daily EDGAR earnings check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 12 * * *"   # every day at 12:41 UTC
+concurrency:
+  group: bank-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # lets the job save data/edgar.json and the page
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check EDGAR
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python edgar.py
+      - name: Rebuild the page from the saved snapshot
+        run: python build.py
+      - name: Save new releases
+        id: save
+        run: |
+          git add -- data/edgar.json site/index.html
+          if git diff --cached --quiet; then
+            echo "No new earnings releases."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record new EDGAR earnings releases"
+            git push origin HEAD:refs/heads/main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.save.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the page
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -47,7 +47,11 @@
         "NCLNLS": 861000,
         "EDEPDOMQ": 382000,
         "EDEPFORQ": 0,
-        "DEP2": 131513500
+        "DEP2": 131513500,
+        "P9GTY": 1000,
+        "NAGTY": 31000,
+        "P9GTYGNM": 125000,
+        "NAGTYGNM": 7000
       },
       "score": 0
     },
@@ -86,7 +90,11 @@
         "NCLNLS": 758744,
         "EDEPDOMQ": 633727,
         "EDEPFORQ": 0,
-        "DEP2": 158477527
+        "DEP2": 158477527,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 68475,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -125,7 +133,11 @@
         "NCLNLS": 2032922,
         "EDEPDOMQ": 768150,
         "EDEPFORQ": 0,
-        "DEP2": 188434756.5
+        "DEP2": 188434756.5,
+        "P9GTY": 4731,
+        "NAGTY": 15456,
+        "P9GTYGNM": 550684,
+        "NAGTYGNM": 126
       },
       "score": 0
     },
@@ -164,7 +176,11 @@
         "NCLNLS": 2000000,
         "EDEPDOMQ": 638000,
         "EDEPFORQ": 0,
-        "DEP2": 171855500
+        "DEP2": 171855500,
+        "P9GTY": 88000,
+        "NAGTY": 60000,
+        "P9GTYGNM": 601000,
+        "NAGTYGNM": 21000
       },
       "score": 0
     },
@@ -203,7 +219,11 @@
         "NCLNLS": 927000,
         "EDEPDOMQ": 385000,
         "EDEPFORQ": 0,
-        "DEP2": 132268000
+        "DEP2": 132268000,
+        "P9GTY": 1000,
+        "NAGTY": 27000,
+        "P9GTYGNM": 120000,
+        "NAGTYGNM": 6000
       },
       "score": 0
     },
@@ -242,7 +262,11 @@
         "NCLNLS": 957721,
         "EDEPDOMQ": 600374,
         "EDEPFORQ": 0,
-        "DEP2": 155892909.5
+        "DEP2": 155892909.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 69414,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -281,7 +305,11 @@
         "NCLNLS": 2026008,
         "EDEPDOMQ": 747271,
         "EDEPFORQ": 0,
-        "DEP2": 187791583
+        "DEP2": 187791583,
+        "P9GTY": 5699,
+        "NAGTY": 15408,
+        "P9GTYGNM": 576313,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -320,7 +348,11 @@
         "NCLNLS": 1936000,
         "EDEPDOMQ": 580000,
         "EDEPFORQ": 0,
-        "DEP2": 169790500
+        "DEP2": 169790500,
+        "P9GTY": 97000,
+        "NAGTY": 57000,
+        "P9GTYGNM": 615000,
+        "NAGTYGNM": 21000
       },
       "score": 0
     },
@@ -359,7 +391,11 @@
         "NCLNLS": 957000,
         "EDEPDOMQ": 386000,
         "EDEPFORQ": 0,
-        "DEP2": 132373500
+        "DEP2": 132373500,
+        "P9GTY": 1000,
+        "NAGTY": 28000,
+        "P9GTYGNM": 120000,
+        "NAGTYGNM": 6000
       },
       "score": 0
     },
@@ -398,7 +434,11 @@
         "NCLNLS": 900568,
         "EDEPDOMQ": 597930,
         "EDEPFORQ": 0,
-        "DEP2": 153482629.5
+        "DEP2": 153482629.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 59600,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -437,7 +477,11 @@
         "NCLNLS": 2157327,
         "EDEPDOMQ": 715077,
         "EDEPFORQ": 0,
-        "DEP2": 186567413
+        "DEP2": 186567413,
+        "P9GTY": 5699,
+        "NAGTY": 15347,
+        "P9GTYGNM": 591058,
+        "NAGTYGNM": 146
       },
       "score": 0
     },
@@ -476,7 +520,11 @@
         "NCLNLS": 2017000,
         "EDEPDOMQ": 581000,
         "EDEPFORQ": 0,
-        "DEP2": 169374485.5
+        "DEP2": 169374485.5,
+        "P9GTY": 97000,
+        "NAGTY": 63000,
+        "P9GTYGNM": 670000,
+        "NAGTYGNM": 22000
       },
       "score": 0
     },
@@ -515,7 +563,11 @@
         "NCLNLS": 957000,
         "EDEPDOMQ": 422000,
         "EDEPFORQ": 0,
-        "DEP2": 131735500
+        "DEP2": 131735500,
+        "P9GTY": 1000,
+        "NAGTY": 26000,
+        "P9GTYGNM": 105000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -554,7 +606,11 @@
         "NCLNLS": 795083,
         "EDEPDOMQ": 687950,
         "EDEPFORQ": 0,
-        "DEP2": 154914989.5
+        "DEP2": 154914989.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 72321,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -593,7 +649,11 @@
         "NCLNLS": 2018388,
         "EDEPDOMQ": 782723,
         "EDEPFORQ": 0,
-        "DEP2": 185011013
+        "DEP2": 185011013,
+        "P9GTY": 4970,
+        "NAGTY": 14298,
+        "P9GTYGNM": 482594,
+        "NAGTYGNM": 77
       },
       "score": 0
     },
@@ -632,7 +692,11 @@
         "NCLNLS": 1919712,
         "EDEPDOMQ": 662155,
         "EDEPFORQ": 0,
-        "DEP2": 169572867.5
+        "DEP2": 169572867.5,
+        "P9GTY": 84436,
+        "NAGTY": 61137,
+        "P9GTYGNM": 567035,
+        "NAGTYGNM": 21476
       },
       "score": 0
     },
@@ -671,7 +735,11 @@
         "NCLNLS": 972000,
         "EDEPDOMQ": 456000,
         "EDEPFORQ": 0,
-        "DEP2": 131743000
+        "DEP2": 131743000,
+        "P9GTY": 1000,
+        "NAGTY": 28000,
+        "P9GTYGNM": 67000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -710,7 +778,11 @@
         "NCLNLS": 848122,
         "EDEPDOMQ": 748110,
         "EDEPFORQ": 0,
-        "DEP2": 154084706
+        "DEP2": 154084706,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 73315,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -749,7 +821,11 @@
         "NCLNLS": 1950792,
         "EDEPDOMQ": 816746,
         "EDEPFORQ": 0,
-        "DEP2": 181243382
+        "DEP2": 181243382,
+        "P9GTY": 6434,
+        "NAGTY": 10403,
+        "P9GTYGNM": 377111,
+        "NAGTYGNM": 2399
       },
       "score": 0
     },
@@ -788,7 +864,11 @@
         "NCLNLS": 2029387,
         "EDEPDOMQ": 707029,
         "EDEPFORQ": 0,
-        "DEP2": 168030951
+        "DEP2": 168030951,
+        "P9GTY": 69402,
+        "NAGTY": 58970,
+        "P9GTYGNM": 420764,
+        "NAGTYGNM": 12399
       },
       "score": 0
     },
@@ -827,7 +907,11 @@
         "NCLNLS": 1007000,
         "EDEPDOMQ": 448000,
         "EDEPFORQ": 0,
-        "DEP2": 132497500
+        "DEP2": 132497500,
+        "P9GTY": 1000,
+        "NAGTY": 32000,
+        "P9GTYGNM": 65000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -866,7 +950,11 @@
         "NCLNLS": 853887,
         "EDEPDOMQ": 730355,
         "EDEPFORQ": 0,
-        "DEP2": 153886266
+        "DEP2": 153886266,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 77341,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -905,7 +993,11 @@
         "NCLNLS": 2013215,
         "EDEPDOMQ": 802430,
         "EDEPFORQ": 0,
-        "DEP2": 180083585
+        "DEP2": 180083585,
+        "P9GTY": 6708,
+        "NAGTY": 7799,
+        "P9GTYGNM": 384678,
+        "NAGTYGNM": 2369
       },
       "score": 0
     },
@@ -944,7 +1036,11 @@
         "NCLNLS": 2067232,
         "EDEPDOMQ": 703178,
         "EDEPFORQ": 0,
-        "DEP2": 168851658.5
+        "DEP2": 168851658.5,
+        "P9GTY": 72462,
+        "NAGTY": 61177,
+        "P9GTYGNM": 377430,
+        "NAGTYGNM": 13816
       },
       "score": 0
     },
@@ -983,7 +1079,11 @@
         "NCLNLS": 1101000,
         "EDEPDOMQ": 444000,
         "EDEPFORQ": 0,
-        "DEP2": 131627000
+        "DEP2": 131627000,
+        "P9GTY": 1000,
+        "NAGTY": 31000,
+        "P9GTYGNM": 80000,
+        "NAGTYGNM": 4000
       },
       "score": 0
     },
@@ -1022,7 +1122,11 @@
         "NCLNLS": 861543,
         "EDEPDOMQ": 752846,
         "EDEPFORQ": 0,
-        "DEP2": 155379724.5
+        "DEP2": 155379724.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 81481,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1061,7 +1165,11 @@
         "NCLNLS": 2080179,
         "EDEPDOMQ": 795449,
         "EDEPFORQ": 0,
-        "DEP2": 179710136.5
+        "DEP2": 179710136.5,
+        "P9GTY": 7345,
+        "NAGTY": 7654,
+        "P9GTYGNM": 410082,
+        "NAGTYGNM": 1923
       },
       "score": 0
     },
@@ -1100,7 +1208,11 @@
         "NCLNLS": 2012641,
         "EDEPDOMQ": 676613,
         "EDEPFORQ": 0,
-        "DEP2": 167353580
+        "DEP2": 167353580,
+        "P9GTY": 127504,
+        "NAGTY": 62210,
+        "P9GTYGNM": 330444,
+        "NAGTYGNM": 7089
       },
       "score": 0
     },
@@ -1139,7 +1251,11 @@
         "NCLNLS": 1149000,
         "EDEPDOMQ": 468000,
         "EDEPFORQ": 0,
-        "DEP2": 129418000
+        "DEP2": 129418000,
+        "P9GTY": 1000,
+        "NAGTY": 27000,
+        "P9GTYGNM": 80000,
+        "NAGTYGNM": 4000
       },
       "score": 0
     },
@@ -1178,7 +1294,11 @@
         "NCLNLS": 933943,
         "EDEPDOMQ": 820943,
         "EDEPFORQ": 0,
-        "DEP2": 154936672.5
+        "DEP2": 154936672.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 81458,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1217,7 +1337,11 @@
         "NCLNLS": 2175847,
         "EDEPDOMQ": 884897,
         "EDEPFORQ": 173,
-        "DEP2": 178519567
+        "DEP2": 178519567,
+        "P9GTY": 7194,
+        "NAGTY": 4646,
+        "P9GTYGNM": 453767,
+        "NAGTYGNM": 2497
       },
       "score": 0
     },
@@ -1256,7 +1380,11 @@
         "NCLNLS": 2116636,
         "EDEPDOMQ": 784910,
         "EDEPFORQ": 0,
-        "DEP2": 166533401.5
+        "DEP2": 166533401.5,
+        "P9GTY": 93890,
+        "NAGTY": 61295,
+        "P9GTYGNM": 314468,
+        "NAGTYGNM": 7799
       },
       "score": 0
     },
@@ -1295,7 +1423,11 @@
         "NCLNLS": 1057000,
         "EDEPDOMQ": 508000,
         "EDEPFORQ": 0,
-        "DEP2": 128759000
+        "DEP2": 128759000,
+        "P9GTY": 1000,
+        "NAGTY": 24000,
+        "P9GTYGNM": 69000,
+        "NAGTYGNM": 4000
       },
       "score": 0
     },
@@ -1334,7 +1466,11 @@
         "NCLNLS": 1008011,
         "EDEPDOMQ": 886597,
         "EDEPFORQ": 0,
-        "DEP2": 152080492.5
+        "DEP2": 152080492.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 105382,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1373,7 +1509,11 @@
         "NCLNLS": 2171717,
         "EDEPDOMQ": 991018,
         "EDEPFORQ": 681,
-        "DEP2": 179577167
+        "DEP2": 179577167,
+        "P9GTY": 5612,
+        "NAGTY": 7525,
+        "P9GTYGNM": 415687,
+        "NAGTYGNM": 3313
       },
       "score": 0
     },
@@ -1412,7 +1552,11 @@
         "NCLNLS": 2309605,
         "EDEPDOMQ": 835242,
         "EDEPFORQ": 0,
-        "DEP2": 165686881
+        "DEP2": 165686881,
+        "P9GTY": 64109,
+        "NAGTY": 61910,
+        "P9GTYGNM": 301774,
+        "NAGTYGNM": 6775
       },
       "score": 0
     },
@@ -1451,7 +1595,11 @@
         "NCLNLS": 1053000,
         "EDEPDOMQ": 503000,
         "EDEPFORQ": 0,
-        "DEP2": 130108000
+        "DEP2": 130108000,
+        "P9GTY": 3000,
+        "NAGTY": 30000,
+        "P9GTYGNM": 63000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -1490,7 +1638,11 @@
         "NCLNLS": 963917,
         "EDEPDOMQ": 817775,
         "EDEPFORQ": 0,
-        "DEP2": 148502234
+        "DEP2": 148502234,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 108813,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1529,7 +1681,11 @@
         "NCLNLS": 2124123,
         "EDEPDOMQ": 965608,
         "EDEPFORQ": 673,
-        "DEP2": 179856540
+        "DEP2": 179856540,
+        "P9GTY": 7026,
+        "NAGTY": 5926,
+        "P9GTYGNM": 485899,
+        "NAGTYGNM": 1678
       },
       "score": 0
     },
@@ -1568,7 +1724,11 @@
         "NCLNLS": 2321777,
         "EDEPDOMQ": 836239,
         "EDEPFORQ": 0,
-        "DEP2": 167120004.5
+        "DEP2": 167120004.5,
+        "P9GTY": 44397,
+        "NAGTY": 57084,
+        "P9GTYGNM": 236463,
+        "NAGTYGNM": 7089
       },
       "score": 0
     },
@@ -1607,7 +1767,11 @@
         "NCLNLS": 1100000,
         "EDEPDOMQ": 495000,
         "EDEPFORQ": 0,
-        "DEP2": 130713500
+        "DEP2": 130713500,
+        "P9GTY": 3000,
+        "NAGTY": 33000,
+        "P9GTYGNM": 66000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -1646,7 +1810,11 @@
         "NCLNLS": 785824,
         "EDEPDOMQ": 781619,
         "EDEPFORQ": 0,
-        "DEP2": 148129544.5
+        "DEP2": 148129544.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1685,7 +1853,11 @@
         "NCLNLS": 2073055,
         "EDEPDOMQ": 987016,
         "EDEPFORQ": 674,
-        "DEP2": 180214169.5
+        "DEP2": 180214169.5,
+        "P9GTY": 8858,
+        "NAGTY": 2232,
+        "P9GTYGNM": 471132,
+        "NAGTYGNM": 3441
       },
       "score": 0
     },
@@ -1724,7 +1896,11 @@
         "NCLNLS": 2673318,
         "EDEPDOMQ": 840982,
         "EDEPFORQ": 0,
-        "DEP2": 168917750
+        "DEP2": 168917750,
+        "P9GTY": 49239,
+        "NAGTY": 54813,
+        "P9GTYGNM": 272075,
+        "NAGTYGNM": 7209
       },
       "score": 0
     },
@@ -1763,7 +1939,11 @@
         "NCLNLS": 1013000,
         "EDEPDOMQ": 450000,
         "EDEPFORQ": 0,
-        "DEP2": 129721500
+        "DEP2": 129721500,
+        "P9GTY": 7000,
+        "NAGTY": 29000,
+        "P9GTYGNM": 51000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -1802,7 +1982,11 @@
         "NCLNLS": 691399,
         "EDEPDOMQ": 753413,
         "EDEPFORQ": 0,
-        "DEP2": 147888427.5
+        "DEP2": 147888427.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1841,7 +2025,11 @@
         "NCLNLS": 1971235,
         "EDEPDOMQ": 975944,
         "EDEPFORQ": 681,
-        "DEP2": 181190409
+        "DEP2": 181190409,
+        "P9GTY": 7983,
+        "NAGTY": 2776,
+        "P9GTYGNM": 504822,
+        "NAGTYGNM": 1390
       },
       "score": 0
     },
@@ -1880,7 +2068,11 @@
         "NCLNLS": 2615337,
         "EDEPDOMQ": 837202,
         "EDEPFORQ": 0,
-        "DEP2": 167089675
+        "DEP2": 167089675,
+        "P9GTY": 70120,
+        "NAGTY": 44406,
+        "P9GTYGNM": 340302,
+        "NAGTYGNM": 8534
       },
       "score": 0
     },
@@ -1919,7 +2111,11 @@
         "NCLNLS": 807000,
         "EDEPDOMQ": 366000,
         "EDEPFORQ": 0,
-        "DEP2": 129346000
+        "DEP2": 129346000,
+        "P9GTY": 9000,
+        "NAGTY": 28000,
+        "P9GTYGNM": 38000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -1958,7 +2154,11 @@
         "NCLNLS": 517013,
         "EDEPDOMQ": 687169,
         "EDEPFORQ": 0,
-        "DEP2": 147716323
+        "DEP2": 147716323,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -1997,7 +2197,11 @@
         "NCLNLS": 1800583,
         "EDEPDOMQ": 898187,
         "EDEPFORQ": 663,
-        "DEP2": 181156629
+        "DEP2": 181156629,
+        "P9GTY": 7372,
+        "NAGTY": 2638,
+        "P9GTYGNM": 459300,
+        "NAGTYGNM": 1398
       },
       "score": 0
     },
@@ -2036,7 +2240,11 @@
         "NCLNLS": 2780929,
         "EDEPDOMQ": 696212,
         "EDEPFORQ": 0,
-        "DEP2": 166078981
+        "DEP2": 166078981,
+        "P9GTY": 66868,
+        "NAGTY": 30479,
+        "P9GTYGNM": 289063,
+        "NAGTYGNM": 9322
       },
       "score": 0
     },
@@ -2075,7 +2283,11 @@
         "NCLNLS": 648000,
         "EDEPDOMQ": 260000,
         "EDEPFORQ": 0,
-        "DEP2": 130076000
+        "DEP2": 130076000,
+        "P9GTY": 7000,
+        "NAGTY": 27000,
+        "P9GTYGNM": 38000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -2114,7 +2326,11 @@
         "NCLNLS": 530409,
         "EDEPDOMQ": 531597,
         "EDEPFORQ": 0,
-        "DEP2": 147786185
+        "DEP2": 147786185,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2153,7 +2369,11 @@
         "NCLNLS": 1715737,
         "EDEPDOMQ": 723930,
         "EDEPFORQ": 1204,
-        "DEP2": 177791368.5
+        "DEP2": 177791368.5,
+        "P9GTY": 4886,
+        "NAGTY": 2634,
+        "P9GTYGNM": 486124,
+        "NAGTYGNM": 1432
       },
       "score": 0
     },
@@ -2192,7 +2412,11 @@
         "NCLNLS": 2913791,
         "EDEPDOMQ": 519177,
         "EDEPFORQ": 0,
-        "DEP2": 163451545
+        "DEP2": 163451545,
+        "P9GTY": 71464,
+        "NAGTY": 29738,
+        "P9GTYGNM": 323279,
+        "NAGTYGNM": 10109
       },
       "score": 0
     },
@@ -2231,7 +2455,11 @@
         "NCLNLS": 713000,
         "EDEPDOMQ": 180000,
         "EDEPFORQ": 0,
-        "DEP2": 132270500
+        "DEP2": 132270500,
+        "P9GTY": 19000,
+        "NAGTY": 25000,
+        "P9GTYGNM": 44000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -2270,7 +2498,11 @@
         "NCLNLS": 499910,
         "EDEPDOMQ": 349599,
         "EDEPFORQ": 0,
-        "DEP2": 146689933
+        "DEP2": 146689933,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2309,7 +2541,11 @@
         "NCLNLS": 1628419,
         "EDEPDOMQ": 549634,
         "EDEPFORQ": 1489,
-        "DEP2": 178906660
+        "DEP2": 178906660,
+        "P9GTY": 21963,
+        "NAGTY": 2545,
+        "P9GTYGNM": 512788,
+        "NAGTYGNM": 1338
       },
       "score": 0
     },
@@ -2348,7 +2584,11 @@
         "NCLNLS": 3056421,
         "EDEPDOMQ": 366782,
         "EDEPFORQ": 0,
-        "DEP2": 163795015.5
+        "DEP2": 163795015.5,
+        "P9GTY": 64336,
+        "NAGTY": 28262,
+        "P9GTYGNM": 336530,
+        "NAGTYGNM": 13839
       },
       "score": 0
     },
@@ -2387,7 +2627,11 @@
         "NCLNLS": 711000,
         "EDEPDOMQ": 115000,
         "EDEPFORQ": 0,
-        "DEP2": 135372500
+        "DEP2": 135372500,
+        "P9GTY": 25000,
+        "NAGTY": 26000,
+        "P9GTYGNM": 48000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -2426,7 +2670,11 @@
         "NCLNLS": 476126,
         "EDEPDOMQ": 186228,
         "EDEPFORQ": 0,
-        "DEP2": 147237134.5
+        "DEP2": 147237134.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2465,7 +2713,11 @@
         "NCLNLS": 1519281,
         "EDEPDOMQ": 395672,
         "EDEPFORQ": 2398,
-        "DEP2": 181933892.5
+        "DEP2": 181933892.5,
+        "P9GTY": 29956,
+        "NAGTY": 5851,
+        "P9GTYGNM": 504431,
+        "NAGTYGNM": 1218
       },
       "score": 0
     },
@@ -2504,7 +2756,11 @@
         "NCLNLS": 3003452,
         "EDEPDOMQ": 187985,
         "EDEPFORQ": 0,
-        "DEP2": 166537857
+        "DEP2": 166537857,
+        "P9GTY": 69135,
+        "NAGTY": 27563,
+        "P9GTYGNM": 371126,
+        "NAGTYGNM": 15972
       },
       "score": 0
     },
@@ -2543,7 +2799,11 @@
         "NCLNLS": 628000,
         "EDEPDOMQ": 49000,
         "EDEPFORQ": 0,
-        "DEP2": 138258000
+        "DEP2": 138258000,
+        "P9GTY": 1000,
+        "NAGTY": 23000,
+        "P9GTYGNM": 43000,
+        "NAGTYGNM": 5000
       },
       "score": 0
     },
@@ -2582,7 +2842,11 @@
         "NCLNLS": 466355,
         "EDEPDOMQ": 58735,
         "EDEPFORQ": 0,
-        "DEP2": 148945506.5
+        "DEP2": 148945506.5,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2621,7 +2885,11 @@
         "NCLNLS": 1469049,
         "EDEPDOMQ": 175607,
         "EDEPFORQ": 1663,
-        "DEP2": 181290590
+        "DEP2": 181290590,
+        "P9GTY": 20878,
+        "NAGTY": 7162,
+        "P9GTYGNM": 569211,
+        "NAGTYGNM": 1637
       },
       "score": 0
     },
@@ -2660,7 +2928,11 @@
         "NCLNLS": 2946233,
         "EDEPDOMQ": 69866,
         "EDEPFORQ": 0,
-        "DEP2": 170098026.5
+        "DEP2": 170098026.5,
+        "P9GTY": 55891,
+        "NAGTY": 29693,
+        "P9GTYGNM": 409484,
+        "NAGTYGNM": 15104
       },
       "score": 0
     },
@@ -2699,7 +2971,11 @@
         "NCLNLS": 507000,
         "EDEPDOMQ": 20000,
         "EDEPFORQ": 0,
-        "DEP2": 140967000
+        "DEP2": 140967000,
+        "P9GTY": 2000,
+        "NAGTY": 32000,
+        "P9GTYGNM": 48000,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2738,7 +3014,11 @@
         "NCLNLS": 507393,
         "EDEPDOMQ": 20418,
         "EDEPFORQ": 0,
-        "DEP2": 150209667
+        "DEP2": 150209667,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2777,7 +3057,11 @@
         "NCLNLS": 1656324,
         "EDEPDOMQ": 54080,
         "EDEPFORQ": 502,
-        "DEP2": 171504185
+        "DEP2": 171504185,
+        "P9GTY": 34855,
+        "NAGTY": 6409,
+        "P9GTYGNM": 714115,
+        "NAGTYGNM": 1539
       },
       "score": 0
     },
@@ -2816,7 +3100,11 @@
         "NCLNLS": 3154153,
         "EDEPDOMQ": 29175,
         "EDEPFORQ": 0,
-        "DEP2": 150924525.5
+        "DEP2": 150924525.5,
+        "P9GTY": 33102,
+        "NAGTY": 29799,
+        "P9GTYGNM": 434732,
+        "NAGTYGNM": 17138
       },
       "score": 0
     },
@@ -2855,7 +3143,11 @@
         "NCLNLS": 504000,
         "EDEPDOMQ": 13000,
         "EDEPFORQ": 0,
-        "DEP2": 141750000
+        "DEP2": 141750000,
+        "P9GTY": 1000,
+        "NAGTY": 32000,
+        "P9GTYGNM": 63000,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2894,7 +3186,11 @@
         "NCLNLS": 519365,
         "EDEPDOMQ": 13936,
         "EDEPFORQ": 0,
-        "DEP2": 153042871
+        "DEP2": 153042871,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -2933,7 +3229,11 @@
         "NCLNLS": 1644489,
         "EDEPDOMQ": 25192,
         "EDEPFORQ": 531,
-        "DEP2": 159185853
+        "DEP2": 159185853,
+        "P9GTY": 23043,
+        "NAGTY": 5391,
+        "P9GTYGNM": 810983,
+        "NAGTYGNM": 1869
       },
       "score": 0
     },
@@ -2972,7 +3272,11 @@
         "NCLNLS": 2908043,
         "EDEPDOMQ": 8168,
         "EDEPFORQ": 0,
-        "DEP2": 131232506
+        "DEP2": 131232506,
+        "P9GTY": 37438,
+        "NAGTY": 31090,
+        "P9GTYGNM": 652393,
+        "NAGTYGNM": 15061
       },
       "score": 0
     },
@@ -3011,7 +3315,11 @@
         "NCLNLS": 653000,
         "EDEPDOMQ": 13000,
         "EDEPFORQ": 0,
-        "DEP2": 137454000
+        "DEP2": 137454000,
+        "P9GTY": 1000,
+        "NAGTY": 38000,
+        "P9GTYGNM": 78000,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -3050,7 +3358,11 @@
         "NCLNLS": 557506,
         "EDEPDOMQ": 14218,
         "EDEPFORQ": 0,
-        "DEP2": 154932232
+        "DEP2": 154932232,
+        "P9GTY": 0,
+        "NAGTY": 0,
+        "P9GTYGNM": 0,
+        "NAGTYGNM": 0
       },
       "score": 0
     },
@@ -3089,7 +3401,11 @@
         "NCLNLS": 1309441,
         "EDEPDOMQ": 33391,
         "EDEPFORQ": 681,
-        "DEP2": 156216535.5
+        "DEP2": 156216535.5,
+        "P9GTY": 15497,
+        "NAGTY": 7310,
+        "P9GTYGNM": 567683,
+        "NAGTYGNM": 3292
       },
       "score": 0
     },
@@ -3128,7 +3444,11 @@
         "NCLNLS": 3020379,
         "EDEPDOMQ": 9434,
         "EDEPFORQ": 0,
-        "DEP2": 132262369
+        "DEP2": 132262369,
+        "P9GTY": 39280,
+        "NAGTY": 35997,
+        "P9GTYGNM": 888507,
+        "NAGTYGNM": 15432
       },
       "score": 0
     }

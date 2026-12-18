@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "snapshot.json"
 TARGET = ROOT / "site" / "index.html"
 NOTES = ROOT / "notes.json"
+EDGAR = ROOT / "data" / "edgar.json"
 BASE = "https://api.fdic.gov/banks/financials"
 
 # Core fields. Every bank must report each of these every quarter, or the build stops.
@@ -29,13 +30,15 @@ RISK = ["DEPUNINS",                        # estimated uninsured domestic deposi
         "ROAQ",                            # quarterly return on assets, annualized
         "NTLNLSQR",                        # quarterly net charge-offs / loans, annualized
         "LNATRES", "NCLNLS",               # allowance for credit losses, noncurrent loans
-        "EDEPDOMQ", "EDEPFORQ", "DEP2"]    # quarterly deposit interest expense, average deposits
+        "EDEPDOMQ", "EDEPFORQ", "DEP2",    # quarterly deposit interest expense, average deposits
+        "P9GTY", "NAGTY",                  # guaranteed portion of 90+ day past due and nonaccrual loans
+        "P9GTYGNM", "NAGTYGNM"]            # rebooked GNMA loans, 90+ day past due and nonaccrual
 FIELDS = ",".join(["CERT", "NAME", "NAMEHCR", "REPDTE", *CORE, *RISK, "ACTEVT"])
 NUMBERS = CORE  # kept for backwards compatibility with earlier scripts
 
 GROWTH = ["dep", "loan"]
 KEYS = ["dep", "loan", "nim", "eff", "ncl", "cre", "ldr", "mix", "unins", "cet1", "aoci",
-        "roa", "cod", "nco", "cov"]
+        "roa", "cod", "nco", "cov", "ncla", "cova"]
 QUARTERS = ["0331", "0630", "0930", "1231"]
 START = "20211231"
 GAP = 2.0  # percentage points: deposit growth this far below peers two quarters running opens a review
@@ -138,7 +141,21 @@ def level_metrics(r):
     v["cod"] = cost_of_deposits(r)
     allowance, noncurrent = number(r, "LNATRES"), number(r, "NCLNLS")
     v["cov"] = 100 * allowance / noncurrent if allowance is not None and noncurrent else None
+    guaranteed = guaranteed_noncurrent(r)
+    adjusted = noncurrent - guaranteed if noncurrent is not None and guaranteed is not None else None
+    if adjusted is not None and adjusted < 0:
+        adjusted = None  # inconsistent inputs
+    v["ncla"] = 100 * adjusted / r["LNLSGR"] if adjusted is not None and r.get("LNLSGR") else None
+    v["cova"] = 100 * allowance / adjusted if allowance is not None and adjusted else None
     return v
+
+
+def guaranteed_noncurrent(r):
+    """U.S. government-guaranteed noncurrent loans: the guaranteed portion of 90+ day past due and
+    nonaccrual loans (Call Report RC-N item 10.a) plus rebooked GNMA loans (item 10.b), which
+    item 10.a excludes. None when any input is missing."""
+    parts = [number(r, k) for k in ("P9GTY", "NAGTY", "P9GTYGNM", "NAGTYGNM")]
+    return None if None in parts else sum(parts)
 
 
 def metrics(r, prior):
@@ -192,7 +209,8 @@ def load_notes(path, banks):
               and n["quarter"][4:] in QUARTERS
               and n.get("metric", "dep") in KEYS
               and isinstance(n.get("question"), str) and n["question"].strip()
-              and str(n.get("link", "https://")).startswith("https://"))
+              and str(n.get("link", "https://")).startswith("https://")
+              and isinstance(n.get("one_off", False), bool))
         if not ok:
             raise ValueError(f"Check this note in notes.json: {n}")
     return notes
@@ -299,6 +317,20 @@ def write_file(path, content):
     temp.replace(path)
 
 
+def load_edgar(path=EDGAR):
+    """Earnings releases (8-K Item 2.02) saved by edgar.py. Optional; only HTTPS SEC links pass."""
+    if not path.exists():
+        return {"checked": "", "filings": []}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    keep = []
+    for f in data.get("filings", []):
+        if (isinstance(f, dict) and type(f.get("cik")) == int
+                and str(f.get("url", "")).startswith("https://www.sec.gov/")
+                and isinstance(f.get("filed"), str) and len(f["filed"]) == 10):
+            keep.append(f)
+    return {"checked": str(data.get("checked", "")), "filings": keep}
+
+
 def render(panel):
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     if template.count("{{DATA}}") != 1:
@@ -318,6 +350,7 @@ def main():
     if not raw:
         raise ValueError("Use --refresh for the first import.")
     panel = validated_snapshot(prev, raw, banks, notes) if args.refresh else prepare(raw, banks, notes)
+    panel["edgar"] = load_edgar()
     page = render(panel)
     if args.refresh:
         if prev:

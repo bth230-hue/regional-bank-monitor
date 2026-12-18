@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from statistics import median
 import build
+import edgar
 
 fixtures = Path(__file__).with_name("fixtures")
 
@@ -99,7 +100,7 @@ class MonitorTests(unittest.TestCase):
         for key in ["unins", "cet1", "aoci", "cre"]:
             self.assertIsNone(r["v"][key])
             self.assertIsNone(r["p"][key])
-        self.assertEqual(p["missing"], ["aoci", "cet1", "cod", "cov", "cre", "nco", "roa", "unins"])
+        self.assertEqual(p["missing"], ["aoci", "cet1", "cod", "cov", "cova", "cre", "ncla", "nco", "roa", "unins"])
         build.render(p)  # renders without NaN
 
     def test_risk_metric_math(self):
@@ -205,6 +206,35 @@ class MonitorTests(unittest.TestCase):
         deals = build.merger_dates(banks)
         self.assertIn(6672, deals)
 
+    def test_one_off_flag_must_be_boolean(self):
+        good = {"cert": 12368, "quarter": "20260930", "metric": "roa", "question": "Q?", "one_off": True}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "notes.json"
+            path.write_text(json.dumps([good]))
+            self.assertEqual(build.load_notes(path, self.banks), [good])
+            path.write_text(json.dumps([dict(good, one_off="yes")]))
+            with self.assertRaises(ValueError):
+                build.load_notes(path, self.banks)
+
+    def test_edgar_earnings_filter(self):
+        sample = json.loads((fixtures / "edgar-submissions.json").read_text(encoding="utf-8"))
+        bank = {"cik": 1281761, "ticker": "RF", "parent": "Regions Financial"}
+        found = edgar.earnings_filings(sample, bank, "2026-08-01")
+        self.assertEqual([f["filed"] for f in found], ["2027-01-16", "2026-10-17"])  # 5.02 and 10-Q skipped
+        self.assertEqual(found[0]["url"], "https://www.sec.gov/Archives/edgar/data/1281761/"
+                                          "000128176127000005/rf-20270116.htm")
+        self.assertEqual(len(edgar.earnings_filings(sample, bank, "2026-01-01")), 3)
+        self.assertEqual(edgar.earnings_filings({}, bank, "2026-01-01"), [])
+
+    def test_edgar_file_is_optional_and_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "edgar.json"
+            self.assertEqual(build.load_edgar(path), {"checked": "", "filings": []})
+            ok = {"cik": 1, "filed": "2027-01-16", "url": "https://www.sec.gov/Archives/x.htm"}
+            path.write_text(json.dumps({"checked": "2027-01-17", "filings": [
+                ok, dict(ok, url="javascript:alert(1)"), dict(ok, url="https://example.com/x"), dict(ok, cik="1")]}))
+            self.assertEqual(build.load_edgar(path)["filings"], [ok])
+
     def test_packaged_notes_are_valid(self):
         build.load_notes(build.NOTES, json.loads((build.ROOT / "banks.json").read_text()))
 
@@ -237,7 +267,7 @@ class RefreshedDataTests(unittest.TestCase):
         self.assertEqual(sum(len(x) for x in self.p["rows"].values()), 64)
         for series in self.p["levels"].values():
             for v in series.values():
-                for k in ("cre", "unins", "cet1", "aoci", "roa", "cod", "nco", "cov"):
+                for k in ("cre", "unins", "cet1", "aoci", "roa", "cod", "nco", "cov", "ncla", "cova"):
                     self.assertIsNotNone(v[k])
 
     def test_real_q3_inputs(self):
@@ -284,6 +314,24 @@ class RefreshedDataTests(unittest.TestCase):
         for bad in (0, None):
             r = dict(self.p["raw"][12368]["20260930"], NCLNLS=bad)
             self.assertIsNone(build.level_metrics(r)["cov"])
+
+    def test_guaranteed_loans_excluded(self):
+        r = dict(self.p["raw"][12368]["20260930"], NCLNLS=1000, LNATRES=900, LNLSGR=100000,
+                 P9GTY=10, NAGTY=20, P9GTYGNM=300, NAGTYGNM=70)
+        v = build.level_metrics(r)
+        self.assertEqual(build.guaranteed_noncurrent(r), 400)
+        self.assertAlmostEqual(v["ncla"], 100 * 600 / 100000)
+        self.assertAlmostEqual(v["cova"], 100 * 900 / 600)
+        self.assertAlmostEqual(v["cov"], 90)
+        for bad in [dict(NAGTYGNM=None), dict(P9GTY=-1)]:
+            self.assertIsNone(build.level_metrics({**r, **bad})["cova"])
+        self.assertIsNone(build.level_metrics({**r, "P9GTYGNM": 950})["ncla"])  # more guaranteed than noncurrent
+        self.assertIsNone(build.level_metrics({**r, "P9GTYGNM": 900})["cova"])  # all noncurrent guaranteed
+
+    def test_real_q3_guaranteed_inputs(self):
+        r = self.p["raw"][12368]["20260930"]
+        self.assertEqual(build.guaranteed_noncurrent(r), 1000 + 31000 + 125000 + 7000)
+        self.assertEqual(round(self.p["rows"][12368]["20260930"]["v"]["cova"], 2), 213.63)
 
     def test_peer_counts(self):
         d = "20260930"

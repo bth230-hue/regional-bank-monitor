@@ -15,6 +15,7 @@ on:
       - template.html
       - build.py
       - .github/workflows/refresh.yml
+      - data/edgar.json
 concurrency:
   group: bank-pages
   cancel-in-progress: false

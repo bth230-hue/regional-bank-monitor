@@ -310,5 +310,31 @@
     "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q3 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
     "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
     "link_label": "Read the Pinnacle–Synovus merger announcement"
+  },
+  {
+    "cert": 4977,
+    "quarter": "20260930",
+    "link": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000178/a3q2026earningsrelease.htm",
+    "link_label": "Read the First Horizon Q3 2026 earnings release",
+    "one_off": true,
+    "metric": "roa",
+    "question": "First Horizon booked a one-time $473M pre-tax loss after moving about $4.5B of consumer mortgages to held for sale ahead of a pending portfolio sale. Excluding it, did core earnings hold up, and what does the sale do to future net interest income?"
+  },
+  {
+    "cert": 4977,
+    "quarter": "20260930",
+    "link": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000178/a3q2026earningsrelease.htm",
+    "link_label": "Read the First Horizon Q3 2026 earnings release",
+    "one_off": true,
+    "metric": "eff",
+    "question": "The 118% efficiency ratio reflects the one-time $473M loss on the pending sale of about $4.5B of consumer mortgages, which reduced revenue. What is the ratio excluding that item, and will expenses fall with the smaller mortgage book?"
+  },
+  {
+    "cert": 4977,
+    "quarter": "20260930",
+    "link": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000178/a3q2026earningsrelease.htm",
+    "link_label": "Read the First Horizon Q3 2026 earnings release",
+    "one_off": true,
+    "question": "Q3 2026 includes a one-time $473M pre-tax loss on the pending sale of about $4.5B of consumer mortgages, reclassified to held for sale. How does this quarter's figure look once that item is excluded?"
   }
 ]
