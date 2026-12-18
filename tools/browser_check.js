@@ -64,6 +64,29 @@ const text = (page, sel) => page.locator(sel).innerText();
   const pfNote = await p.evaluate(() => { $("bank").value = 6560; refresh(); const t = $("body").textContent; $("bank").value = 12368; refresh(); return t });
   check(/pro forma/.test(pfNote) && /Reported growth/.test(pfNote), "research note explains pro forma growth");
 
+  // Copy for AI: content, private-note exclusion, and the manual fallback.
+  await p.fill("#privateNote", "PRIVATE-AI-CHECK");
+  await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await p.click("#copyAI");
+  check((await text(p, "#copyStatus")) === "Copied", "copy for AI: shows Copied");
+  const ai = await p.evaluate(() => navigator.clipboard.readText());
+  check(!ai.includes("PRIVATE-AI-CHECK"), "copy for AI: never includes private notes");
+  check(/FDIC/.test(ai) && /SEC EDGAR/.test(ai) && ai.includes(await p.evaluate(() => D.retrieved)), "copy for AI: sources and snapshot date");
+  check(await p.evaluate(t => D.keys.every(k => t.includes("- " + tags[k] + ": ")), ai), "copy for AI: every metric listed");
+  check(/- Deposit growth YoY: −0\.18%; [^;]+; [^;]+; 3\.79% median of 11 banks; \d+ of 12/.test(ai), "copy for AI: value, changes, peer median and rank");
+  check(ai.includes("flagged for deposit review") && /Peer group: CFG/.test(ai), "copy for AI: flags and peer group");
+  check(/Instructions: Use only the figures above/.test(ai) && /investment advice/.test(ai), "copy for AI: instructions");
+  check(ai.trim().endsWith(await text(p, "#check")) && /Suggested question: /.test(ai), "copy for AI: ends with the research question");
+  const hb = await p.evaluate(() => { $("bank").value = 6560; refresh(); return aiPrompt(state()) });
+  check(/Deposit growth YoY: 2\.13% \(pro forma; reported 35\.06%\)/.test(hb) && /Merger: Cadence Bank/.test(hb), "copy for AI: pro forma growth and merger notes");
+  const fhn = await p.evaluate(() => { $("bank").value = 4977; refresh(); return aiPrompt(state()) });
+  check(/One-time item/.test(fhn) && /\$473M/.test(fhn), "copy for AI: one-time item notes");
+  await p.evaluate(() => { $("bank").value = 12368; refresh(); Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true }) });
+  await p.click("#copyAI");
+  const box = await p.inputValue("#copyFallback");
+  check(await p.locator("#copyFallback").isVisible() && box.startsWith("Regional Bank Monitor") && !box.includes("PRIVATE-AI-CHECK"), "copy for AI: manual-copy box when the clipboard is unavailable");
+  await p.fill("#privateNote", ""); await p.dispatchEvent("#privateNote", "input");
+
   // No peers selected.
   await p.click('[data-all="0"]');
   check((await text(p, "#gap")).includes(NOPEER), "no peers: readout says insufficient peer data");
