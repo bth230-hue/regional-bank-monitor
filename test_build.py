@@ -1,5 +1,6 @@
 """Offline tests use the packaged response, never the latest download."""
 import copy
+from datetime import datetime
 import json
 import tempfile
 import unittest
@@ -285,11 +286,49 @@ class MonitorTests(unittest.TestCase):
     def test_edgar_file_is_optional_and_checked(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "edgar.json"
-            self.assertEqual(build.load_edgar(path), {"checked": "", "filings": []})
+            self.assertEqual(build.load_edgar(path), {"checked": "", "filings": [], "releases": {}})
             ok = {"cik": 1, "filed": "2027-01-16", "url": "https://www.sec.gov/Archives/x.htm"}
             path.write_text(json.dumps({"checked": "2027-01-17", "filings": [
                 ok, dict(ok, url="javascript:alert(1)"), dict(ok, url="https://example.com/x"), dict(ok, cik="1")]}))
-            self.assertEqual(build.load_edgar(path)["filings"], [ok])
+            self.assertEqual(build.load_edgar(path)["filings"], [dict(ok, quarter="20261231")])
+
+    def test_release_quarter_window(self):
+        q = edgar.release_quarter
+        self.assertEqual(q("2026-10-17"), "20260930")
+        self.assertEqual(q("2026-10-10"), "20260930")   # day 10
+        self.assertIsNone(q("2026-10-09"))              # day 9: too early
+        self.assertEqual(q("2026-12-14"), "20260930")   # day 75
+        self.assertIsNone(q("2026-12-15"))              # day 76: too late
+        self.assertEqual(q("2022-01-19"), "20211231")
+        self.assertEqual(q("2024-03-10"), "20231231")   # leap year, day 70
+        self.assertIsNone(q("2026-03-20"))              # mid-quarter update
+
+    def test_releases_match_their_quarter(self):
+        banks = [{"cert": 1, "cik": 10}, {"cert": 2, "cik": 20, "former_ciks": [{"cik": 21, "until": "2026-01-02"}]}]
+        url = "https://www.sec.gov/Archives/{}.htm".format
+        rows = [{"cik": 10, "form": "8-K", "filed": "2026-10-17", "url": url("a")},
+                {"cik": 10, "form": "8-K", "filed": "2026-12-01", "url": url("b")},   # later update, same quarter
+                {"cik": 10, "form": "8-K", "filed": "2026-07-18", "url": url("c")},
+                {"cik": 10, "form": "8-K", "filed": "2026-09-05", "url": url("d")},   # outside every window
+                {"cik": 21, "form": "8-K", "filed": "2026-01-20", "url": url("e")},   # former CIK, Q4 2025
+                {"cik": 21, "form": "8-K", "filed": "2026-04-20", "url": url("f")},   # former CIK after the change
+                {"cik": 20, "form": "8-K/A", "filed": "2026-04-18", "url": url("g")},
+                {"cik": 20, "form": "8-K", "filed": "2026-04-21", "url": url("h")}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "edgar.json"
+            path.write_text(json.dumps({"checked": "2026-12-18", "filings": rows}))
+            rel = build.load_edgar(path, banks)["releases"]
+        self.assertEqual({q: r["url"] for q, r in rel["1"].items()}, {"20260930": url("a"), "20260630": url("c")})
+        self.assertEqual({q: r["url"] for q, r in rel["2"].items()}, {"20251231": url("e"), "20260331": url("h")})
+
+    def test_saved_releases_never_cover_another_quarter(self):
+        banks = json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8"))
+        data = build.load_edgar(build.EDGAR, banks)
+        for cert, quarters in data["releases"].items():
+            for quarter, release in quarters.items():
+                self.assertEqual(edgar.release_quarter(release["filed"]), quarter, (cert, release))
+                lag = (datetime.strptime(release["filed"], "%Y-%m-%d") - datetime.strptime(quarter, "%Y%m%d")).days
+                self.assertTrue(10 <= lag <= 75, (cert, quarter, release))
 
     def test_share_tags_and_profile_links(self):
         site = {"url": "https://example.github.io/monitor/", "author": "A <B>",
@@ -482,7 +521,7 @@ class BrowserTests(unittest.TestCase):
             json.loads(build.DATA.read_text(encoding="utf-8")),
             json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8")),
             build.load_notes(build.NOTES, json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8"))))
-            | {"edgar": build.load_edgar()}))
+            | {"edgar": build.load_edgar(build.EDGAR, json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8")))}))
         run = subprocess.run([node, str(build.ROOT / "tools" / "browser_check.js")], capture_output=True, text=True, timeout=300)
         self.assertEqual(run.returncode, 0, run.stdout[-3000:] + run.stderr[-2000:])
 

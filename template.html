@@ -29,7 +29,7 @@
 <style>
 :root{--ink:#112e39;--sea:#00796c;--mist:#e3f5ef;--blue:#596a96;--faint:#f4f7f8;--muted:#506875;--rule:#dce5e6;--gold:#935416}
 *{box-sizing:border-box}body{margin:0;background:var(--faint);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;cursor:pointer}button,a,select{touch-action:manipulation}button{padding:0;border:0;background:none}a{text-underline-offset:3px;color:var(--sea);font-weight:600}button:hover,summary:hover,a:hover{text-decoration:underline;text-underline-offset:3px}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db8b30;outline-offset:3px}
-main,header>div{max-width:1180px;width:93%;margin:auto}header{background:var(--ink);color:white}header>div,.brand,.row,.tool,.legend,.labelbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div,.row,.labelbar{justify-content:space-between}header>div{min-height:60px;padding:10px 0}.brand{font-weight:650;font-size:16px;letter-spacing:-.25px;gap:10px}.brand svg{width:27px;height:25px}.tool{gap:9px}.tool button{color:white;font-size:13px;font-weight:600;border:1px solid #647d84;padding:7px 12px;border-radius:6px}.tool .export{background:#bdedde;color:#103f3c;border-color:#bdedde}.top{padding:29px 0 20px}h1,h2,h3,p{margin:0}h1{font:500 clamp(30px,3.4vw,43px)/1.18 Georgia,serif;letter-spacing:-1.25px;margin:4px 0 6px}h2{font-size:18px;line-height:1.25;letter-spacing:-.4px}h3{font-size:15px}small,.dim,.note{font-size:13px;color:var(--muted)}.label,.caps,label{display:block;font:bold 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.32px;text-transform:uppercase;color:var(--sea)}label{color:var(--muted);font-size:10px;letter-spacing:1px}select{display:block;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;margin-top:5px;border:1px solid #bacbce;background:#fff;border-radius:6px;padding:10px 26px 10px 11px;color:var(--ink);max-width:100%}.filters{display:flex;gap:12px}.panel{background:white;border:1px solid var(--rule);border-radius:12px;min-width:0}section,.brief{padding:21px 24px}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.big{font-size:34px;line-height:1.1;letter-spacing:-1px;color:var(--sea);font-weight:650}.readout{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:13px 0 5px}.gap{color:var(--muted);font-size:14px}.legend{gap:18px;font-size:12px;font-weight:600;margin-bottom:5px}.legend span{display:flex;gap:7px;align-items:center}.legend span:before{content:"";width:23px;border-top:3px solid var(--sea)}.legend span+span:before{border-top:2px dashed var(--blue)}#plot{position:relative;min-height:175px}#plot svg{display:block;width:100%;overflow:visible}#plot svg text{fill:var(--muted);font-size:11px}#plot .tip{position:absolute;background:#102f3a;color:white;padding:8px 12px;font-size:12px;line-height:1.65;pointer-events:none;border-radius:7px;top:1px;box-shadow:0 3px 5px #0001}#metric{margin:0;font-size:14px;padding:7px 8px}.brief{background:#10343e;color:white;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.brief .caps{color:#a4e5d1}.brief h2{font:500 25px/1.16 Georgia,serif;letter-spacing:-.48px}.brief p{color:#e0edf0;font-size:14px}#body p{margin:0 0 7px}#body p:last-child{margin:0}#body b{color:#a4e5d1;font-weight:650}.copyai{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:100%}.copyai button{font-size:13px;font-weight:600;color:#103f3c;background:#bdedde;border-radius:6px;padding:6px 12px}#copyStatus{font-size:12px;color:#a4e5d1}#copyFallback{width:100%;box-sizing:border-box;font:12px/1.4 monospace}#copyFallback[hidden]{display:none}.brief .question{border-top:1px solid #42616b;padding-top:12px;width:100%;margin-top:auto}#check{display:block;color:#fff;font-size:15px;line-height:1.38;margin-top:4px}#follow{font-size:13px;color:#a4e5d1}#status{font-size:12px;font-weight:650;color:var(--gold);padding:4px 9px;border-radius:4px;background:#fff1d8}#status[hidden]{display:none}.matrix{padding:19px 0 0;overflow:hidden}.matrix .row{margin:0 24px 15px}.scroller{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;line-height:1.25}th,td{padding:11px 13px;border-top:1px solid var(--rule)}th{font-weight:600}td{font-size:14px}td small.count{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px}td small.pf{color:var(--sea)!important}td small.acq{display:block;font-size:10.5px;font-weight:500;color:var(--gold);margin-top:2px}th:first-child,td:first-child{text-align:left;padding-left:24px}th:last-child,td:last-child{padding-right:24px}thead th{background:#f4f8f9;color:var(--muted);font-size:12px;white-space:normal}thead button{min-width:64px}thead th.active{color:#055e56;background:#d8f1e9}tbody tr.selected{background:var(--mist);color:#004f49;box-shadow:inset 4px 0 var(--sea)}tbody tr.selected td{font-weight:bold}th button{font-weight:650}tbody th{font-size:14px}th small{font-size:11px;font-weight:500;margin-left:5px}tfoot tr{background:#f7fafb;font-weight:600;font-size:14px}.note{font-size:12px;padding:12px 24px;border-top:1px solid var(--rule)}.note a{font-weight:500}.secondary{margin-top:16px;padding:0}summary{cursor:pointer;font-size:15px;font-weight:600;padding:17px 24px}.methods{padding:0 24px 18px;font-size:14px}.methods p{margin:8px 0}.sources{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:14px}.methods ul{padding-left:17px;line-height:1.6}.methods li{margin:7px 0}.methods .scroller{margin:12px 0}code{font:13px/1.4 monospace;color:#264b58}footer{padding:16px 0 26px;display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;color:var(--muted);font-size:12px}#pending{background:#fff2d4;color:#694400;padding:10px;margin-bottom:12px;border-radius:6px}#pending:empty{display:none}.groups td,.groups th{background:#fff!important;border-top:0;padding-top:4px;padding-bottom:6px;font:bold 10px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--sea);text-align:center}.gstart{border-left:1px solid var(--rule)}.empty{color:var(--muted);font-size:14px;padding:50px 0;text-align:center}
+main,header>div{max-width:1180px;width:93%;margin:auto}header{background:var(--ink);color:white}header>div,.brand,.row,.tool,.legend,.labelbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div,.row,.labelbar{justify-content:space-between}header>div{min-height:60px;padding:10px 0}.brand{font-weight:650;font-size:16px;letter-spacing:-.25px;gap:10px}.brand svg{width:27px;height:25px}.tool{gap:9px}.tool button{color:white;font-size:13px;font-weight:600;border:1px solid #647d84;padding:7px 12px;border-radius:6px}.tool .export{background:#bdedde;color:#103f3c;border-color:#bdedde}.top{padding:29px 0 20px}h1,h2,h3,p{margin:0}h1{font:500 clamp(30px,3.4vw,43px)/1.18 Georgia,serif;letter-spacing:-1.25px;margin:4px 0 6px}h2{font-size:18px;line-height:1.25;letter-spacing:-.4px}h3{font-size:15px}small,.dim,.note{font-size:13px;color:var(--muted)}.label,.caps,label{display:block;font:bold 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.32px;text-transform:uppercase;color:var(--sea)}label{color:var(--muted);font-size:10px;letter-spacing:1px}select{display:block;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;margin-top:5px;border:1px solid #bacbce;background:#fff;border-radius:6px;padding:10px 26px 10px 11px;color:var(--ink);max-width:100%}.filters{display:flex;gap:12px}.panel{background:white;border:1px solid var(--rule);border-radius:12px;min-width:0}section,.brief{padding:21px 24px}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.big{font-size:34px;line-height:1.1;letter-spacing:-1px;color:var(--sea);font-weight:650}.readout{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:13px 0 5px}.gap{color:var(--muted);font-size:14px}.legend{gap:18px;font-size:12px;font-weight:600;margin-bottom:5px}.legend span{display:flex;gap:7px;align-items:center}.legend span:before{content:"";width:23px;border-top:3px solid var(--sea)}.legend span+span:before{border-top:2px dashed var(--blue)}#plot{position:relative;min-height:175px}#plot svg{display:block;width:100%;overflow:visible}#plot svg text{fill:var(--muted);font-size:11px}#plot .tip{position:absolute;background:#102f3a;color:white;padding:8px 12px;font-size:12px;line-height:1.65;pointer-events:none;border-radius:7px;top:1px;box-shadow:0 3px 5px #0001}#metric{margin:0;font-size:14px;padding:7px 8px}.brief{background:#10343e;color:white;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.brief .caps{color:#a4e5d1}.brief h2{font:500 25px/1.16 Georgia,serif;letter-spacing:-.48px}.brief p{color:#e0edf0;font-size:14px}.scatter{margin-top:16px}.scatter .filters select{font-size:14px;padding:7px 24px 7px 8px}#scatter{position:relative;margin-top:10px}#scatter svg{display:block;width:100%;overflow:visible}#scatter text{fill:var(--muted);font-size:11px}#scatter .dot{cursor:pointer}#scatter .dot text{fill:var(--ink);font-size:11px;font-weight:650;paint-order:stroke;stroke:white;stroke-width:3px}#scatter .dot.out{opacity:.35}#scatter .dot:focus{outline:none}#scatter .dot:focus circle,#scatter .dot:hover circle{stroke:var(--ink);stroke-width:2}#scatter .dot.sel text{fill:#004f49;font-size:13px}@media(max-width:699px){.scatter .filters{width:100%}.scatter .filters label{flex:1;min-width:0}.scatter .filters select{width:100%}}#body p{margin:0 0 7px}#body p:last-child{margin:0}#body b{color:#a4e5d1;font-weight:650}.copyai{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:100%}.copyai button{font-size:13px;font-weight:600;color:#103f3c;background:#bdedde;border-radius:6px;padding:6px 12px}#copyStatus{font-size:12px;color:#a4e5d1}#copyFallback{width:100%;box-sizing:border-box;font:12px/1.4 monospace}#copyFallback[hidden]{display:none}.brief .question{border-top:1px solid #42616b;padding-top:12px;width:100%;margin-top:auto}#check{display:block;color:#fff;font-size:15px;line-height:1.38;margin-top:4px}#follow{font-size:13px;color:#a4e5d1}#status{font-size:12px;font-weight:650;color:var(--gold);padding:4px 9px;border-radius:4px;background:#fff1d8}#status[hidden]{display:none}.matrix{padding:19px 0 0;overflow:hidden}.matrix .row{margin:0 24px 15px}.scroller{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;line-height:1.25}th,td{padding:11px 13px;border-top:1px solid var(--rule)}th{font-weight:600}td{font-size:14px}td small.count{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px}td small.pf{color:var(--sea)!important}td small.acq{display:block;font-size:10.5px;font-weight:500;color:var(--gold);margin-top:2px}th:first-child,td:first-child{text-align:left;padding-left:24px}th:last-child,td:last-child{padding-right:24px}thead th{background:#f4f8f9;color:var(--muted);font-size:12px;white-space:normal}thead button{min-width:64px}thead th.active{color:#055e56;background:#d8f1e9}tbody tr.selected{background:var(--mist);color:#004f49;box-shadow:inset 4px 0 var(--sea)}tbody tr.selected td{font-weight:bold}th button{font-weight:650}tbody th{font-size:14px}th small{font-size:11px;font-weight:500;margin-left:5px}tfoot tr{background:#f7fafb;font-weight:600;font-size:14px}.note{font-size:12px;padding:12px 24px;border-top:1px solid var(--rule)}.note a{font-weight:500}.secondary{margin-top:16px;padding:0}summary{cursor:pointer;font-size:15px;font-weight:600;padding:17px 24px}.methods{padding:0 24px 18px;font-size:14px}.methods p{margin:8px 0}.sources{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:14px}.methods ul{padding-left:17px;line-height:1.6}.methods li{margin:7px 0}.methods .scroller{margin:12px 0}code{font:13px/1.4 monospace;color:#264b58}footer{padding:16px 0 26px;display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;color:var(--muted);font-size:12px}#pending{background:#fff2d4;color:#694400;padding:10px;margin-bottom:12px;border-radius:6px}#pending:empty{display:none}.groups td,.groups th{background:#fff!important;border-top:0;padding-top:4px;padding-bottom:6px;font:bold 10px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--sea);text-align:center}.gstart{border-left:1px solid var(--rule)}.empty{color:var(--muted);font-size:14px;padding:50px 0;text-align:center}
 @media(max-width:940px){.grid{grid-template-columns:1fr}.brief h2{font-size:23px}.top{padding:20px 0 15px}.filters{align-items:stretch}.matrix thead th,.matrix td,.matrix th{padding:10px 9px}.matrix th:first-child{padding-left:16px}.matrix .row{margin:0 16px 12px}.note{padding:12px 16px}section,.brief{padding:17px 16px}.brief{gap:9px}.brief .question{margin-top:0}}
 @media(max-width:660px){main,header>div{width:94%}header>div{gap:8px;min-height:54px}.brand{font-size:14px;gap:6px}.brand svg{width:22px}.tool button{font-size:12px;padding:6px 8px}.top{gap:13px}.filters{width:100%;gap:9px}.filters label:first-child{flex:1}.filters select{width:100%;font-size:14px;padding:10px 8px}#metric{width:100%}.labelbar{gap:7px}.readout{gap:5px 9px}.big{font-size:28px}.gap{font-size:12px}.matrix .row{gap:5px}.matrix table{min-width:1700px}.matrix tr th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 #dce5e6;z-index:2}.matrix tr.selected th:first-child{background:var(--mist)}.matrix tr th small{display:none}.matrix th:first-child{padding-left:10px}summary{padding:16px}.methods{padding:0 14px 15px}h1{letter-spacing:-1px}.tool{gap:6px}.methods th:first-child{padding-left:8px}.legend{gap:12px}.legend span:before{width:16px}.note{font-size:12px}}
 @media print{@page{size:landscape;margin:9mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,header>div{width:100%;max-width:none}.tool,.matrix .row .dim,#follow,.copyai,.tip,header,summary,.expand,.private,.controls{display:none!important}.secondary{border:0}.grid{grid-template-columns:1.5fr 1fr;gap:10px;margin-bottom:10px}.top{padding:0 0 10px}h1{font-size:27px}.brief,section{padding:13px 16px}.brief{gap:8px}.brief h2{font-size:21px}.brief p,#check{font-size:13px}.legend{font-size:11px}select{appearance:none;border:0;padding:0}.matrix table{min-width:0;width:100%}.matrix th,.matrix td,.matrix th:first-child,.matrix th:last-child,.matrix td:last-child{padding:7px 9px;font-size:12px}.matrix{padding-top:10px}.matrix .row{margin-bottom:8px}.scroller{overflow:visible}#plot{min-height:110px}#plot svg{height:154px}footer,.note{padding-top:8px;padding-bottom:8px;font-size:11px}#metric{width:auto;padding:0}#status{padding:2px 6px}.readout{margin:6px 0 4px}.big{font-size:26px}.panel{break-inside:avoid}}
@@ -62,7 +62,7 @@ tbody tr.out{color:var(--muted)}tbody tr.out th small:after{content:" · not in 
 .brand{color:white;text-decoration:none}.brand svg{width:28px;height:28px}.navlink{color:white;font-size:13px;font-weight:600;padding:7px 6px}.about{padding:21px 24px;margin-top:16px}.about p{max-width:80ch;margin:8px 0 12px;color:var(--ink)}.about dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0;font-size:14px}.about dt{font-weight:650;color:var(--muted)}.about dd{margin:0}.disclaimer{flex-basis:100%;margin:6px 0 0;font-size:12px;color:var(--muted)}
 @media(max-width:660px){.brand svg{width:24px;height:24px}.about dl{grid-template-columns:1fr}.about dd{margin-bottom:6px}.navlink{display:none}}
 @media print{.about,.navlink{display:none!important}}
-.expand{font-size:13px;font-weight:650;color:var(--sea);border:1px solid #bacbce;border-radius:6px;padding:6px 10px}.expand[hidden]{display:none}.matrix table.compact{min-width:0}.insufficient{font-size:12px;color:var(--gold);font-weight:600;white-space:normal}.error{color:#a3261b;font-size:13px;font-weight:600}.stress input[aria-invalid=true]{border-color:#a3261b;outline-color:#a3261b}
+.expand{font-size:13px;font-weight:650;color:var(--sea);border:1px solid #bacbce;border-radius:6px;padding:6px 10px}.expand[hidden]{display:none}.matrix table.compact{min-width:0;width:100%;table-layout:fixed;white-space:normal}.matrix table.compact th,.matrix table.compact td{padding:9px 6px;font-size:13px;overflow-wrap:anywhere}.matrix table.compact th:first-child,.matrix table.compact td:first-child{padding-left:12px;width:34%}.matrix table.compact th:last-child,.matrix table.compact td:last-child{padding-right:12px}.matrix table.compact thead th{font-size:11px}.matrix table.compact thead button{min-width:0}.matrix table.compact tbody th button{text-align:left}.matrix table.compact th small{display:block;margin:2px 0 0}.insufficient{font-size:12px;color:var(--gold);font-weight:600;white-space:normal}.error{color:#a3261b;font-size:13px;font-weight:600}.stress input[aria-invalid=true]{border-color:#a3261b;outline-color:#a3261b}
 .exec{display:none}
 @page brief{size:letter portrait;margin:0}
 @media print{
@@ -119,6 +119,8 @@ tbody tr.out{color:var(--muted)}tbody tr.out th small:after{content:" · not in 
 <div class="slider"><label for="threshold">Deposit review threshold</label><input type="range" id="threshold" min="0.5" max="5" step="0.25" value="2"><output id="thresholdOut" for="threshold"></output><span class="dim">below the peer median for two quarters in a row</span></div></section>
 <section class="panel matrix"><div class="row"><h2>Peer comparison</h2><span id="status" hidden></span><button type="button" id="expand" class="expand" hidden></button><p class="dim">Select a bank or metric to update the chart.</p></div>
 <div class="scroller" tabindex="0" aria-label="Bank comparison, scroll horizontally for all columns"><table id="compare" aria-label="Quarterly bank metrics"></table></div><div id="events" class="note"></div><div id="printGroup" class="note printonly"></div></section>
+<section class="panel scatter" aria-labelledby="scatterTitle"><div class="row"><h2 id="scatterTitle">Two metrics side by side</h2><div class="filters"><label>Across<select id="sx"></select></label><label>Up<select id="sy"></select></label></div></div>
+<div id="scatter"></div><p class="dim" id="scatterNote"></p></section>
 <section class="panel stress" aria-label="Stress test"><div class="row"><h2>Uninsured deposit outflow stress test</h2><label class="inline">Outflow <input type="number" id="outflow" min="0" max="100" step="5" value="25"> % of uninsured deposits</label><span id="stressError" class="error" role="alert"></span></div>
 <div class="scroller" tabindex="0"><table id="stressTable" aria-label="Estimated CET1 ratio after the outflow"></table></div><div class="note" id="stressNote"></div></section>
 <details class="panel secondary"><summary>Sources, calculations and underlying balances</summary>
@@ -194,6 +196,13 @@ const eventURL='https://banks.data.fdic.gov/bankfind-suite/oscr';
 const link=(url,label)=>'<a rel="noopener" target="_blank" href="'+esc(url)+'">'+esc(label)+'</a>';
 function state(){const c=+$('bank').value,d=$('quarter').value,k=$('metric').value;
  return {c,d,k,b:B.find(t=>t.cert===c),r:D.rows[c][d],i:dates.indexOf(d),pos:D.allDates.indexOf(d)}}
+// Rank, highest first, among the selected bank and its peers. Values equal at the displayed
+// precision share a rank, shown as "T-3 of 12".
+function rankText(c,d,k,target=c){
+ const vals=B.filter(x=>(peerSet.has(x.cert)||x.cert===c)&&D.rows[x.cert][d].v[k]!=null).map(x=>({c:x.cert,v:Math.round(D.rows[x.cert][d].v[k]*100)}));
+ const me=vals.find(x=>x.c===target);if(!me)return '—';
+ const rank=1+vals.filter(x=>x.v>me.v).length,tied=vals.filter(x=>x.v===me.v).length>1;
+ return (tied?'T-':'')+rank+' of '+vals.length}
 function footLabel(r,ks){const ns=ks.map(j=>nPeers(r,j));return Math.max(...ns)===0?'Peers':Math.max(...ns)===1?'Single peer':'Peer median'}
 function peerCell(r,j){const n=nPeers(r,j);return n===0?'<span class="insufficient">'+NOPEER+'</span>':pct(r.p[j],growth(j))+'<small class="count">'+(n===1?esc(peerName(r,j)):nb(r,j))+'</small>'}
 let expanded=false;const narrow=matchMedia('(max-width:699px)');narrow.addEventListener('change',()=>refresh());
@@ -201,9 +210,9 @@ function compactTable(s){
  const {c,d,k,r,i}=s,prevD=i>0?dates[i-1]:null;
  const group=B.filter(b=>(peerSet.has(b.cert)||b.cert===c)&&D.rows[b.cert][d].v[k]!=null).sort((x,y)=>D.rows[y.cert][d].v[k]-D.rows[x.cert][d].v[k]);
  const change=(cert)=>{const v=D.rows[cert][d].v[k],pv=prevD?D.rows[cert][prevD].v[k]:growth(k)?null:D.levels[cert][D.allDates[s.pos-1]][k];return v==null||pv==null?'—':gapText(v-pv,k)};
- let h='<thead><tr><th scope="col">Operating bank</th><th scope="col" class="active"><button data-metric="'+k+'" aria-pressed="true" title="Show the chart">'+short[k]+'</button></th><th scope="col">Change since last quarter</th><th scope="col">Rank, highest first</th></tr></thead><tbody>';
+ let h='<thead><tr><th scope="col">Operating bank</th><th scope="col" class="active"><button data-metric="'+k+'" aria-pressed="true" title="Show the chart">'+short[k]+'</button></th><th scope="col">Change vs. last qtr</th><th scope="col">Rank</th></tr></thead><tbody>';
  for(const b of B){const row=D.rows[b.cert][d],at=group.findIndex(x=>x.cert===b.cert);
-  h+='<tr class="'+(b.cert===c?'selected':'')+(peerSet.has(b.cert)?'':' out')+'"><th scope="row"><button data-bank="'+b.cert+'" aria-pressed="'+(b.cert===c)+'">'+esc(b.label)+'</button><small>'+esc(b.ticker)+'</small></th><td>'+pct(row.v[k],growth(k))+(growth(k)?growthTag(row):'')+(oneOff(b.cert,d,k)||oneOff(b.cert,d)?'<small class="oneoff">one-time item</small>':'')+'</td><td>'+change(b.cert)+'</td><td>'+(at<0?'—':(at+1)+' of '+group.length)+'</td></tr>'}
+  h+='<tr class="'+(b.cert===c?'selected':'')+(peerSet.has(b.cert)?'':' out')+'"><th scope="row"><button data-bank="'+b.cert+'" aria-pressed="'+(b.cert===c)+'">'+esc(shortName(b))+'</button></th><td>'+pct(row.v[k],growth(k))+(growth(k)?growthTag(row):'')+(oneOff(b.cert,d,k)||oneOff(b.cert,d)?'<small class="oneoff">one-time item</small>':'')+'</td><td>'+change(b.cert)+'</td><td>'+rankText(c,d,k,b.cert)+'</td></tr>'}
  const pc=nPeers(r,k)&&prevD&&nPeers(D.rows[c][prevD],k)?gapText(r.p[k]-D.rows[c][prevD].p[k],k):'—';
  return h+'</tbody><tfoot><tr><th scope="row">'+footLabel(r,[k])+'</th><td>'+peerCell(r,k)+'</td><td>'+pc+'</td><td>—</td></tr></tfoot>';
 }
@@ -222,9 +231,14 @@ function showTable(s){
  if(compact)$('compare').innerHTML=compactTable(s);
  const none=B.every(b=>b.cert===c||!peerSet.has(b.cert));
  $('events').innerHTML=(none?'<b>'+NOPEER+'.</b> Select at least one other bank in the peer group. ':'')+'Each median uses the peer group without the selected bank. With one peer, the table names that bank instead. The count under it shows how many banks it includes. A dash means no data. Growth compares the same quarter a year ago.'+(proforma.length?' Growth for '+esc(joinAnd(proforma))+' is pro forma: the year-ago base adds the acquired bank, so it measures organic growth and stays in the medians.':'')+(merged.length?' Deposit and loan growth medians leave out '+esc(joinAnd(merged))+' this quarter because reported growth includes an FDIC-assisted deal or a target without FDIC history.':'')+(marked.length?'<br>'+link(eventURL,'Review structure changes')+' for '+esc(marked.join(', '))+'. The FDIC lists a structure-change code in the last four quarters, so reported growth can include acquired or sold balances.':'');
- $('status').hidden=!r.flag; set('status',s.b.label+' · Review deposit growth');
+ $('status').hidden=!r.flag; set('status',s.b.label+' · Review deposit growth'+(r.flag?' · '+streak(c,s.i).n+' quarters':''));
  set('printGroup','Peer group: '+(B.filter(b=>peerSet.has(b.cert)).map(b=>b.ticker).join(', ')||'none selected')+'. Deposit review threshold: '+fmt(threshold)+' pp.');
 }
+// The run of quarters, ending at dates[i], with deposit growth at least the threshold below peers.
+function streak(c,i){let n=0;while(i-n>=0){const g=D.rows[c][dates[i-n]].gap;if(g==null||g>-threshold)break;n++}return {n,start:dates[i-n+1],open:i-n<0}}
+const ordinal=n=>['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth'][n]||n+'th';
+const countWord=n=>['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'][n]||String(n);
+const streakText=st=>'more than '+fmt(threshold)+' pp below peers for '+countWord(st.n)+' straight quarters, starting '+(st.open?'at or before ':'in ')+q(st.start);
 // --- Research note: what changed, what explains it, why it matters --------
 // Each figure appears once per note. Every sentence offers a version without numbers,
 // used when a figure was already said.
@@ -325,7 +339,7 @@ function researchNote(s){
    if(r.growthBasis==='excluded'){head=labels[k]+' includes acquisition';changed.push(say('The figure includes balances from '+acq.map(a=>a.target+(a.assisted?' (an FDIC-assisted purchase of part of a failed bank)':' (no FDIC history for the target)')).join(' and ')+', so '+b.label+' is left out of the other banks’ growth medians for '+q(d)+'.'))}
   }
   if(n)changed.push(say((n===1?'That compares with '+pct(p)+' at '+who:'The peer median was '+pct(p)+' across '+nb(r,k))+'.',n===1?'That compares with '+pct(p)+' at '+who+'.':'The peer median was '+pct(p)+'.',(g<0?'That is below ':'That is above ')+who+'.'));
-  if(k==='dep'&&r.flag){head='Deposit growth has lagged peers';changed.push(say('This is the second quarter in a row more than '+fmt(threshold)+' pp below peers, which triggers a review.','This is the second quarter in a row far enough below peers to trigger a review.'))}
+  if(k==='dep'&&r.flag){head='Deposit growth has lagged peers';const st=streak(c,i);changed.push(say('Deposit growth has been '+streakText(st)+', which triggers a review.'))}
  }else{
   changed.push(say(cap(noun[k])+' was '+pct(v)+' in '+q(d)+(n?(n===1?', versus '+pct(p)+' at '+who:', versus a peer median of '+pct(p)+' across '+nb(r,k)):'')+'.',cap(noun[k])+' was '+pct(v)+(n?', versus '+pct(p)+(n===1?' at '+who:' for peers'):'')+'.',cap(noun[k])+' was '+pct(v)+'.'));
   const yoy=diff(v,(L[D.allDates[pos-4]]||{})[k]);
@@ -365,8 +379,9 @@ function showBrief(s){
  $('body').innerHTML=note.parts.map((t,j)=>t?'<p><b>'+partNames[j]+'.</b> '+esc(t)+'</p>':'').join('');
  set('check',own?own.question:note.question);
  $('privateNote').value=store.get(noteKey(c,d));set('noteStatus',$('privateNote').value?'Saved in this browser':'');
- $('follow').href=own&&own.link?own.link:'https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude';
- set('follow',own&&own.link?(own.link_label||'Read the source'):'Review '+b.parent+' filings');
+ const rel=releaseFor(c,d);
+ $('follow').href=own&&own.link?own.link:rel?rel.url:filingsURL(b);
+ set('follow',own&&own.link?(own.link_label||'Read the source'):rel?'Read the '+b.parent+' '+q(d)+' earnings release':'Review '+b.parent+' filings');
 }
 function draw(){
  const {c,i,k,b}=state(),a=dates.slice(Math.max(0,i-7),i+1),pts=a.map(d=>[D.rows[c][d].v[k],D.rows[c][d].p[k]]);
@@ -417,7 +432,7 @@ function methods(s){
  '<li><b>Private notes.</b> Notes typed in the research panel stay in this browser’s local storage for each bank and quarter. They are not in the CSV, the repository or the published page, and clearing browser data deletes them.</li>'+
  '<li><b>Comparisons.</b> Each quarter excludes the selected bank from the unweighted median, and banks without a value are skipped. When a whole-bank acquisition listed in banks.json closed after the year-ago quarter and on or before the current quarter, deposit and loan growth are pro forma: current balance / (acquirer year-ago balance + target year-ago balance) − 1, from the target’s own FDIC certificate. The bank stays in every median and the CSV keeps the reported figure. FDIC-assisted purchases of part of a failed bank, and targets without FDIC history, fall back to reported growth, marked as including an acquisition and left out of the growth medians. Gaps for margin, return on assets, noncurrent loans, net charge-offs, cost of deposits and CET1 are in basis points (bp). The count next to each peer median shows how many banks it includes. When the gap to peers changes from the prior quarter, the research note splits the change into the bank’s own move and the peer median’s move. Other gaps are in percentage points (pp). One percentage point equals 100 bp. Calculations use unrounded inputs.</li>'+
  '<li><b>Deposit review.</b> Flag the bank when year-over-year deposit growth trails peers by at least '+fmt(threshold)+' percentage points for two consecutive quarters. This is a screening choice. Verify funding mix, deals and management commentary before drawing conclusions.</li></ul>'+
- '<div class="sources">'+((D.edgar&&D.edgar.filings.find(f=>f.cik===b.cik))?link(D.edgar.filings.find(f=>f.cik===b.cik).url,'Latest earnings release ('+D.edgar.filings.find(f=>f.cik===b.cik).filed+')'):'')+link('https://banks.data.fdic.gov/bankfind-suite/bankfind/details/'+c,'Bank profile')+link(D.source,'FDIC source data')+link('https://api.fdic.gov/banks/docs/risview_properties.yaml','Field dictionary')+link('https://api.fdic.gov/banks/docs/','API documentation')+link('https://www.federalreserve.gov/Boarddocs/srletters/2007/SR0701a2.pdf#page=7','CRE guidance')+link('https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/risk-management-manual-complete.pdf#page=164','Securities accounting')+link('https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude','Parent filings')+'</div>';
+ '<div class="sources">'+(releaseFor(c,d)?link(releaseFor(c,d).url,q(d)+' earnings release ('+releaseFor(c,d).filed+')'):link(filingsURL(b),b.parent+' filings'))+link('https://banks.data.fdic.gov/bankfind-suite/bankfind/details/'+c,'Bank profile')+link(D.source,'FDIC source data')+link('https://api.fdic.gov/banks/docs/risview_properties.yaml','Field dictionary')+link('https://api.fdic.gov/banks/docs/','API documentation')+link('https://www.federalreserve.gov/Boarddocs/srletters/2007/SR0701a2.pdf#page=7','CRE guidance')+link('https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/risk-management-manual-complete.pdf#page=164','Securities accounting')+link('https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude','Parent filings')+'</div>';
 }
 function refresh(){
  recompute();set('thresholdOut',fmt(threshold)+' pp');
@@ -428,7 +443,7 @@ function refresh(){
  set('gap',nPeers(r,k)===0||p==null?NOPEER:r.v[k]==null?peerTag(r,k)+' '+pct(p,growth(k)):gapText(r.v[k]-p,k)+' vs. '+(nPeers(r,k)===1?peerName(r,k)+' at ':'peer median of ')+pct(p,growth(k))+(nPeers(r,k)===1?'':' · '+nb(r,k)));
  set('peerLegend',peerTag(r,k));
  set('stamp','Snapshot retrieved '+D.retrieved+' UTC  ·  Selected period '+q(d)+'  ·  Static snapshot');
- $('copyFallback').hidden=true;set('copyStatus','');showTable(s);showBrief(s);methods(s);draw();stress(s);showEdgar();
+ $('copyFallback').hidden=true;set('copyStatus','');showTable(s);showBrief(s);methods(s);draw();drawScatter(s);stress(s);showEdgar();
 }
 // --- Copy for AI: a plain-text prompt for the selected bank and quarter ---
 // Built only from the published data and the research question. Private notes are never read here.
@@ -445,9 +460,9 @@ function aiPrompt(s){
  for(const [g,ks] of groups){lines.push(g+':');
   for(const j of ks){const v=r.v[j],n=nPeers(r,j),grp=B.filter(x=>(peerSet.has(x.cert)||x.cert===c)&&D.rows[x.cert][d].v[j]!=null).sort((x,y)=>D.rows[y.cert][d].v[j]-D.rows[x.cert][d].v[j]),at=grp.findIndex(x=>x.cert===c);
    const basis=growth(j)&&r.growthBasis==='pro_forma'?' (pro forma; reported '+pct(r.reported[j])+')':growth(j)&&r.growthBasis==='excluded'?' (reported, includes acquired balances)':'';
-   lines.push('- '+tags[j]+': '+(v==null?'not in the data':pct(v)+basis+'; '+ch(j,1)+'; '+ch(j,4)+'; '+(n===0?'no peer data':n===1?pct(r.p[j])+' at '+peerName(r,j):pct(r.p[j])+' median of '+n+' banks')+'; '+(at<0?'n/a':(at+1)+' of '+grp.length)))}}
+   lines.push('- '+tags[j]+': '+(v==null?'not in the data':pct(v)+basis+'; '+ch(j,1)+'; '+ch(j,4)+'; '+(n===0?'no peer data':n===1?pct(r.p[j])+' at '+peerName(r,j):pct(r.p[j])+' median of '+n+' banks')+'; '+rankText(c,d,j).replace('—','n/a')))}}
  const flags=[];
- if(r.flag)flags.push(nm+' is flagged for deposit review: deposit growth has been at least '+fmt(threshold)+' pp below the peer median for two quarters in a row.');
+ if(r.flag)flags.push(nm+' is flagged for deposit review: deposit growth has been '+streakText(streak(c,i))+'.');
  const others=peers.filter(x=>D.rows[x.cert][d].flag).map(x=>x.ticker);if(others.length)flags.push('Other banks flagged this quarter: '+others.join(', ')+'.');
  if(r.events.length)flags.push('The FDIC lists a structure-change code for '+nm+' in the last four quarters.');
  lines.push('','Flags: '+(flags.length?flags.join(' '):'none.'));
@@ -465,6 +480,50 @@ $('copyAI').addEventListener('click',async()=>{const text=aiPrompt(state()),box=
  try{if(!navigator.clipboard)throw 0;await navigator.clipboard.writeText(text);box.hidden=true;set('copyStatus','Copied')}
  catch(e){box.value=text;box.hidden=false;box.focus();box.select();set('copyStatus','Clipboard unavailable. Copy the text below.')}
  clearTimeout(window.copyTimer);window.copyTimer=setTimeout(()=>{if($('copyFallback').hidden)set('copyStatus','')},2500)});
+// --- Scatterplot: any two metrics, every bank, click a dot to select it ----
+for(const id of ['sx','sy'])for(const [g,ks] of groups){const og=document.createElement('optgroup');og.label=g;ks.forEach(k=>og.append(new Option(tags[k],k)));$(id).append(og)}
+$('sx').value='dep';$('sy').value='cod';
+function drawScatter(s){
+ const {c,d,r}=s,x=$('sx').value,y=$('sy').value,box=$('scatter');
+ const pts=B.map(b=>({b,vx:D.rows[b.cert][d].v[x],vy:D.rows[b.cert][d].v[y]})).filter(p=>p.vx!=null&&p.vy!=null);
+ const missing=B.length-pts.length;
+ set('scatterNote',(nPeers(r,x)&&nPeers(r,y)?'Dashed lines are the peer medians for '+s.b.label+'. ':'')+(B.some(b=>b.cert!==c&&!peerSet.has(b.cert))?'Faded dots are outside the peer group. ':'')+'Select a dot to switch banks.'+(missing?' '+missing+(missing===1?' bank has':' banks have')+' no value for one of the metrics in '+q(d)+'.':''));
+ if(!pts.length){box.innerHTML='<p class="empty">No data for these metrics in '+q(d)+'.</p>';return}
+ const W=Math.max(280,Math.round(box.clientWidth)),H=W<500?300:360,L=52,R=W<500?34:46,T=12,Bm=42;
+ const ax=v=>{const lo=Math.min(...v),hi=Math.max(...v),span=Math.max(bp(x)&&v===vx?.05:.05,hi-lo),raw=span/4,pow=10**Math.floor(Math.log10(raw)),step=pow*[1,2,2.5,5,10].find(m=>m*pow>=raw-1e-9);return {min:Math.floor((lo-.06*span)/step)*step,max:Math.ceil((hi+.06*span)/step)*step,step}};
+ const mx=nPeers(r,x)?r.p[x]:null,my=nPeers(r,y)?r.p[y]:null;
+ const vx=pts.map(p=>p.vx).concat(mx==null?[]:[mx]),vy=pts.map(p=>p.vy).concat(my==null?[]:[my]),X=ax(vx),Y=ax(vy);
+ const px=v=>L+(v-X.min)/(X.max-X.min)*(W-L-R),py=v=>T+(Y.max-v)/(Y.max-Y.min)*(H-T-Bm);
+ const dec=a=>Number.isInteger(a.step)?0:Math.abs(a.step*10-Math.round(a.step*10))<1e-9?1:2;
+ let h='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(tags[x]+' across and '+tags[y]+' up, '+q(d))+'">';
+ for(let v=X.min;v<=X.max+X.step*.01;v+=X.step)h+='<path d="M'+px(v)+' '+T+'V'+(H-Bm)+'" stroke="'+(Math.abs(v)<1e-9?'#abbfc0':'#e8eef0')+'"/><text text-anchor="middle" x="'+px(v)+'" y="'+(H-Bm+16)+'">'+fmt(v,dec(X))+'%</text>';
+ for(let v=Y.min;v<=Y.max+Y.step*.01;v+=Y.step)h+='<path d="M'+L+' '+py(v)+'H'+(W-R)+'" stroke="'+(Math.abs(v)<1e-9?'#abbfc0':'#e8eef0')+'"/><text text-anchor="end" x="'+(L-6)+'" y="'+(py(v)+4)+'">'+fmt(v,dec(Y))+'%</text>';
+ h+='<text text-anchor="middle" x="'+(L+(W-L-R)/2)+'" y="'+(H-6)+'" style="font-weight:650;fill:#112e39">'+esc(tags[x])+' →</text>';
+ h+='<text text-anchor="start" x="'+L+'" y="'+(T-2)+'" style="font-weight:650;fill:#112e39">↑ '+esc(tags[y])+'</text>';
+ if(mx!=null)h+='<path d="M'+px(mx)+' '+T+'V'+(H-Bm)+'" stroke="#596a96" stroke-dasharray="5 4" stroke-width="1.5"/>';
+ if(my!=null)h+='<path d="M'+L+' '+py(my)+'H'+(W-R)+'" stroke="#596a96" stroke-dasharray="5 4" stroke-width="1.5"/>';
+ const ml=(xx,yy,a)=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+a+'" style="fill:#596a96;font-weight:600;font-size:10.5px">Peer median</text>';
+ if(mx!=null)h+=ml(px(mx)+5,H-Bm-6,'start');
+ if(my!=null)h+=ml(W-R,py(my)-6,'end');
+ // Place each ticker right, left, above or below its dot, whichever clears the other labels
+ // and dots; the selected bank is placed first.
+ const placed=[],dots=pts.map(p=>[px(p.vx),py(p.vy)]),hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+ const spot=p=>{const cx=px(p.vx),cy=py(p.vy),w=p.b.ticker.length*7.8+4,hgt=12;
+  const opts=[[cx+10,cy+4,'start'],[cx-10,cy+4,'end'],[cx,cy-11,'middle'],[cx,cy+19,'middle'],[cx+8,cy-8,'start'],[cx-8,cy-8,'end'],[cx+8,cy+16,'start'],[cx-8,cy+16,'end'],[cx-6,cy-15,'end'],[cx+6,cy-15,'start'],[cx-16,cy+4,'end'],[cx+16,cy+4,'start']];
+  const box=o=>{const x0=o[2]==='start'?o[0]:o[2]==='end'?o[0]-w:o[0]-w/2;return [x0,o[1]-10,x0+w,o[1]-10+hgt]};
+  const cost=o=>{const r=box(o);return (r[0]>=L-4&&r[2]<=W&&r[1]>=0&&r[3]<=H-Bm?0:9)+3*placed.filter(q=>hit(q,r)).length+dots.filter(([dx,dy])=>!(dx===cx&&dy===cy)&&hit(r,[dx-6,dy-6,dx+6,dy+6])).length};
+  const o=opts.reduce((a,b)=>cost(b)<cost(a)?b:a);placed.push(box(o));return o};
+ const order=[...pts].sort((a,b)=>(b.b.cert===c)-(a.b.cert===c)),label=new Map(order.map(p=>[p.b.cert,spot(p)]));
+ for(const p of [...pts].sort((a,b)=>(a.b.cert===c)-(b.b.cert===c))){const sel=p.b.cert===c,cx=px(p.vx),cy=py(p.vy),o=label.get(p.b.cert);
+  h+='<g class="dot'+(sel?' sel':'')+(peerSet.has(p.b.cert)||sel?'':' out')+'" data-bank="'+p.b.cert+'" tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+esc(p.b.label+': '+tags[x]+' '+pct(p.vx)+', '+tags[y]+' '+pct(p.vy))+'"><title>'+esc(p.b.label+'\n'+tags[x]+': '+pct(p.vx)+'\n'+tags[y]+': '+pct(p.vy))+'</title>'+
+   '<circle cx="'+cx+'" cy="'+cy+'" r="'+(sel?8:6)+'" fill="'+(sel?'#00796c':'#596a96')+'" stroke="white" stroke-width="1.5"/>'+
+   '<text x="'+o[0]+'" y="'+o[1]+'" text-anchor="'+o[2]+'">'+esc(p.b.ticker)+'</text></g>'}
+ box.innerHTML=h+'</svg>';
+}
+const pickDot=e=>{const g=e.target.closest('.dot');if(!g)return;$('bank').value=g.dataset.bank;refresh();$('scatter').querySelector('[data-bank="'+g.dataset.bank+'"]')?.focus({preventScroll:true})};
+$('scatter').addEventListener('click',pickDot);
+$('scatter').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickDot(e)}});
+for(const id of ['sx','sy'])$(id).addEventListener('change',()=>drawScatter(state()));
 // --- Uninsured deposit outflow stress test -------------------------------
 function stressCase(r,share){
  const num=x=>typeof x==='number'&&isFinite(x)?x:null;
@@ -490,14 +549,15 @@ $('outflow').addEventListener('input',()=>{const x=parseOutflow($('outflow').val
  $('outflow').setAttribute('aria-invalid',x==null);set('stressError',x==null?'Enter a percentage from 0 to 100. The table still shows the last valid outflow of '+Math.round(outflowShare*1000)/10+'%.':'');
  if(x!=null){outflowShare=x/100;stress(state())}});
 // --- EDGAR earnings releases --------------------------------------------
+// The release that covers quarter d (filed 10 to 75 days after it ended), or null.
+const releaseFor=(c,d)=>((D.edgar&&D.edgar.releases)||{})[c]?.[d]||null;
+const filingsURL=b=>'https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude';
 function showEdgar(){
- // A release filed after the end of the quarter that follows the latest FDIC quarter covers a
- // quarter this page does not have yet.
- const E=D.edgar||{filings:[]},last=dates.at(-1),y=+last.slice(0,4);
- const next={'0331':y+'-06-30','0630':y+'-09-30','0930':y+'-12-31','1231':(y+1)+'-03-31'}[last.slice(4)];
- const fresh=E.filings.filter(f=>f.filed>next);
- $('edgar').hidden=!fresh.length;
- if(fresh.length)$('edgar').innerHTML='<b>New earnings releases.</b> '+fresh.map(f=>link(f.url,f.parent+' ('+f.filed+')')).join(', ')+'. These cover a quarter after '+q(last)+', so the FDIC figures here do not include it yet.'+(E.checked?' EDGAR checked '+esc(E.checked)+'.':'');
+ // Releases that cover a quarter after the latest FDIC quarter: one per bank, the earliest.
+ const E=D.edgar||{filings:[]},last=dates.at(-1),seen=new Set();
+ const fresh=E.filings.filter(f=>f.quarter&&f.quarter>last&&f.cert!=null).sort((a,b)=>a.filed<b.filed?-1:1).filter(f=>!seen.has(f.cert+f.quarter)&&seen.add(f.cert+f.quarter));
+$('edgar').hidden=!fresh.length;
+ if(fresh.length)$('edgar').innerHTML='<b>New earnings releases.</b> '+fresh.map(f=>link(f.url,f.parent+' ('+f.filed+')')).join(', ')+'. These cover '+joinAnd([...new Set(fresh.map(f=>q(f.quarter)))])+', which the FDIC figures here do not include yet.'+(E.checked?' EDGAR checked '+esc(E.checked)+'.':'');
 }
 // --- Executive brief ------------------------------------------------------
 const shortName=b=>b.short||b.label;
@@ -505,6 +565,10 @@ const poss=n=>n+(/s$/.test(n)?'’':'’s');
 const qShort=(d,ref)=>d.slice(0,4)===ref.slice(0,4)?'Q'+Number(d.slice(4,6))/3:q(d);
 const longDate=d=>new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const briefKind={dep:'Funding',loan:'Funding',ldr:'Funding',mix:'Funding',unins:'Funding',cod:'Funding',nim:'Profitability',eff:'Profitability',roa:'Profitability',ncl:'Credit',ncla:'Credit',nco:'Credit',cov:'Credit',cova:'Credit',cre:'Credit',cet1:'Capital',aoci:'Capital'};
+const briefTables={
+ Funding:{title:'Funding and profitability',rows:['dep','loan','mix','ldr','cod','nim'],names:{dep:'Deposit growth, YoY',loan:'Net loan growth, YoY',mix:'Noninterest share of deposits¹',ldr:'Net loans / deposits',cod:'Cost of total deposits²',nim:'Net interest margin'},note:'¹ Domestic offices only. ² Quarterly deposit interest expense × 4 / average total deposits. YoY = year over year.'},
+ Credit:{title:'Credit quality',rows:['ncl','ncla','nco','cov','cre'],names:{ncl:'Noncurrent loans / loans',ncla:'Noncurrent, ex-guaranteed¹',nco:'Net charge-offs, annualized',cov:'Reserves / noncurrent loans',cre:'CRE loans / total capital²'},note:'¹ Excludes U.S. government-guaranteed balances. ² Construction, multifamily and nonfarm nonresidential loans / total risk-based capital; an estimate, not the full regulatory measure.'},
+ Capital:{title:'Capital',rows:['cet1','aoci','roa','loan','unins'],names:{cet1:'CET1 ratio',aoci:'Securities losses / CET1¹',roa:'Return on assets, annualized',loan:'Net loan growth, YoY',unins:'Uninsured / domestic deposits²'},note:'¹ Pre-tax unrealized losses on available-for-sale and held-to-maturity securities. ² Estimated uninsured deposits. YoY = year over year.'}};
 const chartTitle={dep:'Deposit growth, year over year',loan:'Net loan growth, year over year'};
 const priorValue=(c,s,k)=>s.i>0?D.rows[c][dates[s.i-1]].v[k]:growth(k)?null:D.levels[c][D.allDates[s.pos-1]][k];
 function briefStory(s){
@@ -542,16 +606,35 @@ function briefStory(s){
  return {head,sum:s1+' '+s2};
 }
 function briefWatch(s){
- const {c,d,b,r}=s,nm=shortName(b),L=r.v.loan,Dg=r.v.dep,out=[];
- if(L!=null&&Dg!=null){
-  const loans=(L<0?'Net loans fell ':'Net loans grew ')+fmt(Math.abs(L))+'% year over year',deps=Dg<0?'deposits fell':'deposits grew '+fmt(Dg)+'%';
-  out.push(L>Dg?loans+' while '+deps+'.':(Dg<0?'Deposits fell ':'Deposits grew ')+fmt(Math.abs(Dg))+'% year over year, ahead of '+(L<0?'a '+fmt(-L)+'% decline in net loans':fmt(L)+'% net loan growth')+'.');
+ const {c,d,b,r,i,k}=s,nm=shortName(b),L=r.v.loan,Dg=r.v.dep,out=[],kind=briefKind[k];
+ const gapOf=j=>r.v[j]!=null&&nPeers(r,j)?r.v[j]-r.p[j]:null,whoOf=j=>nPeers(r,j)===1?peerName(r,j):'the peer median';
+ const yoy=j=>diff(r.v[j],(D.levels[c][D.allDates[s.pos-4]]||{})[j]);
+ if(kind==='Credit'){
+  const nl=yoy('ncl'),gn=gapOf('nco'),gv=gapOf('cov');
+  if(nl!=null)out.push('Noncurrent loans '+(Math.abs(nl)<.005?'were flat':(nl>0?'rose ':'fell ')+fmt(Math.abs(nl)*100,0)+' basis points')+' over the year.');
+  if(gn!=null)out.push('Net charge-offs ran '+fmt(Math.abs(gn)*100,0)+' basis points '+(gn<0?'below ':'above ')+whoOf('nco')+'.');
+  if(gv!=null)out.push('Reserves cover '+pct(r.v.cov)+' of noncurrent loans, '+fmt(Math.abs(gv),0)+' points '+(gv<0?'less':'more')+' than '+whoOf('cov')+'.');
+  out.push(nl>0?'Will reserves keep pace if noncurrent loans keep rising?':gn>0?'Which loan categories are producing losses above peers, and were they already reserved for?':'Where would credit stress show up first, given the commercial real estate book?');
+  out.push('Watch noncurrent loans alongside charge-offs and the allowance.');
+ }else if(kind==='Capital'){
+  const gc=gapOf('cet1'),ga=r.v.aoci,gr=gapOf('roa');
+  if(gc!=null)out.push(nm+' holds CET1 '+fmt(Math.abs(gc)*100,0)+' basis points '+(gc<0?'below ':'above ')+whoOf('cet1')+'.');
+  if(ga!=null)out.push('Unrealized securities losses equal '+pct(ga)+' of CET1 capital.');
+  if(gr!=null)out.push('Return on assets is '+fmt(Math.abs(gr)*100,0)+' basis points '+(gr<0?'below ':'above ')+whoOf('roa')+', which sets how fast earnings rebuild capital.');
+  out.push(ga!=null&&nPeers(r,'aoci')&&ga>r.p.aoci?'How much capital would a forced securities sale use up?':'How much of the capital cushion will go to buybacks and dividends rather than growth?');
+  out.push('Watch CET1 alongside unrealized losses and loan growth.');
+ }else{
+  if(L!=null&&Dg!=null){
+   const loans=(L<0?'Net loans fell ':'Net loans grew ')+fmt(Math.abs(L))+'% year over year',deps=Dg<0?'deposits fell':'deposits grew '+fmt(Dg)+'%';
+   out.push(L>Dg?loans+' while '+deps+'.':(Dg<0?'Deposits fell ':'Deposits grew ')+fmt(Math.abs(Dg))+'% year over year, ahead of '+(L<0?'a '+fmt(-L)+'% decline in net loans':fmt(L)+'% net loan growth')+'.');
+  }
+  const nc=nPeers(r,'cod'),gc=r.v.cod!=null&&nc?r.v.cod-r.p.cod:null;
+  if(gc!=null)out.push(nm+(gc<0&&L>Dg?' still':'')+' paid '+fmt(Math.abs(gc)*100,0)+' basis points '+(gc<0?'less':'more')+' on total deposits than '+(nc===1?peerName(r,'cod'):'the peer median')+'.');
+  if(L!=null&&Dg!=null&&gc!=null)out.push(L>Dg?(gc<0?'Can it keep that advantage as lending grows?':'Can it fund loan growth without paying up further for deposits?'):(gc<0?'Can it keep deposit costs low as balances grow?':'Can it bring deposit costs closer to peers while balances grow?'));
+  out.push('Watch deposit costs alongside the share of deposits that pay no interest.');
  }
- const nc=nPeers(r,'cod'),gc=r.v.cod!=null&&nc?r.v.cod-r.p.cod:null;
- if(gc!=null)out.push(nm+(gc<0&&L>Dg?' still':'')+' paid '+fmt(Math.abs(gc)*100,0)+' basis points '+(gc<0?'less':'more')+' on total deposits than '+(nc===1?peerName(r,'cod'):'the peer median')+'.');
- if(L!=null&&Dg!=null&&gc!=null)out.push(L>Dg?(gc<0?'Can it keep that advantage as lending grows?':'Can it fund loan growth without paying up further for deposits?'):(gc<0?'Can it keep deposit costs low as balances grow?':'Can it bring deposit costs closer to peers while balances grow?'));
- out.push('Watch deposit costs alongside the share of deposits that pay no interest.');
- if(r.growthBasis==='pro_forma')out.push('Growth is pro forma for '+joinAnd(r.acquisitions.map(a=>a.target))+', so it shows organic change.');else if(r.growthBasis==='excluded')out.push('Reported growth includes acquired balances from '+joinAnd(r.acquisitions.map(a=>a.target))+'.');
+ if(r.flag)out.push('Deposit growth has been '+streakText(streak(c,i))+'.');
+ if(kind!=='Credit'&&r.growthBasis==='pro_forma')out.push('Growth is pro forma for '+joinAnd(r.acquisitions.map(a=>a.target))+', so it shows organic change.');else if(kind!=='Credit'&&r.growthBasis==='excluded')out.push('Reported growth includes acquired balances from '+joinAnd(r.acquisitions.map(a=>a.target))+'.');
  if(D.notes.some(x=>x.one_off&&x.cert===c&&x.quarter===d))out.push('This quarter includes a one-time item. See the research note on the dashboard.');
  return out.join(' ');
 }
@@ -575,7 +658,7 @@ function briefChart(s){
 }
 function buildBrief(s){
  const {c,d,k,b,r,i,pos}=s,nm=shortName(b),story=briefStory(s),prevD=i>0?dates[i-1]:D.allDates[pos-1];
- const rowsK=['dep','loan','mix','ldr','cod','nim'],names={dep:'Deposit growth, YoY',loan:'Net loan growth, YoY',mix:'Noninterest share of deposits¹',ldr:'Net loans / deposits',cod:'Cost of total deposits²',nim:'Net interest margin'};
+ const kind=briefKind[k],table=briefTables[kind==='Credit'||kind==='Capital'?kind:'Funding'],rowsK=table.rows,names=table.names;
  const ns=rowsK.map(j=>nPeers(r,j)),peerHead=Math.max(...ns)===0?'Peers':Math.max(...ns)===1&&new Set(rowsK.filter(j=>nPeers(r,j)===1).map(j=>r.only[j])).size===1?esc(peerName(r,rowsK.find(j=>nPeers(r,j)===1))):'Peer median';
  const rowsH=rowsK.map(j=>{const v=r.v[j],v0=priorValue(c,s,j),n=nPeers(r,j),g=v!=null&&n?v-r.p[j]:null;
   return '<tr><td>'+names[j]+'</td><td>'+pct(v0,growth(j))+'</td><td class="now">'+pct(v,growth(j))+'</td>'+(n?'<td>'+pct(r.p[j],growth(j))+'</td><td>'+gapText(g,j)+'</td>':'<td class="na" colspan="2">'+NOPEER+'</td>')+'<td>'+n+'</td></tr>'}).join('');
@@ -585,7 +668,7 @@ function buildBrief(s){
  if(pf.length)group+=' '+qShort(d,d)+' growth for '+joinAnd(pf)+' is pro forma, adding the acquired banks to the year-ago base.';
  if(excl.length)group+=' '+qShort(d,d)+' growth medians exclude '+joinAnd(excl)+' because reported growth includes an FDIC-assisted deal or a target without history.';
  if(inGroup.length)group+=' Each period uses the eligible banks at that time.';
- const release=(D.edgar?.filings||[]).filter(f=>f.cik===b.cik&&f.filed>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)).sort((x,y)=>x.filed<y.filed?-1:1)[0];
+ const release=releaseFor(c,d);
  const site=document.querySelector('link[rel=canonical]')?.href||location.href;
  const legendPeer=nPeers(r,k)===0?'':'<span class="peer">'+esc(nPeers(r,k)===1?peerName(r,k):'Peer median')+'</span>';
  $('execBrief').innerHTML=
@@ -593,12 +676,12 @@ function buildBrief(s){
  '<div class="xb-body"><div class="xb-meta"><span class="xb-entity">'+esc(b.label)+' &nbsp;/&nbsp; FDIC certificate '+c+'</span><span class="xb-date mono">'+longDate(d)+'</span></div>'+
  '<h1 class="xb-head">'+esc(story.head)+'</h1><p class="xb-sum">'+esc(story.sum)+'</p>'+
  '<div class="xb-chart"><div class="xb-chart-top"><h2>'+esc(chartTitle[k]||tags[k])+'</h2><div class="xb-legend"><span class="own">'+esc(nm)+'</span>'+legendPeer+'</div></div>'+briefChart(s)+'</div>'+
- '<div class="xb-tabhead"><h2>Funding and profitability</h2><span>Gaps use unrounded values</span></div>'+
+ '<div class="xb-tabhead"><h2>'+table.title+'</h2><span>Gaps use unrounded values</span></div>'+
  '<table class="xb-table"><thead><tr><th>Measure</th><th>'+q(prevD)+'</th><th>'+q(d)+'</th><th>'+peerHead+'</th><th>Gap</th><th>Peers</th></tr></thead><tbody>'+rowsH+'</tbody></table>'+
- '<p class="xb-fn">¹ Domestic offices only. ² Quarterly deposit interest expense × 4 / average total deposits. YoY = year over year.<br>pp = percentage points. bp = basis points. 100 bp = 1 pp. Peer values and gaps refer to '+q(d)+'.</p>'+
+ '<p class="xb-fn">'+table.note+'<br>pp = percentage points. bp = basis points. 100 bp = 1 pp. Peer values and gaps refer to '+q(d)+'.</p>'+
  '<div class="xb-watch"><div class="xb-cap">What to watch next quarter</div><p>'+esc(briefWatch(s))+'</p></div>'+
  '<div class="xb-group"><h3>Comparison group</h3><p>'+esc(group)+'</p></div>'+
- '<div class="xb-foot"><div>'+link('https://banks.data.fdic.gov/bankfind-suite/bankfind/details/'+c,'FDIC data')+link(site,'Regional Bank Monitor')+(release?link(release.url,'Parent earnings release'):link('https://www.sec.gov/edgar/browse/?CIK='+b.cik+'&owner=exclude','Parent filings'))+'</div><span class="mono">EXECUTIVE BRIEF &nbsp; / &nbsp; 1 OF 1</span></div>'+
+ '<div class="xb-foot"><div>'+link('https://banks.data.fdic.gov/bankfind-suite/bankfind/details/'+c,'FDIC data')+link(site,'Regional Bank Monitor')+(release?link(release.url,q(d)+' earnings release'):link(filingsURL(b),'Parent filings'))+'</div><span class="mono">EXECUTIVE BRIEF &nbsp; / &nbsp; 1 OF 1</span></div>'+
  '<p class="xb-disc">Operating bank figures can differ from the parent company’s results. &nbsp;•&nbsp; Research and education only, not investment advice. &nbsp;•&nbsp; Snapshot dated '+longDate(D.retrieved.replaceAll('-',''))+'.</p></div>';
  fitBrief();
 }
@@ -641,6 +724,6 @@ addEventListener('beforeprint',()=>{
 });
 addEventListener('afterprint',()=>{document.body.classList.remove('print-brief','print-full');if(restore){restore();restore=null}});
 $('export').onclick=exportCSV;
-window.addEventListener('resize',draw);refresh();
+window.addEventListener('resize',()=>{draw();drawScatter(state())});refresh();
 </script>
 </body></html>

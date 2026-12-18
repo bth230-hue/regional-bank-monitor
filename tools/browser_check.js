@@ -64,6 +64,33 @@ const text = (page, sel) => page.locator(sel).innerText();
   const pfNote = await p.evaluate(() => { $("bank").value = 6560; refresh(); const t = $("body").textContent; $("bank").value = 12368; refresh(); return t });
   check(/pro forma/.test(pfNote) && /Reported growth/.test(pfNote), "research note explains pro forma growth");
 
+  // Review streak, tied ranks, earnings links and the scatterplot.
+  check((await text(p, "#body")).includes("more than 2.00 pp below peers for four straight quarters, starting in Q4 2025"), "research note states the review streak");
+  check((await text(p, "#status")).includes("4 quarters"), "flag shows the streak length");
+  const ties = await p.evaluate(() => { const d = "20260930", a = D.rows[57957][d].v.nim, b = D.rows[17534][d].v.nim;
+    D.rows[17534][d].v.nim = a; const out = [rankText(57957, d, "nim"), rankText(57957, d, "nim", 17534)]; D.rows[17534][d].v.nim = b; return out });
+  check(ties[0] === ties[1] && /^T-\d+ of 12$/.test(ties[0]), "equal values share a rank (" + ties.join(", ") + ")");
+  check(await p.evaluate(() => /^\d+ of 12$/.test(rankText(12368, "20260930", "dep"))), "untied ranks have no T- prefix");
+  const wrongRelease = await p.evaluate(() => { const bad = [];
+    for (const b of B) for (const d of dates) { const r = releaseFor(b.cert, d); if (!r) continue;
+      const lag = (Date.parse(r.filed) - Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6))) / 864e5;
+      if (lag < 10 || lag > 75) bad.push(b.ticker + " " + d + " " + r.filed) }
+    return bad });
+  check(wrongRelease.length === 0, "no quarter links to another quarter's earnings release " + wrongRelease.join(", "));
+  const links = await p.evaluate(() => { const out = {};
+    for (const [c, d] of [[12368, "20260930"], [12368, dates[0]]]) { $("bank").value = c; $("quarter").value = d; refresh(); out[d] = [$("follow").href, releaseFor(c, d)?.url || null] }
+    $("bank").value = 12368; $("quarter").value = "20260930"; refresh(); return out });
+  check(Object.values(links).every(([href, rel]) => rel ? href === rel || /sec\.gov\/Archives/.test(href) : /edgar\/browse\/\?CIK=/.test(href) || /sec\.gov\/Archives/.test(href)), "earnings link is the quarter's release or the filings page");
+  check(await p.evaluate(() => $("sx").value === "dep" && $("sy").value === "cod"), "scatterplot defaults to deposit growth and cost of deposits");
+  check((await p.locator("#scatter .dot").count()) === 12, "scatterplot shows all 12 banks");
+  check((await p.locator("#scatter .dot.sel text").textContent()) === "RF", "scatterplot highlights the selected bank");
+  check((await p.locator("#scatter path[stroke-dasharray]").count()) === 2, "scatterplot draws both peer median lines");
+  await p.click('#scatter .dot[data-bank="17534"]');
+  check(await p.evaluate(() => $("bank").value === "17534" && document.querySelector("#scatter .dot.sel").dataset.bank === "17534"), "clicking a dot selects that bank");
+  await p.selectOption("#sy", "cet1");
+  check((await p.locator("#scatter svg").getAttribute("aria-label")).includes("CET1"), "scatterplot follows the chosen metrics");
+  await p.selectOption("#sy", "cod"); await p.selectOption("#bank", "12368");
+
   // Copy for AI: content, private-note exclusion, and the manual fallback.
   await p.fill("#privateNote", "PRIVATE-AI-CHECK");
   // Capture what the button writes; the real clipboard depends on window focus in headless runs.
@@ -152,6 +179,17 @@ const text = (page, sel) => page.locator(sel).innerText();
   check(/Peers\s*11[\s\S]*8\s*$/m.test(await p.locator(".xb-chart svg").textContent()) || (await p.locator(".xb-chart svg").textContent()).includes("Peers"), "brief chart has a peer count row");
   check((await p.locator(".xb-table tbody tr").count()) === 6, "brief has the six funding and profitability rows");
   check(/what to watch next quarter/i.test(brief) && /comparison group/i.test(brief), "brief has what to watch and comparison group");
+  check(brief.includes("more than 2.00 pp below peers for four straight quarters, starting in Q4 2025"), "brief states the review streak");
+  const briefFor = metric => p.evaluate(m => { $("metric").value = m; refresh(); buildBrief(state()); const e = $("execBrief");
+    return { title: e.querySelector(".xb-tabhead h2").textContent, rows: [...e.querySelectorAll(".xb-table tbody td:first-child")].map(x => x.textContent), watch: e.querySelector(".xb-watch p").textContent } }, metric);
+  const credit = await briefFor("ncl");
+  check(credit.title === "Credit quality" && credit.rows.length === 5 && /Noncurrent loans/.test(credit.rows[0]) && /CRE/.test(credit.rows[4]), "credit brief has the credit table");
+  check(/\?/.test(credit.watch) && /(reserves|losses|credit stress)/i.test(credit.watch.match(/[^.?]*\?/)[0]), "credit brief asks a credit question");
+  const capital = await briefFor("aoci");
+  check(capital.title === "Capital" && capital.rows[0] === "CET1 ratio" && capital.rows.length === 5, "capital brief has the capital table");
+  check(/capital/i.test(capital.watch.match(/[^.?]*\?/)[0]), "capital brief asks a capital question");
+  check((await briefFor("nim")).title === "Funding and profitability", "profitability brief keeps the funding table");
+  await p.evaluate(() => { $("metric").value = "dep"; refresh(); buildBrief(state()) });
   check(!brief.includes("PRIVATE-NOTE-CHECK") && !(await p.locator(".private").isVisible()), "brief never includes private notes");
   await p.emulateMedia({ media: "screen" });
   await p.evaluate(() => { dispatchEvent(new Event("afterprint")); dispatchEvent(new Event("beforeprint")) });
@@ -173,6 +211,12 @@ const text = (page, sel) => page.locator(sel).innerText();
   const m = mob.page;
   const cols = () => m.locator("#compare thead tr:last-child th").count();
   check((await cols()) === 4, "mobile: compact table by default");
+  const overflow = await m.evaluate(() => { const bad = [];
+    for (const k of D.keys) { $("metric").value = k; refresh(); const s = document.querySelector(".matrix .scroller");
+      if (s.scrollWidth > s.clientWidth + 1 || document.documentElement.scrollWidth > 390) bad.push(k) }
+    $("metric").value = "dep"; refresh(); return bad });
+  check(overflow.length === 0, "mobile: compact table fits 390px with no sideways scrolling for every metric " + overflow.join(", "));
+  check((await m.locator("#scatter .dot").count()) === 12 && await m.evaluate(() => document.querySelector("#scatter svg").getBoundingClientRect().right <= 390), "mobile: scatterplot fits 390px");
   check((await text(m, "#compare tbody tr:first-child td:last-child")).match(/^\d+ of 12$/) !== null, "mobile: rank out of the group");
   check(await m.locator("#expand").isVisible(), "mobile: expand option shown");
   await m.click("#expand");

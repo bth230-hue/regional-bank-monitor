@@ -11,6 +11,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, quote
 from urllib.request import urlopen
 
+import edgar
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "snapshot.json"
 TARGET = ROOT / "site" / "index.html"
@@ -379,18 +381,39 @@ def write_file(path, content):
     temp.replace(path)
 
 
-def load_edgar(path=EDGAR):
-    """Earnings releases (8-K Item 2.02) saved by edgar.py. Optional; only HTTPS SEC links pass."""
+def load_edgar(path=EDGAR, banks=()):
+    """Earnings releases (8-K Item 2.02) saved by edgar.py. Optional; only HTTPS SEC links pass.
+
+    Each release gets the quarter it covers (filed 10 to 75 days after the quarter ended) and the
+    certificate of the bank whose parent filed it, including a parent's former CIK before the
+    date it changed. `releases` maps certificate and quarter to the earliest covering release."""
     if not path.exists():
-        return {"checked": "", "filings": []}
+        return {"checked": "", "filings": [], "releases": {}}
     data = json.loads(path.read_text(encoding="utf-8"))
-    keep = []
+    owner = {}
+    for b in banks:
+        owner[b["cik"]] = (b["cert"], None)
+        for f in b.get("former_ciks", []):
+            owner[f["cik"]] = (b["cert"], f["until"].replace("-", ""))
+    keep, releases = [], {}
     for f in data.get("filings", []):
-        if (isinstance(f, dict) and type(f.get("cik")) == int
+        if not (isinstance(f, dict) and type(f.get("cik")) == int
                 and str(f.get("url", "")).startswith("https://www.sec.gov/")
                 and isinstance(f.get("filed"), str) and len(f["filed"]) == 10):
-            keep.append(f)
-    return {"checked": str(data.get("checked", "")), "filings": keep}
+            continue
+        f = dict(f, quarter=edgar.release_quarter(f["filed"]))
+        cert, until = owner.get(f["cik"], (None, None))
+        if until and f["quarter"] and f["quarter"] >= until:
+            cert = None
+        if cert is not None:
+            f["cert"] = cert
+        keep.append(f)
+        if cert is not None and f["quarter"]:
+            best = releases.setdefault(str(cert), {}).get(f["quarter"])
+            rank = (f.get("form") != "8-K", f["filed"], f["url"])
+            if best is None or rank < (best.get("form") != "8-K", best["filed"], best["url"]):
+                releases[str(cert)][f["quarter"]] = {"url": f["url"], "filed": f["filed"], "form": f.get("form", "")}
+    return {"checked": str(data.get("checked", "")), "filings": keep, "releases": releases}
 
 
 def load_site(path=SITE):
@@ -447,7 +470,7 @@ def main():
     if not raw:
         raise ValueError("Use --refresh for the first import.")
     panel = validated_snapshot(prev, raw, banks, notes) if args.refresh else prepare(raw, banks, notes)
-    panel["edgar"] = load_edgar()
+    panel["edgar"] = load_edgar(EDGAR, banks)
     page = render(panel)
     if args.refresh:
         if prev:

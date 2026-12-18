@@ -9,6 +9,6 @@
   {"cert":2270,"label":"Zions Bancorporation, N.A.","short":"Zions","ticker":"ZION","parent":"Zions Bancorporation, N.A.","cik":109380},
   {"cert":4977,"label":"First Horizon Bank","short":"First Horizon","ticker":"FHN","parent":"First Horizon Corporation","cik":36966},
   {"cert":31628,"label":"East West Bank","short":"East West","ticker":"EWBC","parent":"East West Bancorp","cik":1069157},
-  {"cert":35583,"label":"Pinnacle Bank","short":"Pinnacle","ticker":"PNFP","parent":"Pinnacle Financial Partners","cik":2082866,"mergers":[{"cert":873,"target":"Synovus Bank","closed":"2026-01-02"}]},
+  {"cert":35583,"label":"Pinnacle Bank","short":"Pinnacle","ticker":"PNFP","parent":"Pinnacle Financial Partners","cik":2082866,"former_ciks":[{"cik":1115055,"until":"2026-01-02"}],"mergers":[{"cert":873,"target":"Synovus Bank","closed":"2026-01-02"}]},
   {"cert":57512,"label":"Western Alliance Bank","short":"Western Alliance","ticker":"WAL","parent":"Western Alliance Bancorporation","cik":1212545}
 ]
