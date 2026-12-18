@@ -1,0 +1,6 @@
+[
+  {"cert":12368,"label":"Regions Bank","ticker":"RF","parent":"Regions Financial","cik":1281761},
+  {"cert":57957,"label":"Citizens Bank","ticker":"CFG","parent":"Citizens Financial Group","cik":759944},
+  {"cert":17534,"label":"KeyBank","ticker":"KEY","parent":"KeyCorp","cik":91576},
+  {"cert":588,"label":"M&T Bank","ticker":"MTB","parent":"M&T Bank Corporation","cik":36270}
+]

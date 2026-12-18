@@ -1,0 +1,240 @@
+"""Offline tests use the packaged response, never the latest download."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from statistics import median
+import build
+
+fixtures = Path(__file__).with_name("fixtures")
+
+# Regions Bank, Q3 2026. Amounts in thousands of dollars. Ratios in percent.
+RISK_INPUTS = dict(DEPUNINS=51108000, SCAA=28110000, SCAF=26369000, SCHA=5062000, SCHF=4656000,
+                   RBCT1C=14880000, RBCT1CER=11.59, RBC=16982000,
+                   LNRECONS=2712000, LNREMULT=3810000, LNRENROT=4439000)
+
+
+class MonitorTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = json.loads((fixtures / "2026Q3.json").read_text(encoding="utf-8"))
+        self.banks = json.loads((fixtures / "banks.json").read_text(encoding="utf-8"))
+
+    def panel(self, notes=()):
+        return build.prepare(self.raw, self.banks, notes)
+
+    def row(self, cert, date):
+        return next(x["data"] for x in self.raw["data"]
+                    if x["data"]["CERT"] == cert and x["data"]["REPDTE"] == date)
+
+    # --- original checks -------------------------------------------------
+    def test_levels_and_growth(self):
+        p = self.panel()
+        self.assertEqual((len(p["dates"]), len(p["allDates"])), (16, 20))
+        r = p["rows"][12368]["20260930"]
+        self.assertAlmostEqual(r["v"]["dep"], 100 * (131251 / 131484 - 1))
+        self.assertAlmostEqual(r["v"]["loan"], 100 * (98821 / 95104 - 1))
+        self.assertEqual(r["v"]["nim"], 3.82)
+        self.assertAlmostEqual(r["v"]["mix"], 100 * 40917 / 131251)
+        self.assertEqual(r["p"]["nim"], 3.34)
+
+    def test_medians_exclude_focus(self):
+        p = self.panel()
+        for cert, series in p["rows"].items():
+            for date, row in series.items():
+                for key in build.KEYS:
+                    other = [v[date]["v"][key] for c, v in p["rows"].items()
+                             if c != cert and v[date]["v"][key] is not None]
+                    self.assertEqual(row["p"][key], median(other) if other else None)
+
+    def test_persistence(self):
+        rows = self.panel()["rows"][12368]
+        self.assertFalse(rows["20260630"]["flag"])
+        self.assertTrue(rows["20260930"]["flag"])
+        self.assertAlmostEqual(rows["20260930"]["gap"], -2.40397462)
+
+    def test_partial_latest(self):
+        self.raw["data"].pop(0)
+        self.raw["meta"]["total"] -= 1
+        panel = self.panel()
+        self.assertEqual(panel["pending"], "20260930")
+        self.assertEqual(panel["dates"][-1], "20260630")
+
+    def test_duplicate(self):
+        self.raw["data"][1] = self.raw["data"][0]
+        with self.assertRaises(ValueError):
+            self.panel()
+
+    def test_historical_hole(self):
+        self.raw["data"].pop(10)
+        self.raw["meta"]["total"] -= 1
+        with self.assertRaises(ValueError):
+            self.panel()
+
+    def test_missing_or_invalid_field(self):
+        row = self.raw["data"][0]["data"]
+        for key, value in [("DEP", 0), ("NIMYQ", None), ("LNLSDEPR", .75), ("EEFFQR", float("nan"))]:
+            before = row[key]
+            row[key] = value
+            with self.assertRaises(ValueError):
+                self.panel()
+            row[key] = before
+
+    def test_truncated_response(self):
+        self.raw["meta"]["total"] += 1
+        with self.assertRaises(ValueError):
+            self.panel()
+
+    def test_offline_render(self):
+        data = self.panel()
+        out = build.render(data)
+        self.assertIn("20260930", out)
+        self.assertNotIn("{{DATA}}", out)
+        self.assertEqual(out, build.render(data))
+
+    # --- risk metrics ----------------------------------------------------
+    def test_old_snapshot_builds_with_gaps(self):
+        p = self.panel()
+        r = p["rows"][12368]["20260930"]
+        for key in ["unins", "cet1", "aoci", "cre"]:
+            self.assertIsNone(r["v"][key])
+            self.assertIsNone(r["p"][key])
+        self.assertEqual(p["missing"], ["aoci", "cet1", "cre", "unins"])
+        build.render(p)  # renders without NaN
+
+    def test_risk_metric_math(self):
+        self.row(12368, "20260930").update(RISK_INPUTS)
+        v = self.panel()["rows"][12368]["20260930"]["v"]
+        self.assertAlmostEqual(v["unins"], 100 * 51108000 / 131251000)
+        self.assertEqual(v["cet1"], 11.59)
+        self.assertAlmostEqual(v["aoci"], 100 * ((28110000 - 26369000) + (5062000 - 4656000)) / 14880000)
+        self.assertAlmostEqual(v["cre"], 100 * (2712000 + 3810000 + 4439000) / 16982000)
+
+    def test_peer_median_skips_gaps(self):
+        values = {12368: 9.0, 57957: 10.0, 17534: 12.0}  # M&T (588) left without data
+        for cert, cet1 in values.items():
+            self.row(cert, "20260930").update(RISK_INPUTS, RBCT1CER=cet1)
+        rows = self.panel()["rows"]
+        self.assertEqual(rows[588]["20260930"]["p"]["cet1"], median([9.0, 10.0, 12.0]))
+        self.assertEqual(rows[12368]["20260930"]["p"]["cet1"], median([10.0, 12.0]))
+        self.assertIsNone(rows[588]["20260930"]["v"]["cet1"])
+
+    def test_bad_risk_values_become_gaps(self):
+        for field, bad in [("RBC", 0), ("RBC", "16982000"), ("SCAF", None), ("RBCT1C", float("inf"))]:
+            data = copy.deepcopy(RISK_INPUTS)
+            data[field] = bad
+            self.row(12368, "20260930").update(data)
+            v = self.panel()["rows"][12368]["20260930"]["v"]
+            self.assertIsNone(v["cre" if field == "RBC" else "aoci"], field)
+
+    def test_no_htm_book(self):
+        self.row(12368, "20260930").update(RISK_INPUTS, SCHA=0, SCHF=None)
+        v = self.panel()["rows"][12368]["20260930"]["v"]
+        self.assertAlmostEqual(v["aoci"], 100 * (28110000 - 26369000) / 14880000)
+
+    def test_levels_cover_base_quarters(self):
+        p = self.panel()
+        self.assertEqual(list(p["levels"][12368]), p["allDates"])
+        self.assertEqual(p["levels"][12368]["20211231"]["nim"], self.row(12368, "20211231")["NIMYQ"])
+
+    # --- notes, snapshots ------------------------------------------------
+    def test_notes(self):
+        good = [{"cert": 12368, "quarter": "20260930", "metric": "dep", "question": "Why?",
+                 "link": "https://www.sec.gov/"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "notes.json"
+            self.assertEqual(build.load_notes(path, self.banks), [])
+            path.write_text(json.dumps(good))
+            self.assertEqual(build.load_notes(path, self.banks), good)
+            for bad in [{"cert": 1}, {"link": "javascript:alert(1)"}, {"quarter": "20260931"},
+                        {"metric": "roe"}, {"question": " "}]:
+                path.write_text(json.dumps([{**good[0], **bad}]))
+                with self.assertRaises(ValueError):
+                    build.load_notes(path, self.banks)
+        self.assertEqual(self.panel(good)["notes"], good)
+
+    def test_packaged_notes_are_valid(self):
+        build.load_notes(build.NOTES, json.loads((build.ROOT / "banks.json").read_text()))
+
+    def test_snapshot_change_detection(self):
+        new = copy.deepcopy(self.raw)
+        new["retrieved"] = "2099-01-01"
+        new["meta"]["index"]["createTimestamp"] = "2099-01-01T00:00:00Z"
+        self.assertFalse(build.data_changed(self.raw, new))
+        new["data"][0]["data"]["DEPUNINS"] = 1
+        self.assertTrue(build.data_changed(self.raw, new))
+        self.assertEqual(build.revised_rows(self.raw, new), [])  # new field, not a revision
+        new["data"][0]["data"]["DEP"] += 1
+        self.assertEqual(build.revised_rows(self.raw, new), ["12368/20260930"])
+
+    def test_query_requests_every_field(self):
+        url = build.query(self.banks, "20261231")
+        for field in build.CORE + build.RISK + ["ACTEVT"]:
+            self.assertIn(field, url)
+
+
+class RefreshedDataTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = json.loads((fixtures / "2026Q3-risk.json").read_text(encoding="utf-8"))
+        self.banks = json.loads((fixtures / "banks.json").read_text(encoding="utf-8"))
+        self.p = build.prepare(self.raw, self.banks)
+
+    def test_all_reported_values(self):
+        self.assertEqual(len(self.raw["data"]), 80)
+        self.assertFalse(self.p["missing"])
+        self.assertEqual(sum(len(x) for x in self.p["rows"].values()), 64)
+        for series in self.p["levels"].values():
+            for v in series.values():
+                for k in ("cre", "unins", "cet1", "aoci"):
+                    self.assertIsNotNone(v[k])
+
+    def test_real_q3_inputs(self):
+        actual = self.p["raw"][12368]["20260930"]
+        self.assertEqual({k:actual[k] for k in RISK_INPUTS}, RISK_INPUTS)
+        values = self.p["rows"][12368]["20260930"]["v"]
+        for k, expected in {"cet1":11.59, "aoci":14.43, "cre":64.54, "unins":38.94}.items():
+            self.assertEqual(round(values[k], 2), expected)
+
+    def test_cre_36_month_balance_growth(self):
+        series = self.p["rows"][12368]
+        self.assertAlmostEqual(series["20260930"]["creContext"]["growth36"], 100*(10961/9964-1))
+        self.assertFalse(series["20260930"]["creContext"]["review"])
+        self.assertIsNone(series["20240930"]["creContext"]["growth36"])
+
+    def test_cre_screen_needs_both_conditions(self):
+        def loans(balance, capital):
+            return dict(LNRECONS=balance, LNREMULT=0, LNRENROT=0, RBC=capital)
+        prior = loans(200, 80)
+        self.assertTrue(build.cre_context(loans(300,100),prior)["review"])
+        self.assertFalse(build.cre_context(loans(300,101),prior)["review"])
+        self.assertFalse(build.cre_context(loans(299,90),prior)["review"])
+        self.assertIsNone(build.cre_context(loans(300,100),loans(0,90))["review"])
+        self.assertIsNone(build.cre_context(loans(300,100),None)["review"])
+
+    def test_negative_securities_gap_is_preserved(self):
+        r = {**self.p["raw"][12368]["20260930"], "SCAA":1, "SCAF":2, "SCHA":0, "SCHF":0, "RBCT1C":100}
+        self.assertEqual(build.level_metrics(r)["aoci"], -1)
+
+    def test_unchanged_refresh_is_reproducible(self):
+        latest = copy.deepcopy(self.raw)
+        latest["data"].reverse()
+        latest["retrieved"] = "2099-01-01"
+        current = build.validated_snapshot(self.raw, latest, self.banks, [])
+        self.assertEqual(build.render(current),build.render(self.p))
+        latest["meta"]["total"] += 1
+        with self.assertRaises(ValueError):
+            build.validated_snapshot(self.raw, latest, self.banks, [])
+
+    def test_guard_against_whole_missing_column(self):
+        latest = copy.deepcopy(self.raw)
+        del latest["data"][0]["data"]["RBCT1CER"]
+        partial = build.validated_snapshot(self.raw, latest, self.banks, [])
+        self.assertIn("cet1", partial["missing"])
+        for x in latest["data"]:
+            x["data"].pop("RBCT1CER", None)
+        with self.assertRaisesRegex(ValueError, "RBCT1CER"):
+            build.validated_snapshot(self.raw, latest, self.banks, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

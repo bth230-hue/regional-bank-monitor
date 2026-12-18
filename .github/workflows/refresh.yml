@@ -1,0 +1,69 @@
+# Automatic updates. Every Tuesday this downloads the latest FDIC data, runs the checks,
+# saves the snapshot back to the repository when the data changed, and publishes the page
+# to GitHub Pages. It also runs when you edit banks.json, notes.json, the template or the builder.
+# One-time setup is in README.md under "Turn on automatic updates".
+name: Weekly bank report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * 2"   # Tuesdays at 13:17 UTC
+  push:
+    branches: [main]
+    paths:
+      - banks.json
+      - notes.json
+      - template.html
+      - build.py
+      - .github/workflows/refresh.yml
+concurrency:
+  group: bank-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write   # lets the job save the latest snapshot to data/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run offline checks
+        run: python -m unittest -v
+      - name: Download FDIC data and rebuild the page
+        run: python build.py --refresh
+      - name: Save the checked data and matching report
+        run: |
+          # Record the month of the latest successful check.
+          date -u +%Y-%m > data/checked.txt
+          git add -- data/checked.txt data/snapshot.json site/index.html
+          if test -f data/previous.json; then git add -- data/previous.json; fi
+          if git diff --cached --quiet; then
+            echo "No new data to save."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record FDIC check and update bank report"
+            # If main advanced, fail safely. Rerun on the new revision.
+            git push origin HEAD:refs/heads/main
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the page
+        id: deployment
+        uses: actions/deploy-pages@v5

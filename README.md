@@ -1,0 +1,84 @@
+# Regional Bank Monitor
+
+Open **site/index.html** in a browser to use the dashboard immediately. Select a bank, quarter and metric to update the chart, research note and peer comparison. The offline report uses free public FDIC data. An account is needed only for the optional hosted workflow.
+
+The included Q3 2026 snapshot covers Regions, Citizens, KeyBank and M&T. All four new risk measures are populated for 80 observations over 20 quarters. Four starting quarters provide prior-year comparisons, which leaves 16 selectable periods. The chart displays up to eight periods at a time.
+
+## Quick check for Q3 2026
+
+| Operating bank | Estimated uninsured / domestic deposits | CET1 ratio | Securities losses / CET1 | CRE proxy / capital |
+|---|---:|---:|---:|---:|
+| Regions | 38.94% | 11.59% | 14.43% | 64.54% |
+| Citizens | 47.84% | 12.02% | 18.98% | 93.44% |
+| KeyBank | 52.42% | 12.23% | 25.67% | 66.64% |
+| M&T | 48.65% | 11.68% | 11.43% | 109.60% |
+
+Use **Print brief** for a one-page summary of the current selection. **Export CSV** saves all banks and quarters. Balances are in thousands of US dollars. Percentage fields use percentage units, so 11.59 means 11.59%. In Excel, divide by 100 before applying Percentage format. The source URL and retrieval date in UTC are in **Sources, calculations and underlying balances** and the snapshot file.
+
+## What it tracks
+
+| Group | Metrics | FDIC inputs |
+|---|---|---|
+| Growth | Year-over-year deposit and net loan growth | DEP, LNLSNET |
+| Profitability | Quarterly annualized net interest margin and quarterly efficiency | NIMYQ, EEFFQR |
+| Credit | Noncurrent loans and estimated CRE exposure relative to risk-based capital | NCLNLSR and (LNRECONS + LNREMULT + LNRENROT) / RBC |
+| Funding | Net loans / deposits, noninterest-bearing share, estimated uninsured share | LNLSDEPR, DEPNIDOM / DEPDOM, DEPUNINS / DEPDOM |
+| Capital | CET1 ratio and net unrealized securities losses relative to CET1 | RBCT1CER and (SCAA − SCAF + SCHA − SCHF) / RBCT1C |
+
+- **Entity and peer selection.** Figures are for operating banks. Tickers identify the listed parents. Check parent filings separately. Each unweighted peer median excludes the selected bank and missing values. The historical comparison uses the selected cohort and includes revisions. It is unsuitable for point-in-time backtests.
+- **Growth.** Compare each balance with the same quarter a year earlier. A gap of at least two percentage points below the peer median for two consecutive quarters triggers a deposit review. ACTEVT codes in the last four quarters prompt a [structure history check](https://banks.data.fdic.gov/bankfind-suite/oscr). A code alone cannot quantify how acquisitions or sales affected growth.
+- **CRE concentration.** The proxy includes construction and land development, multifamily, and non-owner-occupied nonfarm nonresidential loans. It omits certain CRE exposures without real estate collateral. The [2006 interagency guidance, page 7](https://www.federalreserve.gov/Boarddocs/srletters/2007/SR0701a2.pdf#page=7) pairs at least 300% of total risk-based capital with at least 50% growth in CRE loan balances over 36 months. The report tests this pair on its proxy only. A separate construction and land screen and other considerations can also prompt review. Growth is blank without a valid balance 12 quarters earlier. The flag is a research prompt and cannot determine regulatory status.
+- **Securities losses.** The combined pre-tax gap between amortized cost and fair value for available-for-sale and held-to-maturity securities is divided by reported CET1 capital. Negative values indicate net gains. Tax effects, prior recognition and regulatory treatment can make the actual capital impact different. See the [FDIC examination manual](https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/risk-management-manual-complete.pdf#page=164).
+
+## Run it on a laptop
+
+Use Python 3.10 or later. No external packages are required. Open a terminal in the extracted folder containing this file. On Windows, use `py` if `python3` is unavailable.
+
+```sh
+python3 -m unittest -v        # 26 offline checks against fixed fixtures
+python3 build.py              # rebuild from the saved snapshot
+python3 build.py --refresh    # download, validate and rebuild
+```
+
+Open the newly built `site/index.html` to see updates. A separately downloaded HTML file stays a snapshot. When the data are unchanged, the program preserves the stored retrieval date and generates an identical report. The GitHub Actions log shows each attempted check.
+
+## Choose banks and add research notes
+
+Edit `banks.json`. Each record links an FDIC certificate number to a display name and the parent’s ticker, name and SEC CIK.
+
+```json
+{"cert":12368,"label":"Regions Bank","ticker":"RF","parent":"Regions Financial","cik":1281761}
+```
+
+Find certificates in [BankFind](https://banks.data.fdic.gov/bankfind-suite/bankfind) and CIKs in [EDGAR](https://www.sec.gov/edgar/search/). Select at least four comparable banks with continuous data back to Q4 2021. Delete or update notes for removed banks before refreshing. Verify the legal name and two quarters in a [BankFind financial report](https://banks.data.fdic.gov/bankfind-suite/financialreporting).
+
+`notes.json` contains an optional list of source-linked research questions. Add an entry like the following to that list.
+
+```json
+{"cert":12368,"quarter":"20260930","metric":"dep",
+ "question":"How did the bank’s deposit mix change?",
+ "link":"https://www.sec.gov/Archives/edgar/data/1281761/000128176126000063/rf-2026930xexhibit991.htm",
+ "link_label":"Read the Regions Financial release"}
+```
+
+Use one of `dep, loan, nim, eff, ncl, cre, ldr, mix, unins, cet1, aoci`. The key `aoci` is retained for compatibility and identifies the securities-loss comparison. The metric differs from reported AOCI. Omit the metric to supply a default for the bank and quarter. Specific notes take precedence. Only HTTPS links are supported.
+
+## Turn on automatic updates
+
+No GitHub site has been published as part of this package. The supplied workflow runs on the main branch every Tuesday at 13:17 UTC after setup. It also runs manually and when the watchlist, notes, template, builder or workflow changes.
+
+1. Create a public GitHub repository on a free account. Anyone can see the files. Remove confidential content, including private research notes, before uploading.
+2. Put the contents of the extracted project at the repository root on `main`, including the hidden `.github/workflows/refresh.yml`. If browser upload skips it, use **Add file → Create new file** and enter that exact path, then paste the workflow contents.
+3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+4. Open **Actions → Weekly bank report → Run workflow** and select `main`. Check the run summary for the published URL and open it to verify the quarter and figures.
+
+The job needs permission to write its generated files to main. It commits the report and snapshot together with a plain push when there are changes. It records the month of the most recent successful check in `data/checked.txt`. If another edit moves main or branch protection blocks a push, check the failure log and rerun from the latest revision. A validation failure leaves the previously published report in place. Schedules may start late, and GitHub can disable them after 60 days of inactivity in a public repository. Check the Actions tab monthly.
+
+## Data checks
+
+The builder rejects duplicate rows, gaps in history, incomplete downloads, missing core fields and invalid denominators. It cross-checks net loans to deposits within one basis point. A partial newest quarter stays pending until all banks report. The last complete quarter cannot move backwards for the same watchlist.
+
+Missing risk inputs produce gaps and are excluded from the peer median. For an unchanged watchlist, loss of a whole previously populated input column stops a refresh. If FDIC revises shared data fields, the previous snapshot is saved to `data/previous.json`. The fetch limit is 1,000 records. Implement pagination before expanding past that size.
+
+[FDIC BankFind API](https://api.fdic.gov/banks/docs/) · [Field definitions](https://api.fdic.gov/banks/docs/risview_properties.yaml) · [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) · [Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
