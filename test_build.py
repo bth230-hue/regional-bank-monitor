@@ -244,8 +244,12 @@ class MonitorTests(unittest.TestCase):
         self.assertIn("Data through Q3 2026.", page)
         self.assertIn("A &lt;B&gt;", page)
         self.assertNotIn("{{", page.split('id="panel-data"')[0])
+        self.assertIn('href="https://github.com/x"', page)
+        bare = build.render(self.panel(), {"url": site["url"], "author": "A"})
+        self.assertNotIn("LinkedIn", bare)
+        self.assertNotIn("GitHub</a>", bare)
         for bad in [dict(site, url="http://example.com/"), dict(site, url="https://example.com"),
-                    dict(site, github="javascript:alert(1)"), dict(site, author=" ")]:
+                    dict(site, github="javascript:alert(1)"), dict(site, author=" "), {"author": "A"}]:
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "site.json"
                 path.write_text(json.dumps(bad))

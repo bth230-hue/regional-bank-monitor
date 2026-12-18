@@ -336,9 +336,11 @@ def load_edgar(path=EDGAR):
 def load_site(path=SITE):
     """Public URL, author and profile links for the page header, About section and share cards."""
     site = json.loads(path.read_text(encoding="utf-8"))
-    for key in ("url", "linkedin", "github"):
-        if not str(site.get(key, "")).startswith("https://"):
-            raise ValueError(f"site.json needs an https:// value for {key}.")
+    if not str(site.get("url", "")).startswith("https://"):
+        raise ValueError("site.json needs an https:// url.")
+    for key in ("linkedin", "github"):  # optional profile links
+        if key in site and not str(site[key]).startswith("https://"):
+            raise ValueError(f"site.json {key} must be an https:// link.")
     if not site["url"].endswith("/"):
         raise ValueError("site.json url must end with /, so preview.png resolves inside the site.")
     if not str(site.get("author", "")).strip():
@@ -358,11 +360,13 @@ def render(panel, site=None):
     description = (f"Quarterly FDIC data on deposit growth, credit, funding and capital for {len(panel['banks'])} "
                    f"U.S. regional banks, compared with a merger-adjusted peer median. "
                    f"Data through {quarter_label(panel['dates'][-1])}.")
-    fields = {"URL": site["url"], "AUTHOR": site["author"], "LINKEDIN": site["linkedin"],
-              "GITHUB": site["github"], "DESCRIPTION": description}
+    fields = {"URL": site["url"], "AUTHOR": site["author"], "DESCRIPTION": description}
+    links = "".join(f' &nbsp;·&nbsp; <a href="{html.escape(site[k], quote=True)}" target="_blank" rel="noopener me">{name}</a>'
+                    for k, name in (("linkedin", "LinkedIn"), ("github", "GitHub")) if site.get(k))
     payload = json.dumps(panel, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     page = template.replace("{{DATA}}", payload)
     head, marker, tail = page.partition('<script type="application/json" id="panel-data">')
+    head = head.replace("{{PROFILE_LINKS}}", links)
     for key, value in fields.items():
         head = head.replace("{{" + key + "}}", html.escape(value, quote=True))
     if "{{" in head.replace("{{DATA}}", ""):

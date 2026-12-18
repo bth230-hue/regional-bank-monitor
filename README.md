@@ -104,7 +104,7 @@ The job needs permission to write its generated files to main. It commits the re
 
 ## Profile links and share card
 
-`site.json` holds the public URL, your name and your LinkedIn and GitHub links for the header, About section and link previews. Replace the two placeholder links before sharing the page. The URL must be the published GitHub Pages address, ending in `/`, because LinkedIn and X need an absolute address for the preview image.
+`site.json` holds the public URL and your name for the About section and link previews. To show profile links next to your name, add `"linkedin"` and `"github"` keys with full https:// URLs. The URL must be the published GitHub Pages address, ending in `/`, because LinkedIn and X need an absolute address for the preview image.
 
 The preview image (`site/preview.png`, 1200 × 630) and the PNG icons are saved in the repository. After a visible change to the page, rebuild them with `python3 build.py && node tools/preview.js`. That needs Node.js and Playwright. To check how a link will look, paste the page URL into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). It also refreshes LinkedIn's cached preview.
 
