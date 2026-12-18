@@ -68,6 +68,7 @@ def earnings_filings(submissions, bank, since, cik=None, until=None):
         out.append({
             "cik": cik, "ticker": bank["ticker"], "parent": bank["parent"],
             "form": form, "filed": filed, "report_date": report or "", "quarter": quarter,
+            "items": sorted(i for i in listed if i),
             "url": ARCHIVE.format(cik, accession.replace("-", ""), document),
         })
     return out
