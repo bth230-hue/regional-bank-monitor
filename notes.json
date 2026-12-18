@@ -6,5 +6,309 @@
     "question": "Regions says some large commercial clients moved interest-bearing balances into off-balance-sheet investment products. Can the bank keep funding loan growth without paying up for deposits?",
     "link": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000063/rf-2026930xexhibit991.htm",
     "link_label": "Read the Regions Financial Q3 2026 release"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20221231",
+    "metric": "dep",
+    "question": "First-Citizens absorbed CIT Bank on January 4, 2022, so Q4 2022 deposit growth compares a combined bank with a pre-merger base. How much growth is organic once CIT's balances are removed?",
+    "link": "https://www.sec.gov/Archives/edgar/data/798941/000114036120023100/nc10015985x2_ex99-1.htm",
+    "link_label": "Read the First Citizens–CIT merger announcement"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20221231",
+    "metric": "loan",
+    "question": "First-Citizens absorbed CIT Bank on January 4, 2022, so Q4 2022 loan growth compares a combined bank with a pre-merger base. How much growth is organic once CIT's balances are removed?",
+    "link": "https://www.sec.gov/Archives/edgar/data/798941/000114036120023100/nc10015985x2_ex99-1.htm",
+    "link_label": "Read the First Citizens–CIT merger announcement"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20230331",
+    "metric": "dep",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q1 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20230331",
+    "metric": "loan",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q1 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20230630",
+    "metric": "dep",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q2 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20230630",
+    "metric": "loan",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q2 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20230930",
+    "metric": "dep",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q3 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20230930",
+    "metric": "loan",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q3 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20231231",
+    "metric": "dep",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q4 2023 deposit growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 11063,
+    "quarter": "20231231",
+    "metric": "loan",
+    "question": "First-Citizens bought Silicon Valley Bridge Bank from the FDIC on March 27, 2023, so Q4 2023 loan growth includes the SVB book. How much of the change is acquired balances, and how much of SVB's deposit base has stayed?",
+    "link": "https://www.fdic.gov/news/press-releases/2023/pr23023.html",
+    "link_label": "Read the FDIC release on the SVB purchase"
+  },
+  {
+    "cert": 57957,
+    "quarter": "20221231",
+    "metric": "dep",
+    "question": "Citizens absorbed Investors Bank on April 7, 2022, so Q4 2022 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Investors' balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/759944/000075994421000103/projectgreenpressrelease.htm",
+    "link_label": "Read the Citizens–Investors merger announcement"
+  },
+  {
+    "cert": 57957,
+    "quarter": "20221231",
+    "metric": "loan",
+    "question": "Citizens absorbed Investors Bank on April 7, 2022, so Q4 2022 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Investors' balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/759944/000075994421000103/projectgreenpressrelease.htm",
+    "link_label": "Read the Citizens–Investors merger announcement"
+  },
+  {
+    "cert": 57957,
+    "quarter": "20230331",
+    "metric": "dep",
+    "question": "Citizens absorbed Investors Bank on April 7, 2022, so Q1 2023 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Investors' balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/759944/000075994421000103/projectgreenpressrelease.htm",
+    "link_label": "Read the Citizens–Investors merger announcement"
+  },
+  {
+    "cert": 57957,
+    "quarter": "20230331",
+    "metric": "loan",
+    "question": "Citizens absorbed Investors Bank on April 7, 2022, so Q1 2023 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Investors' balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/759944/000075994421000103/projectgreenpressrelease.htm",
+    "link_label": "Read the Citizens–Investors merger announcement"
+  },
+  {
+    "cert": 588,
+    "quarter": "20221231",
+    "metric": "dep",
+    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q4 2022 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
+    "link_label": "Read the M&T–People's United merger announcement"
+  },
+  {
+    "cert": 588,
+    "quarter": "20221231",
+    "metric": "loan",
+    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q4 2022 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
+    "link_label": "Read the M&T–People's United merger announcement"
+  },
+  {
+    "cert": 588,
+    "quarter": "20230331",
+    "metric": "dep",
+    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q1 2023 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
+    "link_label": "Read the M&T–People's United merger announcement"
+  },
+  {
+    "cert": 588,
+    "quarter": "20230331",
+    "metric": "loan",
+    "question": "M&T absorbed People's United Bank on April 1, 2022, so Q1 2023 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing People's United's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/36270/000119312521049843/d121321d8k.htm",
+    "link_label": "Read the M&T–People's United merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20251231",
+    "metric": "dep",
+    "question": "Huntington absorbed Veritex Community Bank on October 20, 2025, so Q4 2025 deposit growth includes acquired balances. How much growth is organic?",
+    "link": "https://www.sec.gov/Archives/edgar/data/49196/000114036125025732/ef20051952_ex99-1.htm",
+    "link_label": "Read the Huntington–Veritex merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20251231",
+    "metric": "loan",
+    "question": "Huntington absorbed Veritex Community Bank on October 20, 2025, so Q4 2025 loan growth includes acquired balances. How much growth is organic?",
+    "link": "https://www.sec.gov/Archives/edgar/data/49196/000114036125025732/ef20051952_ex99-1.htm",
+    "link_label": "Read the Huntington–Veritex merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20260331",
+    "metric": "dep",
+    "question": "Huntington absorbed Veritex on October 20, 2025 and Cadence Bank on February 1, 2026, so Q1 2026 deposit growth includes both acquired books. How much growth is organic?",
+    "link": "https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001140361-25-039391/ef20057752_ex99-1.htm",
+    "link_label": "Read the Huntington–Cadence merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20260331",
+    "metric": "loan",
+    "question": "Huntington absorbed Veritex on October 20, 2025 and Cadence Bank on February 1, 2026, so Q1 2026 loan growth includes both acquired books. How much growth is organic?",
+    "link": "https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001140361-25-039391/ef20057752_ex99-1.htm",
+    "link_label": "Read the Huntington–Cadence merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20260630",
+    "metric": "dep",
+    "question": "Huntington absorbed Veritex on October 20, 2025 and Cadence Bank on February 1, 2026, so Q2 2026 deposit growth includes both acquired books. How much growth is organic?",
+    "link": "https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001140361-25-039391/ef20057752_ex99-1.htm",
+    "link_label": "Read the Huntington–Cadence merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20260630",
+    "metric": "loan",
+    "question": "Huntington absorbed Veritex on October 20, 2025 and Cadence Bank on February 1, 2026, so Q2 2026 loan growth includes both acquired books. How much growth is organic?",
+    "link": "https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001140361-25-039391/ef20057752_ex99-1.htm",
+    "link_label": "Read the Huntington–Cadence merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20260930",
+    "metric": "dep",
+    "question": "Huntington absorbed Veritex on October 20, 2025 and Cadence Bank on February 1, 2026, so Q3 2026 deposit growth includes both acquired books. How much growth is organic?",
+    "link": "https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001140361-25-039391/ef20057752_ex99-1.htm",
+    "link_label": "Read the Huntington–Cadence merger announcement"
+  },
+  {
+    "cert": 6560,
+    "quarter": "20260930",
+    "metric": "loan",
+    "question": "Huntington absorbed Veritex on October 20, 2025 and Cadence Bank on February 1, 2026, so Q3 2026 loan growth includes both acquired books. How much growth is organic?",
+    "link": "https://ir.huntington.com/regulatory-sec-filings/all-sec-filings/content/0001140361-25-039391/ef20057752_ex99-1.htm",
+    "link_label": "Read the Huntington–Cadence merger announcement"
+  },
+  {
+    "cert": 6672,
+    "quarter": "20260331",
+    "metric": "dep",
+    "question": "Fifth Third absorbed Comerica Bank on February 1, 2026, so Q1 2026 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Comerica's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+    "link_label": "Read the Fifth Third–Comerica merger announcement"
+  },
+  {
+    "cert": 6672,
+    "quarter": "20260331",
+    "metric": "loan",
+    "question": "Fifth Third absorbed Comerica Bank on February 1, 2026, so Q1 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Comerica's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+    "link_label": "Read the Fifth Third–Comerica merger announcement"
+  },
+  {
+    "cert": 6672,
+    "quarter": "20260630",
+    "metric": "dep",
+    "question": "Fifth Third absorbed Comerica Bank on February 1, 2026, so Q2 2026 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Comerica's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+    "link_label": "Read the Fifth Third–Comerica merger announcement"
+  },
+  {
+    "cert": 6672,
+    "quarter": "20260630",
+    "metric": "loan",
+    "question": "Fifth Third absorbed Comerica Bank on February 1, 2026, so Q2 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Comerica's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+    "link_label": "Read the Fifth Third–Comerica merger announcement"
+  },
+  {
+    "cert": 6672,
+    "quarter": "20260930",
+    "metric": "dep",
+    "question": "Fifth Third absorbed Comerica Bank on February 1, 2026, so Q3 2026 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Comerica's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+    "link_label": "Read the Fifth Third–Comerica merger announcement"
+  },
+  {
+    "cert": 6672,
+    "quarter": "20260930",
+    "metric": "loan",
+    "question": "Fifth Third absorbed Comerica Bank on February 1, 2026, so Q3 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Comerica's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/35527/000119312525230873/d91245dex991.htm",
+    "link_label": "Read the Fifth Third–Comerica merger announcement"
+  },
+  {
+    "cert": 35583,
+    "quarter": "20260331",
+    "metric": "dep",
+    "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q1 2026 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
+    "link_label": "Read the Pinnacle–Synovus merger announcement"
+  },
+  {
+    "cert": 35583,
+    "quarter": "20260331",
+    "metric": "loan",
+    "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q1 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
+    "link_label": "Read the Pinnacle–Synovus merger announcement"
+  },
+  {
+    "cert": 35583,
+    "quarter": "20260630",
+    "metric": "dep",
+    "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q2 2026 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
+    "link_label": "Read the Pinnacle–Synovus merger announcement"
+  },
+  {
+    "cert": 35583,
+    "quarter": "20260630",
+    "metric": "loan",
+    "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q2 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
+    "link_label": "Read the Pinnacle–Synovus merger announcement"
+  },
+  {
+    "cert": 35583,
+    "quarter": "20260930",
+    "metric": "dep",
+    "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q3 2026 deposit growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
+    "link_label": "Read the Pinnacle–Synovus merger announcement"
+  },
+  {
+    "cert": 35583,
+    "quarter": "20260930",
+    "metric": "loan",
+    "question": "Pinnacle Bank absorbed Synovus Bank on January 2, 2026, so Q3 2026 loan growth compares a combined bank with a pre-merger base. How much growth is left after removing Synovus's balances?",
+    "link": "https://www.sec.gov/Archives/edgar/data/18349/000114036125027129/ef20052553_ex99-1.htm",
+    "link_label": "Read the Pinnacle–Synovus merger announcement"
   }
 ]

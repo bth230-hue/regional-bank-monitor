@@ -2,5 +2,12 @@
   {"cert":12368,"label":"Regions Bank","ticker":"RF","parent":"Regions Financial","cik":1281761},
   {"cert":57957,"label":"Citizens Bank","ticker":"CFG","parent":"Citizens Financial Group","cik":759944},
   {"cert":17534,"label":"KeyBank","ticker":"KEY","parent":"KeyCorp","cik":91576},
-  {"cert":588,"label":"M&T Bank","ticker":"MTB","parent":"M&T Bank Corporation","cik":36270}
+  {"cert":588,"label":"M&T Bank","ticker":"MTB","parent":"M&T Bank Corporation","cik":36270},
+  {"cert":6560,"label":"Huntington National Bank","ticker":"HBAN","parent":"Huntington Bancshares","cik":49196},
+  {"cert":6672,"label":"Fifth Third Bank","ticker":"FITB","parent":"Fifth Third Bancorp","cik":35527},
+  {"cert":11063,"label":"First-Citizens Bank & Trust","ticker":"FCNCA","parent":"First Citizens BancShares","cik":798941},
+  {"cert":2270,"label":"Zions Bancorporation, N.A.","ticker":"ZION","parent":"Zions Bancorporation, N.A.","cik":109380},
+  {"cert":4977,"label":"First Horizon Bank","ticker":"FHN","parent":"First Horizon Corporation","cik":36966},
+  {"cert":31628,"label":"East West Bank","ticker":"EWBC","parent":"East West Bancorp","cik":1069157},
+  {"cert":35583,"label":"Pinnacle Bank","ticker":"PNFP","parent":"Pinnacle Financial Partners","cik":2082866}
 ]
