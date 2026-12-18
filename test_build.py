@@ -321,6 +321,20 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual({q: r["url"] for q, r in rel["1"].items()}, {"20260930": url("a"), "20260630": url("c")})
         self.assertEqual({q: r["url"] for q, r in rel["2"].items()}, {"20251231": url("e"), "20260331": url("h")})
 
+    def test_release_pick_prefers_self_filed_earnings(self):
+        banks = [{"cert": 1, "cik": 49196}]
+        own = "https://www.sec.gov/Archives/edgar/data/49196/000004919625000056/hban-20250718.htm"
+        agent = "https://www.sec.gov/Archives/edgar/data/49196/000110465925069999/ef20051952_8k.htm"
+        rows = [{"cik": 49196, "form": "8-K", "filed": "2025-07-14", "url": agent},
+                {"cik": 49196, "form": "8-K", "filed": "2025-07-18", "url": own}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "edgar.json"
+            path.write_text(json.dumps({"filings": rows}))
+            self.assertEqual(build.load_edgar(path, banks)["releases"]["1"]["20250630"]["url"], own)
+        saved = build.load_edgar(build.EDGAR, json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8")))["releases"]
+        if "12368" in saved and "20230331" in saved["12368"]:
+            self.assertNotIn(saved["12368"]["20230331"]["url"], build.NOT_EARNINGS)
+
     def test_saved_releases_never_cover_another_quarter(self):
         banks = json.loads((build.ROOT / "banks.json").read_text(encoding="utf-8"))
         data = build.load_edgar(build.EDGAR, banks)

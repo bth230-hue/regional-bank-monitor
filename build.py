@@ -381,6 +381,26 @@ def write_file(path, content):
     temp.replace(path)
 
 
+# Item 2.02 filings that are not the quarterly earnings release, found by reading them.
+NOT_EARNINGS = {
+    # Regions 2023 annual meeting presentation; the Q1 2023 release followed on April 21.
+    "https://www.sec.gov/Archives/edgar/data/1281761/000128176123000022/rf-20230418.htm",
+}
+
+
+def self_filed(f):
+    """True when the parent filed the 8-K itself (the accession number starts with its CIK).
+    Earnings releases are self-filed; deal announcements often come through a filing agent."""
+    parts = f["url"].split("/")
+    return len(parts) > 7 and parts[7][:10].isdigit() and int(parts[7][:10]) == f["cik"]
+
+
+def release_rank(f):
+    """Lower is a better pick for a quarter's earnings release: an original 8-K, self-filed,
+    then the earliest."""
+    return (f["url"] in NOT_EARNINGS, f.get("form") != "8-K", not self_filed(f), f["filed"], f["url"])
+
+
 def load_edgar(path=EDGAR, banks=()):
     """Earnings releases (8-K Item 2.02) saved by edgar.py. Optional; only HTTPS SEC links pass.
 
@@ -410,9 +430,8 @@ def load_edgar(path=EDGAR, banks=()):
         keep.append(f)
         if cert is not None and f["quarter"]:
             best = releases.setdefault(str(cert), {}).get(f["quarter"])
-            rank = (f.get("form") != "8-K", f["filed"], f["url"])
-            if best is None or rank < (best.get("form") != "8-K", best["filed"], best["url"]):
-                releases[str(cert)][f["quarter"]] = {"url": f["url"], "filed": f["filed"], "form": f.get("form", "")}
+            if best is None or release_rank(f) < release_rank(best):
+                releases[str(cert)][f["quarter"]] = {k: f[k] for k in ("url", "filed", "form", "cik") if k in f}
     return {"checked": str(data.get("checked", "")), "filings": keep, "releases": releases}
 
 
