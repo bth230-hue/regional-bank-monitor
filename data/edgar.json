@@ -9,6 +9,12 @@
       "filed": "2026-10-23",
       "report_date": "2026-10-23",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000041/fcnca-20261023.htm"
     },
     {
@@ -19,6 +25,10 @@
       "filed": "2026-10-22",
       "report_date": "2026-10-22",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000084/hban-20261022.htm"
     },
     {
@@ -29,6 +39,11 @@
       "filed": "2026-10-21",
       "report_date": "2026-10-21",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/2082866/000208286626000087/pnfp-20261021.htm"
     },
     {
@@ -39,6 +54,10 @@
       "filed": "2026-10-20",
       "report_date": "2026-10-20",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157626000020/key-20261020.htm"
     },
     {
@@ -49,6 +68,11 @@
       "filed": "2026-10-20",
       "report_date": "2026-10-20",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915726000048/ewbc-20261020.htm"
     },
     {
@@ -59,6 +83,10 @@
       "filed": "2026-10-19",
       "report_date": "2026-10-19",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000125/zion-20261019.htm"
     },
     {
@@ -69,6 +97,10 @@
       "filed": "2026-10-19",
       "report_date": "2026-10-19",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026066286/wal-20261019.htm"
     },
     {
@@ -79,6 +111,11 @@
       "filed": "2026-10-19",
       "report_date": "2026-10-19",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552726000229/fitb-20261019.htm"
     },
     {
@@ -89,6 +126,11 @@
       "filed": "2026-10-16",
       "report_date": "2026-10-16",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000063/rf-20261016.htm"
     },
     {
@@ -99,6 +141,11 @@
       "filed": "2026-10-16",
       "report_date": "2026-10-16",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627026000057/mbt-20261016.htm"
     },
     {
@@ -109,6 +156,11 @@
       "filed": "2026-10-16",
       "report_date": "2026-10-16",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994426000206/cfg-20261016.htm"
     },
     {
@@ -119,6 +171,11 @@
       "filed": "2026-10-15",
       "report_date": "2026-10-15",
       "quarter": "20260930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000178/fhn-20261015.htm"
     },
     {
@@ -129,6 +186,10 @@
       "filed": "2026-07-23",
       "report_date": "2026-07-23",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000060/hban-20260723.htm"
     },
     {
@@ -139,6 +200,11 @@
       "filed": "2026-07-23",
       "report_date": "2026-07-23",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000027/fcnca-20260723.htm"
     },
     {
@@ -149,6 +215,11 @@
       "filed": "2026-07-22",
       "report_date": "2026-07-22",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/2082866/000208286626000075/pnfp-20260722.htm"
     },
     {
@@ -159,6 +230,10 @@
       "filed": "2026-07-21",
       "report_date": "2026-07-21",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026049001/wal-20260721.htm"
     },
     {
@@ -169,6 +244,10 @@
       "filed": "2026-07-21",
       "report_date": "2026-07-21",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157626000017/key-20260721.htm"
     },
     {
@@ -179,6 +258,11 @@
       "filed": "2026-07-21",
       "report_date": "2026-07-21",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915726000041/ewbc-20260721.htm"
     },
     {
@@ -189,6 +273,10 @@
       "filed": "2026-07-20",
       "report_date": "2026-07-20",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000103/zion-20260720.htm"
     },
     {
@@ -199,6 +287,11 @@
       "filed": "2026-07-17",
       "report_date": "2026-07-17",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000050/rf-20260717.htm"
     },
     {
@@ -209,6 +302,11 @@
       "filed": "2026-07-17",
       "report_date": "2026-07-17",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552726000193/fitb-20260717.htm"
     },
     {
@@ -219,6 +317,11 @@
       "filed": "2026-07-16",
       "report_date": "2026-07-16",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994426000133/cfg-20260716.htm"
     },
     {
@@ -229,6 +332,11 @@
       "filed": "2026-07-15",
       "report_date": "2026-07-15",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627026000046/mbt-20260715.htm"
     },
     {
@@ -239,6 +347,11 @@
       "filed": "2026-07-15",
       "report_date": "2026-07-15",
       "quarter": "20260630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000143/fhn-20260715.htm"
     },
     {
@@ -249,6 +362,10 @@
       "filed": "2026-04-23",
       "report_date": "2026-04-23",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000032/hban-20260423.htm"
     },
     {
@@ -259,6 +376,11 @@
       "filed": "2026-04-23",
       "report_date": "2026-04-23",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000018/fcnca-20260423.htm"
     },
     {
@@ -269,6 +391,11 @@
       "filed": "2026-04-22",
       "report_date": "2026-04-22",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/2082866/000208286626000039/pnfp-20260422.htm"
     },
     {
@@ -279,6 +406,10 @@
       "filed": "2026-04-21",
       "report_date": "2026-04-21",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026026302/wal-20260421.htm"
     },
     {
@@ -289,6 +420,11 @@
       "filed": "2026-04-21",
       "report_date": "2026-04-21",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915726000016/ewbc-20260421.htm"
     },
     {
@@ -299,6 +435,10 @@
       "filed": "2026-04-20",
       "report_date": "2026-04-20",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000063/zion-20260420.htm"
     },
     {
@@ -309,6 +449,11 @@
       "filed": "2026-04-17",
       "report_date": "2026-04-17",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000032/rf-20260417.htm"
     },
     {
@@ -319,6 +464,11 @@
       "filed": "2026-04-17",
       "report_date": "2026-04-17",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552726000134/fitb-20260417.htm"
     },
     {
@@ -329,6 +479,10 @@
       "filed": "2026-04-16",
       "report_date": "2026-04-16",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157626000013/key-20260416.htm"
     },
     {
@@ -339,6 +493,11 @@
       "filed": "2026-04-16",
       "report_date": "2026-04-16",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994426000070/cfg-20260416.htm"
     },
     {
@@ -349,6 +508,11 @@
       "filed": "2026-04-15",
       "report_date": "2026-04-15",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627026000025/mbt-20260415.htm"
     },
     {
@@ -359,6 +523,11 @@
       "filed": "2026-04-15",
       "report_date": "2026-04-15",
       "quarter": "20260331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000067/fhn-20260415.htm"
     },
     {
@@ -369,6 +538,10 @@
       "filed": "2026-01-27",
       "report_date": "2026-01-26",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026003507/wal-20260126.htm"
     },
     {
@@ -379,6 +552,11 @@
       "filed": "2026-01-23",
       "report_date": "2026-01-23",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000010/fcnca-20260123.htm"
     },
     {
@@ -389,6 +567,10 @@
       "filed": "2026-01-22",
       "report_date": "2026-01-22",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000006/hban-20260122.htm"
     },
     {
@@ -399,6 +581,11 @@
       "filed": "2026-01-22",
       "report_date": "2026-01-22",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915726000005/ewbc-20260122.htm"
     },
     {
@@ -409,6 +596,11 @@
       "filed": "2026-01-21",
       "report_date": "2026-01-21",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/2082866/000208286626000008/pnfp-20260121.htm"
     },
     {
@@ -419,6 +611,11 @@
       "filed": "2026-01-21",
       "report_date": "2026-01-21",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994426000017/cfg-20260121.htm"
     },
     {
@@ -429,6 +626,10 @@
       "filed": "2026-01-20",
       "report_date": "2026-01-20",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000009/zion-20260120.htm"
     },
     {
@@ -439,6 +640,12 @@
       "filed": "2026-01-20",
       "report_date": "2026-01-15",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157626000006/key-20260115.htm"
     },
     {
@@ -449,6 +656,11 @@
       "filed": "2026-01-20",
       "report_date": "2026-01-20",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552726000013/fitb-20260120.htm"
     },
     {
@@ -459,6 +671,11 @@
       "filed": "2026-01-16",
       "report_date": "2026-01-16",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000006/rf-20260116.htm"
     },
     {
@@ -469,6 +686,11 @@
       "filed": "2026-01-16",
       "report_date": "2026-01-16",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627026000004/mbt-20260116.htm"
     },
     {
@@ -479,6 +701,11 @@
       "filed": "2026-01-15",
       "report_date": "2026-01-15",
       "quarter": "20251231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000012/fhn-20260115.htm"
     },
     {
@@ -489,6 +716,11 @@
       "filed": "2025-10-23",
       "report_date": "2025-10-23",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894125000047/fcnca-20251023.htm"
     },
     {
@@ -499,6 +731,11 @@
       "filed": "2025-10-22",
       "report_date": "2025-10-21",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915725000115/ewbc-20251021.htm"
     },
     {
@@ -509,6 +746,10 @@
       "filed": "2025-10-21",
       "report_date": "2025-10-21",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828025045685/wal-20251021.htm"
     },
     {
@@ -519,6 +760,10 @@
       "filed": "2025-10-20",
       "report_date": "2025-10-20",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938025000124/zion-20251020.htm"
     },
     {
@@ -529,6 +774,11 @@
       "filed": "2025-10-20",
       "report_date": "2025-10-20",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000114036125038574/ef20057398_8k.htm"
     },
     {
@@ -539,6 +789,11 @@
       "filed": "2025-10-17",
       "report_date": "2025-10-17",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176125000074/rf-20251017.htm"
     },
     {
@@ -549,6 +804,10 @@
       "filed": "2025-10-17",
       "report_date": "2025-10-17",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919625000075/hban-20251017.htm"
     },
     {
@@ -559,6 +818,11 @@
       "filed": "2025-10-17",
       "report_date": "2025-10-17",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552725000200/fitb-20251017.htm"
     },
     {
@@ -569,6 +833,10 @@
       "filed": "2025-10-16",
       "report_date": "2025-10-15",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505525000163/pnfp-20251015.htm"
     },
     {
@@ -579,6 +847,11 @@
       "filed": "2025-10-16",
       "report_date": "2025-10-16",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000003627025000018/mbt-20251016.htm"
     },
     {
@@ -589,6 +862,10 @@
       "filed": "2025-10-16",
       "report_date": "2025-10-16",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157625000118/key-20251016.htm"
     },
     {
@@ -599,6 +876,11 @@
       "filed": "2025-10-15",
       "report_date": "2025-10-15",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696625000133/fhn-20251015.htm"
     },
     {
@@ -609,6 +891,11 @@
       "filed": "2025-10-15",
       "report_date": "2025-10-15",
       "quarter": "20250930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994425000139/cfg-20251015.htm"
     },
     {
@@ -619,6 +906,12 @@
       "filed": "2025-07-25",
       "report_date": "2025-07-25",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894125000034/fcnca-20250725.htm"
     },
     {
@@ -629,6 +922,10 @@
       "filed": "2025-07-22",
       "report_date": "2025-07-22",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157625000104/key-20250722.htm"
     },
     {
@@ -639,6 +936,11 @@
       "filed": "2025-07-22",
       "report_date": "2025-07-22",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915725000090/ewbc-20250722.htm"
     },
     {
@@ -649,6 +951,10 @@
       "filed": "2025-07-21",
       "report_date": "2025-07-21",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938025000094/zion-20250721.htm"
     },
     {
@@ -659,6 +965,11 @@
       "filed": "2025-07-18",
       "report_date": "2025-07-18",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176125000058/rf-20250718.htm"
     },
     {
@@ -669,6 +980,10 @@
       "filed": "2025-07-18",
       "report_date": "2025-07-18",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919625000056/hban-20250718.htm"
     },
     {
@@ -679,6 +994,10 @@
       "filed": "2025-07-17",
       "report_date": "2025-07-17",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254525000186/wal-20250717.htm"
     },
     {
@@ -689,6 +1008,11 @@
       "filed": "2025-07-17",
       "report_date": "2025-07-17",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552725000151/fitb-20250717.htm"
     },
     {
@@ -699,6 +1023,11 @@
       "filed": "2025-07-17",
       "report_date": "2025-07-17",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994425000099/cfg-20250717.htm"
     },
     {
@@ -709,6 +1038,10 @@
       "filed": "2025-07-16",
       "report_date": "2025-07-15",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505525000136/pnfp-20250715.htm"
     },
     {
@@ -719,6 +1052,11 @@
       "filed": "2025-07-16",
       "report_date": "2025-07-16",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000162828025034994/mbt-20250716.htm"
     },
     {
@@ -729,6 +1067,11 @@
       "filed": "2025-07-16",
       "report_date": "2025-07-16",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696625000098/fhn-20250716.htm"
     },
     {
@@ -739,6 +1082,11 @@
       "filed": "2025-07-14",
       "report_date": "2025-07-14",
       "quarter": "20250630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000114036125025732/ef20051952_8k.htm"
     },
     {
@@ -749,6 +1097,11 @@
       "filed": "2025-04-24",
       "report_date": "2025-04-24",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894125000019/fcnca-20250424.htm"
     },
     {
@@ -759,6 +1112,11 @@
       "filed": "2025-04-22",
       "report_date": "2025-04-22",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000162828025018848/ewbc-20250422.htm"
     },
     {
@@ -769,6 +1127,10 @@
       "filed": "2025-04-21",
       "report_date": "2025-04-21",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938025000060/zion-20250421.htm"
     },
     {
@@ -779,6 +1141,11 @@
       "filed": "2025-04-21",
       "report_date": "2025-04-21",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "5.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254525000136/wal-20250421.htm"
     },
     {
@@ -789,6 +1156,11 @@
       "filed": "2025-04-17",
       "report_date": "2025-04-17",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176125000028/rf-20250417.htm"
     },
     {
@@ -799,6 +1171,10 @@
       "filed": "2025-04-17",
       "report_date": "2025-04-17",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157625000050/key-20250417.htm"
     },
     {
@@ -809,6 +1185,10 @@
       "filed": "2025-04-17",
       "report_date": "2025-04-17",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919625000029/hban-20250417.htm"
     },
     {
@@ -819,6 +1199,11 @@
       "filed": "2025-04-17",
       "report_date": "2025-04-17",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552725000102/fitb-20250417.htm"
     },
     {
@@ -829,6 +1214,11 @@
       "filed": "2025-04-16",
       "report_date": "2025-04-16",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696625000035/fhn-20250416.htm"
     },
     {
@@ -839,6 +1229,11 @@
       "filed": "2025-04-16",
       "report_date": "2025-04-16",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994425000051/cfg-20250416.htm"
     },
     {
@@ -849,6 +1244,10 @@
       "filed": "2025-04-15",
       "report_date": "2025-04-14",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505525000102/pnfp-20250414.htm"
     },
     {
@@ -859,6 +1258,11 @@
       "filed": "2025-04-14",
       "report_date": "2025-04-14",
       "quarter": "20250331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000162828025017604/mbt-20250414.htm"
     },
     {
@@ -869,6 +1273,10 @@
       "filed": "2025-01-27",
       "report_date": "2025-01-27",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254525000020/wal-20250127.htm"
     },
     {
@@ -879,6 +1287,11 @@
       "filed": "2025-01-24",
       "report_date": "2025-01-24",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894125000003/fcnca-20250124.htm"
     },
     {
@@ -889,6 +1302,11 @@
       "filed": "2025-01-23",
       "report_date": "2025-01-23",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915725000005/ewbc-20250123.htm"
     },
     {
@@ -899,6 +1317,10 @@
       "filed": "2025-01-21",
       "report_date": "2025-01-21",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938025000009/zion-20250121.htm"
     },
     {
@@ -909,6 +1331,10 @@
       "filed": "2025-01-21",
       "report_date": "2025-01-21",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505525000009/pnfp-20250121.htm"
     },
     {
@@ -919,6 +1345,10 @@
       "filed": "2025-01-21",
       "report_date": "2025-01-21",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157625000014/key-20250121.htm"
     },
     {
@@ -929,6 +1359,11 @@
       "filed": "2025-01-21",
       "report_date": "2025-01-21",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552725000002/fitb-20250121.htm"
     },
     {
@@ -939,6 +1374,11 @@
       "filed": "2025-01-17",
       "report_date": "2025-01-17",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176125000003/rf-20250117.htm"
     },
     {
@@ -949,6 +1389,10 @@
       "filed": "2025-01-17",
       "report_date": "2025-01-17",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919625000006/hban-20250117.htm"
     },
     {
@@ -959,6 +1403,11 @@
       "filed": "2025-01-17",
       "report_date": "2025-01-17",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994425000005/cfg-20250117.htm"
     },
     {
@@ -969,6 +1418,11 @@
       "filed": "2025-01-16",
       "report_date": "2025-01-16",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000162828025001667/mbt-20250116.htm"
     },
     {
@@ -979,6 +1433,11 @@
       "filed": "2025-01-16",
       "report_date": "2025-01-16",
       "quarter": "20241231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696625000003/fhn-20250116.htm"
     },
     {
@@ -989,6 +1448,11 @@
       "filed": "2024-10-24",
       "report_date": "2024-10-24",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894124000044/fcnca-20241024.htm"
     },
     {
@@ -999,6 +1463,11 @@
       "filed": "2024-10-22",
       "report_date": "2024-10-22",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915724000099/ewbc-20241022.htm"
     },
     {
@@ -1009,6 +1478,10 @@
       "filed": "2024-10-21",
       "report_date": "2024-10-21",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938024000131/zion-20241021.htm"
     },
     {
@@ -1019,6 +1492,11 @@
       "filed": "2024-10-18",
       "report_date": "2024-10-18",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176124000094/rf-20241018.htm"
     },
     {
@@ -1029,6 +1507,11 @@
       "filed": "2024-10-18",
       "report_date": "2024-10-18",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552724000236/fitb-20241018.htm"
     },
     {
@@ -1039,6 +1522,10 @@
       "filed": "2024-10-17",
       "report_date": "2024-10-17",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254524000273/wal-20241017.htm"
     },
     {
@@ -1049,6 +1536,11 @@
       "filed": "2024-10-17",
       "report_date": "2024-10-17",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000162828024042977/mbt-20241017.htm"
     },
     {
@@ -1059,6 +1551,10 @@
       "filed": "2024-10-17",
       "report_date": "2024-10-17",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157624000104/key-20241017.htm"
     },
     {
@@ -1069,6 +1565,10 @@
       "filed": "2024-10-17",
       "report_date": "2024-10-17",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919624000089/hban-20241017.htm"
     },
     {
@@ -1079,6 +1579,10 @@
       "filed": "2024-10-16",
       "report_date": "2024-10-15",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505524000168/pnfp-20241015.htm"
     },
     {
@@ -1089,6 +1593,11 @@
       "filed": "2024-10-16",
       "report_date": "2024-10-16",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696624000090/fhn-20241016.htm"
     },
     {
@@ -1099,6 +1608,11 @@
       "filed": "2024-10-16",
       "report_date": "2024-10-16",
       "quarter": "20240930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994424000170/cfg-20241016.htm"
     },
     {
@@ -1109,6 +1623,12 @@
       "filed": "2024-07-25",
       "report_date": "2024-07-25",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894124000034/fcnca-20240725.htm"
     },
     {
@@ -1119,6 +1639,11 @@
       "filed": "2024-07-23",
       "report_date": "2024-07-23",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915724000079/ewbc-20240723.htm"
     },
     {
@@ -1129,6 +1654,10 @@
       "filed": "2024-07-22",
       "report_date": "2024-07-22",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938024000119/zion-20240722.htm"
     },
     {
@@ -1139,6 +1668,11 @@
       "filed": "2024-07-19",
       "report_date": "2024-07-19",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176124000040/rf-20240719.htm"
     },
     {
@@ -1149,6 +1683,10 @@
       "filed": "2024-07-19",
       "report_date": "2024-07-19",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919624000070/hban-20240719.htm"
     },
     {
@@ -1159,6 +1697,11 @@
       "filed": "2024-07-19",
       "report_date": "2024-07-19",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552724000190/fitb-20240719.htm"
     },
     {
@@ -1169,6 +1712,10 @@
       "filed": "2024-07-18",
       "report_date": "2024-07-18",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254524000215/wal-20240718.htm"
     },
     {
@@ -1179,6 +1726,11 @@
       "filed": "2024-07-18",
       "report_date": "2024-07-18",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000162828024032163/mbt-20240718.htm"
     },
     {
@@ -1189,6 +1741,10 @@
       "filed": "2024-07-18",
       "report_date": "2024-07-18",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000162828024032171/key-20240718.htm"
     },
     {
@@ -1199,6 +1755,10 @@
       "filed": "2024-07-17",
       "report_date": "2024-07-16",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505524000144/pnfp-20240716.htm"
     },
     {
@@ -1209,6 +1769,11 @@
       "filed": "2024-07-17",
       "report_date": "2024-07-17",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696624000073/fhn-20240717.htm"
     },
     {
@@ -1219,6 +1784,11 @@
       "filed": "2024-07-17",
       "report_date": "2024-07-17",
       "quarter": "20240630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994424000138/cfg-20240717.htm"
     },
     {
@@ -1229,6 +1799,11 @@
       "filed": "2024-04-25",
       "report_date": "2024-04-25",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894124000022/fcnca-20240425.htm"
     },
     {
@@ -1239,6 +1814,10 @@
       "filed": "2024-04-23",
       "report_date": "2024-04-22",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505524000108/pnfp-20240422.htm"
     },
     {
@@ -1249,6 +1828,11 @@
       "filed": "2024-04-23",
       "report_date": "2024-04-23",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915724000041/ewbc-20240423.htm"
     },
     {
@@ -1259,6 +1843,10 @@
       "filed": "2024-04-22",
       "report_date": "2024-04-22",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938024000092/zion-20240422.htm"
     },
     {
@@ -1269,6 +1857,11 @@
       "filed": "2024-04-19",
       "report_date": "2024-04-19",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176124000022/rf-20240419.htm"
     },
     {
@@ -1279,6 +1872,10 @@
       "filed": "2024-04-19",
       "report_date": "2024-04-19",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919624000042/hban-20240419.htm"
     },
     {
@@ -1289,6 +1886,11 @@
       "filed": "2024-04-19",
       "report_date": "2024-04-19",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552724000154/fitb-20240419.htm"
     },
     {
@@ -1299,6 +1901,10 @@
       "filed": "2024-04-18",
       "report_date": "2024-04-18",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254524000130/wal-20240418.htm"
     },
     {
@@ -1309,6 +1915,10 @@
       "filed": "2024-04-18",
       "report_date": "2024-04-18",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157624000061/key-20240418.htm"
     },
     {
@@ -1319,6 +1929,11 @@
       "filed": "2024-04-17",
       "report_date": "2024-04-17",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696624000021/fhn-20240417.htm"
     },
     {
@@ -1329,6 +1944,11 @@
       "filed": "2024-04-17",
       "report_date": "2024-04-17",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994424000060/cfg-20240417.htm"
     },
     {
@@ -1339,6 +1959,10 @@
       "filed": "2024-04-15",
       "report_date": "2024-04-15",
       "quarter": "20240331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000162828024016126/mbt-20240415.htm"
     },
     {
@@ -1349,6 +1973,11 @@
       "filed": "2024-01-26",
       "report_date": "2024-01-26",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894124000010/fcnca-20240126.htm"
     },
     {
@@ -1359,6 +1988,10 @@
       "filed": "2024-01-25",
       "report_date": "2024-01-25",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254524000005/wal-20240125.htm"
     },
     {
@@ -1369,6 +2002,11 @@
       "filed": "2024-01-23",
       "report_date": "2024-01-23",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915724000003/ewbc-20240123.htm"
     },
     {
@@ -1379,6 +2017,10 @@
       "filed": "2024-01-22",
       "report_date": "2024-01-22",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938024000009/zion-20240122.htm"
     },
     {
@@ -1389,6 +2031,11 @@
       "filed": "2024-01-19",
       "report_date": "2024-01-19",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176124000003/rf-20240119.htm"
     },
     {
@@ -1399,6 +2046,10 @@
       "filed": "2024-01-19",
       "report_date": "2024-01-19",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919624000006/hban-20240119.htm"
     },
     {
@@ -1409,6 +2060,11 @@
       "filed": "2024-01-19",
       "report_date": "2024-01-19",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552724000005/fitb-20240119.htm"
     },
     {
@@ -1419,6 +2075,10 @@
       "filed": "2024-01-18",
       "report_date": "2024-01-18",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000095017024005178/mtb-20240118.htm"
     },
     {
@@ -1429,6 +2089,10 @@
       "filed": "2024-01-18",
       "report_date": "2024-01-18",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157624000013/key-20240118.htm"
     },
     {
@@ -1439,6 +2103,11 @@
       "filed": "2024-01-18",
       "report_date": "2024-01-18",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696624000004/fhn-20240118.htm"
     },
     {
@@ -1449,6 +2118,11 @@
       "filed": "2024-01-17",
       "report_date": "2024-01-17",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994424000005/cfg-20240117.htm"
     },
     {
@@ -1459,6 +2133,10 @@
       "filed": "2024-01-16",
       "report_date": "2024-01-16",
       "quarter": "20231231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505524000002/pnfp-20240116.htm"
     },
     {
@@ -1469,6 +2147,11 @@
       "filed": "2023-10-26",
       "report_date": "2023-10-26",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894123000044/fcnca-20231026.htm"
     },
     {
@@ -1479,6 +2162,11 @@
       "filed": "2023-10-20",
       "report_date": "2023-10-20",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176123000048/rf-20231020.htm"
     },
     {
@@ -1489,6 +2177,10 @@
       "filed": "2023-10-20",
       "report_date": "2023-10-20",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919623000091/hban-20231020.htm"
     },
     {
@@ -1499,6 +2191,10 @@
       "filed": "2023-10-19",
       "report_date": "2023-10-19",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254523000157/wal-20231019.htm"
     },
     {
@@ -1509,6 +2205,10 @@
       "filed": "2023-10-19",
       "report_date": "2023-10-19",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157623000121/key-20231019.htm"
     },
     {
@@ -1519,6 +2219,11 @@
       "filed": "2023-10-19",
       "report_date": "2023-10-19",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552723000244/fitb-20231019.htm"
     },
     {
@@ -1529,6 +2234,11 @@
       "filed": "2023-10-19",
       "report_date": "2023-10-19",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915723000108/ewbc-20231019.htm"
     },
     {
@@ -1539,6 +2249,10 @@
       "filed": "2023-10-18",
       "report_date": "2023-10-18",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938023000170/zion-20231018.htm"
     },
     {
@@ -1549,6 +2263,10 @@
       "filed": "2023-10-18",
       "report_date": "2023-10-18",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000095017023053870/mtb-20231018.htm"
     },
     {
@@ -1559,6 +2277,11 @@
       "filed": "2023-10-18",
       "report_date": "2023-10-18",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696623000108/fhn-20231018.htm"
     },
     {
@@ -1569,6 +2292,11 @@
       "filed": "2023-10-18",
       "report_date": "2023-10-18",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994423000143/cfg-20231018.htm"
     },
     {
@@ -1579,6 +2307,10 @@
       "filed": "2023-10-17",
       "report_date": "2023-10-17",
       "quarter": "20230930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505523000066/pnfp-20231017.htm"
     },
     {
@@ -1589,6 +2321,11 @@
       "filed": "2023-08-03",
       "report_date": "2023-08-03",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894123000034/fcnca-20230803.htm"
     },
     {
@@ -1599,6 +2336,11 @@
       "filed": "2023-07-21",
       "report_date": "2023-07-21",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176123000039/rf-20230721.htm"
     },
     {
@@ -1609,6 +2351,10 @@
       "filed": "2023-07-21",
       "report_date": "2023-07-21",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919623000078/hban-20230721.htm"
     },
     {
@@ -1619,6 +2365,10 @@
       "filed": "2023-07-20",
       "report_date": "2023-07-20",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157623000107/key-20230720.htm"
     },
     {
@@ -1629,6 +2379,11 @@
       "filed": "2023-07-20",
       "report_date": "2023-07-20",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552723000206/fitb-20230720.htm"
     },
     {
@@ -1639,6 +2394,11 @@
       "filed": "2023-07-20",
       "report_date": "2023-07-20",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915723000090/ewbc-20230720.htm"
     },
     {
@@ -1649,6 +2409,10 @@
       "filed": "2023-07-19",
       "report_date": "2023-07-19",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938023000151/zion-20230719.htm"
     },
     {
@@ -1659,6 +2423,10 @@
       "filed": "2023-07-19",
       "report_date": "2023-07-19",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000095017023033456/mtb-20230719.htm"
     },
     {
@@ -1669,6 +2437,11 @@
       "filed": "2023-07-19",
       "report_date": "2023-07-19",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696623000082/fhn-20230719.htm"
     },
     {
@@ -1679,6 +2452,11 @@
       "filed": "2023-07-19",
       "report_date": "2023-07-19",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994423000112/cfg-20230719.htm"
     },
     {
@@ -1689,6 +2467,10 @@
       "filed": "2023-07-18",
       "report_date": "2023-07-18",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254523000142/wal-20230718.htm"
     },
     {
@@ -1699,6 +2481,10 @@
       "filed": "2023-07-18",
       "report_date": "2023-07-18",
       "quarter": "20230630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505523000055/pnfp-20230718.htm"
     },
     {
@@ -1709,6 +2495,11 @@
       "filed": "2023-05-10",
       "report_date": "2023-05-10",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894123000028/fcnca-20230510.htm"
     },
     {
@@ -1719,6 +2510,11 @@
       "filed": "2023-04-21",
       "report_date": "2023-04-21",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176123000027/rf-20230421.htm"
     },
     {
@@ -1729,6 +2525,10 @@
       "filed": "2023-04-20",
       "report_date": "2023-04-20",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157623000062/key-20230420.htm"
     },
     {
@@ -1739,6 +2539,10 @@
       "filed": "2023-04-20",
       "report_date": "2023-04-20",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919623000033/hban-20230420.htm"
     },
     {
@@ -1749,6 +2553,11 @@
       "filed": "2023-04-20",
       "report_date": "2023-04-20",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552723000153/fitb-20230420.htm"
     },
     {
@@ -1759,6 +2568,11 @@
       "filed": "2023-04-20",
       "report_date": "2023-04-20",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915723000038/ewbc-20230420.htm"
     },
     {
@@ -1769,6 +2583,10 @@
       "filed": "2023-04-19",
       "report_date": "2023-04-19",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938023000107/zion-20230419.htm"
     },
     {
@@ -1779,6 +2597,11 @@
       "filed": "2023-04-19",
       "report_date": "2023-04-19",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994423000058/cfg-20230419.htm"
     },
     {
@@ -1789,6 +2612,10 @@
       "filed": "2023-04-18",
       "report_date": "2023-04-18",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254523000119/wal-20230418.htm"
     },
     {
@@ -1799,6 +2626,11 @@
       "filed": "2023-04-18",
       "report_date": "2023-04-18",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176123000022/rf-20230418.htm"
     },
     {
@@ -1809,6 +2641,10 @@
       "filed": "2023-04-18",
       "report_date": "2023-04-17",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505523000035/pnfp-20230417.htm"
     },
     {
@@ -1819,6 +2655,11 @@
       "filed": "2023-04-18",
       "report_date": "2023-04-18",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696623000033/fhn-20230418.htm"
     },
     {
@@ -1829,6 +2670,10 @@
       "filed": "2023-04-17",
       "report_date": "2023-04-17",
       "quarter": "20230331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000095017023012997/mtb-20230417.htm"
     },
     {
@@ -1839,6 +2684,10 @@
       "filed": "2023-04-05",
       "report_date": "2023-04-05",
       "quarter": null,
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254523000113/wal-20230405.htm"
     },
     {
@@ -1849,6 +2698,10 @@
       "filed": "2023-04-05",
       "report_date": "2023-04-04",
       "quarter": null,
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254523000109/wal-20230404.htm"
     },
     {
@@ -1859,6 +2712,13 @@
       "filed": "2023-01-26",
       "report_date": "2023-01-24",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "5.03",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894123000010/fcnca-20230124.htm"
     },
     {
@@ -1869,6 +2729,11 @@
       "filed": "2023-01-26",
       "report_date": "2023-01-26",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915723000011/ewbc-20230126.htm"
     },
     {
@@ -1879,6 +2744,10 @@
       "filed": "2023-01-24",
       "report_date": "2023-01-24",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254523000004/wal-20230124.htm"
     },
     {
@@ -1889,6 +2758,10 @@
       "filed": "2023-01-23",
       "report_date": "2023-01-23",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938023000007/zion-20230123.htm"
     },
     {
@@ -1899,6 +2772,11 @@
       "filed": "2023-01-20",
       "report_date": "2023-01-20",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176123000003/rf-20230120.htm"
     },
     {
@@ -1909,6 +2787,10 @@
       "filed": "2023-01-20",
       "report_date": "2023-01-20",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919623000006/hban-20230120.htm"
     },
     {
@@ -1919,6 +2801,10 @@
       "filed": "2023-01-19",
       "report_date": "2023-01-19",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000095017023000895/mtb-20230119.htm"
     },
     {
@@ -1929,6 +2815,10 @@
       "filed": "2023-01-19",
       "report_date": "2023-01-19",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157623000013/key-20230119.htm"
     },
     {
@@ -1939,6 +2829,11 @@
       "filed": "2023-01-19",
       "report_date": "2023-01-19",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552723000002/fitb-20230119.htm"
     },
     {
@@ -1949,6 +2844,10 @@
       "filed": "2023-01-18",
       "report_date": "2023-01-17",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505523000003/pnfp-20230117.htm"
     },
     {
@@ -1959,6 +2858,11 @@
       "filed": "2023-01-18",
       "report_date": "2023-01-18",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696623000004/fhn-20230118.htm"
     },
     {
@@ -1969,6 +2873,11 @@
       "filed": "2023-01-17",
       "report_date": "2023-01-17",
       "quarter": "20221231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994423000005/cfg-20230117.htm"
     },
     {
@@ -1979,6 +2888,11 @@
       "filed": "2022-10-27",
       "report_date": "2022-10-27",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894122000052/fcnca-20221027.htm"
     },
     {
@@ -1989,6 +2903,10 @@
       "filed": "2022-10-24",
       "report_date": "2022-10-24",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938022000181/zion-20221024.htm"
     },
     {
@@ -1999,6 +2917,11 @@
       "filed": "2022-10-21",
       "report_date": "2022-10-21",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176122000051/rf-20221021.htm"
     },
     {
@@ -2009,6 +2932,10 @@
       "filed": "2022-10-21",
       "report_date": "2022-10-21",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919622000105/hban-20221021.htm"
     },
     {
@@ -2019,6 +2946,10 @@
       "filed": "2022-10-20",
       "report_date": "2022-10-20",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254522000149/wal-20221020.htm"
     },
     {
@@ -2029,6 +2960,10 @@
       "filed": "2022-10-20",
       "report_date": "2022-10-20",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157622000115/key-20221020.htm"
     },
     {
@@ -2039,6 +2974,11 @@
       "filed": "2022-10-20",
       "report_date": "2022-10-20",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552722000224/fitb-20221020.htm"
     },
     {
@@ -2049,6 +2989,11 @@
       "filed": "2022-10-20",
       "report_date": "2022-10-20",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915722000082/ewbc-20221020.htm"
     },
     {
@@ -2059,6 +3004,10 @@
       "filed": "2022-10-19",
       "report_date": "2022-10-19",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000095017022019702/mtb-20221019.htm"
     },
     {
@@ -2069,6 +3018,11 @@
       "filed": "2022-10-19",
       "report_date": "2022-10-19",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994422000136/cfg-20221019.htm"
     },
     {
@@ -2079,6 +3033,10 @@
       "filed": "2022-10-18",
       "report_date": "2022-10-18",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505522000041/pnfp-20221018.htm"
     },
     {
@@ -2089,6 +3047,11 @@
       "filed": "2022-10-18",
       "report_date": "2022-10-18",
       "quarter": "20220930",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696622000065/fhn-20221018.htm"
     },
     {
@@ -2099,6 +3062,12 @@
       "filed": "2022-07-28",
       "report_date": "2022-07-28",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894122000044/fcnca-20220728.htm"
     },
     {
@@ -2109,6 +3078,10 @@
       "filed": "2022-07-26",
       "report_date": "2022-07-26",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938022000166/zion-20220726.htm"
     },
     {
@@ -2119,6 +3092,11 @@
       "filed": "2022-07-22",
       "report_date": "2022-07-22",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176122000040/rf-20220722.htm"
     },
     {
@@ -2129,6 +3107,10 @@
       "filed": "2022-07-21",
       "report_date": "2022-07-21",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254522000124/wal-20220721.htm"
     },
     {
@@ -2139,6 +3121,10 @@
       "filed": "2022-07-21",
       "report_date": "2022-07-21",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000119312522199247/d291273d8ka.htm"
     },
     {
@@ -2149,6 +3135,10 @@
       "filed": "2022-07-21",
       "report_date": "2022-07-20",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157622000100/key-20220720.htm"
     },
     {
@@ -2159,6 +3149,10 @@
       "filed": "2022-07-21",
       "report_date": "2022-07-21",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919622000085/hban-20220721.htm"
     },
     {
@@ -2169,6 +3163,11 @@
       "filed": "2022-07-21",
       "report_date": "2022-07-21",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552722000207/fitb-20220721.htm"
     },
     {
@@ -2179,6 +3178,11 @@
       "filed": "2022-07-21",
       "report_date": "2022-07-21",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915722000073/ewbc-20220721.htm"
     },
     {
@@ -2189,6 +3193,10 @@
       "filed": "2022-07-20",
       "report_date": "2022-07-20",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000156459022026008/mtb-8k_20220720.htm"
     },
     {
@@ -2199,6 +3207,10 @@
       "filed": "2022-07-19",
       "report_date": "2022-07-19",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505522000036/pnfp-20220719.htm"
     },
     {
@@ -2209,6 +3221,11 @@
       "filed": "2022-07-19",
       "report_date": "2022-07-19",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696622000045/fhn-20220719.htm"
     },
     {
@@ -2219,6 +3236,11 @@
       "filed": "2022-07-19",
       "report_date": "2022-07-19",
       "quarter": "20220630",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994422000116/cfg-20220719.htm"
     },
     {
@@ -2229,6 +3251,11 @@
       "filed": "2022-04-28",
       "report_date": "2022-04-28",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894122000025/fcnca-20220428.htm"
     },
     {
@@ -2239,6 +3266,10 @@
       "filed": "2022-04-25",
       "report_date": "2022-04-25",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938022000134/zion-20220425.htm"
     },
     {
@@ -2249,6 +3280,11 @@
       "filed": "2022-04-22",
       "report_date": "2022-04-22",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176122000025/rf-20220422.htm"
     },
     {
@@ -2259,6 +3295,10 @@
       "filed": "2022-04-21",
       "report_date": "2022-04-21",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254522000102/wal-20220421.htm"
     },
     {
@@ -2269,6 +3309,10 @@
       "filed": "2022-04-21",
       "report_date": "2022-04-21",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157622000067/key-20220421.htm"
     },
     {
@@ -2279,6 +3323,10 @@
       "filed": "2022-04-21",
       "report_date": "2022-04-21",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919622000049/hban-20220421.htm"
     },
     {
@@ -2289,6 +3337,11 @@
       "filed": "2022-04-21",
       "report_date": "2022-04-21",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915722000042/ewbc-20220421.htm"
     },
     {
@@ -2299,6 +3352,10 @@
       "filed": "2022-04-20",
       "report_date": "2022-04-20",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000156459022014789/mtb-8k_20220420.htm"
     },
     {
@@ -2309,6 +3366,10 @@
       "filed": "2022-04-19",
       "report_date": "2022-04-18",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505522000021/pnfp-20220418.htm"
     },
     {
@@ -2319,6 +3380,11 @@
       "filed": "2022-04-19",
       "report_date": "2022-04-19",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552722000171/fitb-20220419.htm"
     },
     {
@@ -2329,6 +3395,11 @@
       "filed": "2022-04-19",
       "report_date": "2022-04-19",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696622000023/fhn-20220419.htm"
     },
     {
@@ -2339,6 +3410,11 @@
       "filed": "2022-04-19",
       "report_date": "2022-04-19",
       "quarter": "20220331",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994422000070/cfg-20220419.htm"
     },
     {
@@ -2349,6 +3425,10 @@
       "filed": "2022-01-27",
       "report_date": "2022-01-27",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1212545/000121254522000007/wal-20220127.htm"
     },
     {
@@ -2359,6 +3439,11 @@
       "filed": "2022-01-27",
       "report_date": "2022-01-27",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1069157/000106915722000012/ewbc-20220127.htm"
     },
     {
@@ -2369,6 +3454,13 @@
       "filed": "2022-01-26",
       "report_date": "2022-01-25",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "5.02",
+        "5.03",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/798941/000114036122002662/brhc10033093_8k.htm"
     },
     {
@@ -2379,6 +3471,10 @@
       "filed": "2022-01-24",
       "report_date": "2022-01-24",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938022000006/zion-20220124.htm"
     },
     {
@@ -2389,6 +3485,10 @@
       "filed": "2022-01-21",
       "report_date": "2022-01-21",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919622000007/hban-20220121.htm"
     },
     {
@@ -2399,6 +3499,11 @@
       "filed": "2022-01-20",
       "report_date": "2022-01-20",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176122000003/rf-20220120.htm"
     },
     {
@@ -2409,6 +3514,10 @@
       "filed": "2022-01-20",
       "report_date": "2022-01-20",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36270/000156459022001699/mtb-8k_20220120.htm"
     },
     {
@@ -2419,6 +3528,10 @@
       "filed": "2022-01-20",
       "report_date": "2022-01-20",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/91576/000009157622000009/key-20220120.htm"
     },
     {
@@ -2429,6 +3542,11 @@
       "filed": "2022-01-20",
       "report_date": "2022-01-20",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/35527/000003552722000006/fitb-20220120.htm"
     },
     {
@@ -2439,6 +3557,11 @@
       "filed": "2022-01-20",
       "report_date": "2022-01-20",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696622000005/fhn-20220120.htm"
     },
     {
@@ -2449,6 +3572,11 @@
       "filed": "2022-01-19",
       "report_date": "2022-01-19",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/759944/000075994422000003/cfg-20220119.htm"
     },
     {
@@ -2459,6 +3587,10 @@
       "filed": "2022-01-18",
       "report_date": "2022-01-18",
       "quarter": "20211231",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
       "url": "https://www.sec.gov/Archives/edgar/data/1115055/000111505522000003/pnfp-20220118.htm"
     }
   ]
